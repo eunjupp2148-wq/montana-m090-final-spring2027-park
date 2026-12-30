@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section 3.7: Graphing Quadratic Functions Video</title>
+  <style>
+    :root {
+      --studio-bg: #0f172a;
+      --chrome-bg: #1e293b;
+      --chrome-border: #334155;
+      --board-bg: #fcfcfa;
+      --board-grid: rgba(148, 163, 184, 0.08);
+      --ink-main: #111827;
+      --ink-muted: #475569;
+      --ink-step: #1d4ed8;
+      --ink-answer: #0f766e;
+      --ink-cancel: #dc2626;
+      --spotlight: #fef08a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --pause-amber: #d97706;
+      --pause-bg: #fffbeb;
+      --pause-border: #f59e0b;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-math: "Cambria Math", "Cambria", "Times New Roman", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--studio-bg);
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      padding: 12px 18px 14px;
+      gap: 10px;
+    }
+
+    /* Compact Top Bar with Simple Dropdown Menus */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--chrome-bg);
+      border: 1px solid var(--chrome-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      flex-shrink: 0;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .video-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #bfdbfe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .top-menus {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .menu-select {
+      appearance: none;
+      background: #0f172a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 10px center;
+      color: #f1f5f9;
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 6px 30px 6px 11px;
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      max-width: 290px;
+    }
+
+    .menu-select:hover, .menu-select:focus { border-color: #60a5fa; outline: none; }
+
+    .dropdown-wrap { position: relative; }
+
+    .dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+
+    .dropdown-btn:hover { border-color: #60a5fa; }
+
+    .dropdown-panel {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 265px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      z-index: 50;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .dropdown-panel.open { display: flex; }
+
+    .opt-row { display: flex; flex-direction: column; gap: 4px; }
+    .opt-row label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .opt-row select {
+      width: 100%;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.83rem;
+    }
+    .opt-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      cursor: pointer;
+      padding-top: 2px;
+    }
+
+    /* One Continuous 16:9 Widescreen Stage */
+    .stage-wrapper {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .whiteboard {
+      width: 100%;
+      height: 100%;
+      max-width: calc((100vh - 134px) * 16 / 9);
+      max-height: calc((100vw - 36px) * 9 / 16);
+      aspect-ratio: 16 / 9;
+      background-color: var(--board-bg);
+      background-image:
+        linear-gradient(to right, var(--board-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--board-grid) 1px, transparent 1px);
+      background-size: 36px 36px;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--ink-main);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 30px 11px;
+      border-bottom: 2px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.78);
+      flex-shrink: 0;
+    }
+
+    .board-section-label {
+      font-size: clamp(0.92rem, 1.3vw, 1.16rem);
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .board-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .board-page-tag {
+      font-size: clamp(0.78rem, 1.0vw, 0.92rem);
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .voice-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
+    .voice-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .voice-indicator.speaking .voice-dot {
+      background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.22);
+      animation: pulseDot 1.2s ease-in-out infinite;
+    }
+    .voice-indicator.thinking .voice-dot {
+      background: #d97706;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.25);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.7; }
+    }
+
+    .board-body {
+      flex: 1;
+      min-height: 0;
+      padding: 18px 40px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Gradual Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.42s ease, transform 0.42s ease, background-color 0.32s ease;
+      pointer-events: none;
+    }
+    .reveal.shown { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .reveal.active-highlight { background-color: var(--spotlight); border-radius: 8px; }
+    svg .reveal { transform: none; transition: opacity 0.42s ease; }
+
+    /* Goal Slide */
+    .goal-layout { margin: auto 0; display: flex; flex-direction: column; gap: 18px; max-width: 90%; }
+    .goal-heading { font-size: clamp(1.5rem, 2.55vw, 2.2rem); font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .goal-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-left: 6px solid #2563eb;
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .goal-card-title {
+      font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1d4ed8;
+    }
+    .goal-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: clamp(1rem, 1.48vw, 1.28rem); color: #1e293b; }
+    .goal-list li { padding: 4px 8px; display: flex; align-items: baseline; gap: 10px; }
+    .goal-bullet { color: #2563eb; font-weight: 800; }
+    .affirmation-strip {
+      align-self: flex-start;
+      padding: 10px 18px;
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 10px;
+      color: #065f46;
+      font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+      font-weight: 600;
+    }
+
+    /* Concept / Rule Box Slide */
+    .concept-layout { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .terms-title { font-size: clamp(1.12rem, 1.55vw, 1.38rem); font-weight: 800; color: #0f172a; }
+    .concept-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .concept-row {
+      padding: 5px 10px;
+      font-size: clamp(0.9rem, 1.28vw, 1.12rem);
+      line-height: 1.4;
+      color: #1e293b;
+      border-left: 3px solid transparent;
+    }
+    .concept-row.active-highlight { border-left-color: #2563eb; }
+    .term-name { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; color: #0f172a; }
+
+    /* One Problem = One Slide */
+    .problem-layout { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; min-height: 0; }
+    .problem-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+    .problem-badge { font-size: clamp(0.94rem, 1.28vw, 1.14rem); font-weight: 800; color: #1e293b; }
+    .problem-concept { font-size: clamp(0.82rem, 1.02vw, 0.94rem); font-weight: 600; color: #475569; white-space: nowrap; }
+    .problem-prompt {
+      font-size: clamp(0.92rem, 1.22vw, 1.08rem);
+      color: #1e293b;
+      line-height: 1.4;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      padding: 7px 14px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .split-work {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .math-work-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: clamp(20px, 5vw, 72px);
+      gap: clamp(8px, 1.5vh, 16px);
+      min-width: 0;
+    }
+
+    .math-work-area.side-left {
+      padding-left: clamp(10px, 2vw, 28px);
+    }
+
+    .math-work-area.compact-steps {
+      gap: clamp(4px, 0.85vh, 10px);
+    }
+
+    .math-line {
+      font-family: var(--font-math);
+      font-size: clamp(1.38rem, 2.3vw, 2.08rem);
+      line-height: 1.25;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 3px 12px;
+      width: fit-content;
+      max-width: 100%;
+      color: var(--ink-step);
+    }
+
+    .math-work-area.compact-steps .math-line {
+      font-size: clamp(1.08rem, 1.78vw, 1.62rem);
+      padding: 2px 10px;
+    }
+
+    .math-line.given { color: var(--ink-main); padding-left: 40px; }
+    .math-line.final-answer { color: var(--ink-answer); font-weight: 700; }
+    .math-line.final-answer .answer-box {
+      border: 2.5px solid var(--ink-answer);
+      border-radius: 8px;
+      padding: 3px 12px;
+      background: #f0fdfa;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .eq-sign { width: 22px; text-align: center; font-weight: 600; flex-shrink: 0; }
+    .side-visual {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-width: 44%;
+    }
+    .math-svg { max-width: 100%; height: auto; display: block; }
+
+    /* Tables */
+    .math-table {
+      border-collapse: collapse;
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: clamp(0.84rem, 1.12vw, 1.0rem);
+      border: 1.5px solid #94a3b8;
+    }
+    .math-table th, .math-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      text-align: left;
+      color: #0f172a;
+    }
+    .math-table th { background: #eff6ff; font-weight: 700; }
+    .math-table td.math-cell { font-family: var(--font-math); font-size: 1.12em; color: var(--ink-step); }
+
+    /* Native Crisp Math Typography (100% Offline, Proper Exponents & Radicals) */
+    .expr { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+    .var { font-style: italic; font-family: var(--font-math); }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+    }
+    .frac .num {
+      padding: 2px 6px 2px;
+      border-bottom: 2px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .frac .den {
+      padding: 2px 6px 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .frac.complex > .num { padding-bottom: 5px; border-bottom-width: 2.5px; }
+    .frac.complex > .den { padding-top: 5px; }
+    .frac.complex .frac { font-size: 0.78em; }
+
+    .paren-wrap { display: inline-flex; align-items: center; }
+    .paren-tall {
+      font-size: 1.62em;
+      font-weight: 300;
+      line-height: 0.9;
+      transform: scaleY(1.14);
+      display: inline-block;
+      margin: 0 1px;
+    }
+    .sup-tall {
+      font-size: 0.62em;
+      align-self: flex-start;
+      position: relative;
+      top: -0.22em;
+      margin-left: 2px;
+      line-height: 1;
+    }
+
+    .pow { display: inline; white-space: nowrap; }
+    .pow sup, sup {
+      font-size: 0.62em;
+      line-height: 0;
+      position: relative;
+      top: -0.48em;
+      vertical-align: baseline;
+      margin-left: 1px;
+    }
+    .subw { display: inline; white-space: nowrap; }
+    .subw sub, sub {
+      font-size: 0.62em;
+      line-height: 0;
+      position: relative;
+      bottom: -0.25em;
+      vertical-align: baseline;
+    }
+
+    .abs-wrap { display: inline-flex; align-items: center; gap: 2px; }
+    .abs-bar { font-weight: 400; transform: scaleY(1.12); display: inline-block; padding: 0 1px; }
+
+    .rad-wrap { display: inline-flex; align-items: stretch; white-space: nowrap; }
+    .rad-idx { font-size: 0.55em; position: relative; top: -0.25em; margin-right: -3px; }
+    .rad-sym { font-size: 1.12em; line-height: 1.05; display: inline-flex; align-items: center; }
+    .rad-inner {
+      border-top: 1.8px solid currentColor;
+      padding: 1px 4px 0 3px;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .dot { font-weight: 700; padding: 0 2px; }
+    .cancel { position: relative; display: inline-block; padding: 0 2px; }
+    .cancel::after {
+      content: "";
+      position: absolute;
+      left: -2px; right: -2px; top: 50%;
+      height: 2.4px;
+      background: var(--ink-cancel);
+      transform: rotate(-32deg);
+    }
+
+    .u1 { border-bottom: 2.5px solid #2563eb; padding-bottom: 1px; }
+    .u2 { border-bottom: 3px double #ea580c; padding-bottom: 1px; }
+    .u3 { text-decoration: underline wavy #0f766e; text-underline-offset: 4px; }
+
+    .word-ans { font-family: var(--font-sans); font-size: 0.85em; font-weight: 700; letter-spacing: 0.01em; }
+
+    /* Optional Closed Captions / Subtitles Strip (OFF by default) */
+    .subtitle-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      max-width: 78%;
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: clamp(0.84rem, 1.12vw, 1.0rem);
+      line-height: 1.38;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      display: none;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .subtitle-bar.visible { display: block; }
+    .ctrl-btn.cc-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    /* Inline Continuous-Screen PAUSE Banner */
+    .pause-banner {
+      position: absolute;
+      right: 26px;
+      bottom: 18px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: var(--pause-bg);
+      border: 2px solid var(--pause-border);
+      border-radius: 12px;
+      padding: 9px 15px;
+      box-shadow: 0 8px 22px rgba(217, 119, 6, 0.16);
+      z-index: 15;
+    }
+    .pause-banner.visible { display: flex; }
+    .pause-badge {
+      background: var(--pause-amber);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .pause-clock {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #92400e;
+      min-width: 50px;
+      text-align: center;
+    }
+    .resume-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .resume-btn:hover { background: var(--accent-hover); }
+
+    /* Start Overlay inside the same continuous whiteboard */
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(252, 252, 250, 0.93);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 20;
+      text-align: center;
+      padding: 32px;
+    }
+    .start-overlay.hidden { display: none; }
+    .start-title { font-size: clamp(1.3rem, 2.2vw, 1.95rem); font-weight: 800; color: #0f172a; max-width: 780px; }
+    .start-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 32px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .start-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    /* Bottom Playback Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--chrome-bg);
+      border: 1px solid var(--chrome-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      flex-shrink: 0;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; }
+    .ctrl-btn {
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { border-color: #60a5fa; background: #172554; }
+    .ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; min-width: 104px; justify-content: center; }
+    .ctrl-btn.primary:hover { background: var(--accent-hover); }
+    .ctrl-btn.pause-active { background: var(--pause-amber); border-color: var(--pause-amber); color: #ffffff; }
+
+    .progress-wrap { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 120px; }
+    .progress-track {
+      flex: 1; height: 8px; background: #0f172a; border-radius: 999px;
+      overflow: hidden; cursor: pointer; border: 1px solid #334155;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #14b8a6);
+      border-radius: 999px; transition: width 0.3s ease;
+    }
+    .slide-counter { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; white-space: nowrap; min-width: 82px; text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="top-bar">
+      <div class="title-group">
+        <span class="video-title">Section 3.7: Graphing Quadratic Functions Video</span>
+        <span class="page-pill" id="topPagePill">Pages 161–163</span>
+      </div>
+
+      <div class="top-menus">
+        <select class="menu-select" id="slideSelect" aria-label="Jump to topic or problem"></select>
+
+        <div class="dropdown-wrap">
+          <button class="dropdown-btn" id="optionsBtn" type="button" aria-expanded="false">Options &#9662;</button>
+          <div class="dropdown-panel" id="optionsPanel">
+            <div class="opt-row">
+              <label for="speedSelect">Narration Speed</label>
+              <select id="speedSelect">
+                <option value="0.85">0.85x (Slower)</option>
+                <option value="0.96" selected>1.0x (Normal)</option>
+                <option value="1.12">1.15x (Faster)</option>
+                <option value="1.25">1.25x (Quick)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="pauseDurationSelect">Think-Time PAUSE</label>
+              <select id="pauseDurationSelect">
+                <option value="60" selected>1 minute (60s)</option>
+                <option value="120">2 minutes (120s)</option>
+                <option value="0">Off (No auto-pause)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="voiceSelect">Lecturer Voice (Single Voice)</label>
+              <select id="voiceSelect"><option value="">Default System Voice</option></select>
+            </div>
+            <label class="opt-toggle">
+              <span>Show Subtitles (CC)</span>
+              <input type="checkbox" id="subtitlesToggle" />
+            </label>
+            <label class="opt-toggle">
+              <span>Mute Narration</span>
+              <input type="checkbox" id="muteToggle" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage-wrapper">
+      <section class="whiteboard" id="whiteboard" aria-live="polite">
+        <div class="board-header">
+          <div class="board-section-label">Section 3.7: Graphing Quadratic Functions</div>
+          <div class="board-meta">
+            <span class="board-page-tag" id="boardPageTag">Course Packet &middot; Pages 161–163</span>
+            <span class="voice-indicator" id="voiceIndicator">
+              <span class="voice-dot"></span>
+              <span id="voiceStatusText">Ready</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="board-body" id="boardBody"></div>
+
+        <div class="subtitle-bar" id="subtitleBar"></div>
+
+        <div class="pause-banner" id="pauseBanner">
+          <span class="pause-badge">PAUSE</span>
+          <span style="font-size:0.86rem;font-weight:600;color:#78350f;">Try it yourself</span>
+          <span class="pause-clock" id="pauseClock">1:00</span>
+          <button class="resume-btn" id="resumeThinkBtn" type="button">Resume Solution &#9654;</button>
+        </div>
+
+        <div class="start-overlay" id="startOverlay">
+          <div class="start-title">Section 3.7: Graphing Quadratic Functions Video</div>
+          <button class="start-btn" id="startVideoBtn" type="button">&#9654; Play Lecture Video</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls-bar">
+      <div class="ctrl-group">
+        <button class="ctrl-btn primary" id="playPauseBtn" type="button">&#9654; Play</button>
+        <button class="ctrl-btn" id="prevSlideBtn" type="button" title="Previous Slide">&#9198; Prev</button>
+        <button class="ctrl-btn" id="nextSlideBtn" type="button" title="Next Slide">Next &#9197;</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track" id="progressTrack" title="Click to jump across slides">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 7</span>
+      </div>
+
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="subtitlesBtn" type="button" aria-pressed="false" title="Toggle Subtitles (CC)">CC Subtitles</button>
+        <button class="ctrl-btn" id="replaySlideBtn" type="button" title="Replay Current Slide">&#8634; Replay</button>
+        <button class="ctrl-btn" id="fullscreenBtn" type="button" title="Toggle Fullscreen">&#9974; Full Screen</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SLIDES = [{"menuLabel": "1. Topic Goal (Pages 161–163)", "pageLabel": "Course Packet · Pages 161–163", "pageShort": "Pages 161–163", "html": "\n      <div class=\"goal-layout\">\n        <div class=\"goal-heading reveal\" data-step=\"0\">Section 3.7: Graphing Quadratic Functions<\/div>\n        <div class=\"goal-card reveal\" data-step=\"1\">\n          <div class=\"goal-card-title\">Topic Goal<\/div>\n          <ul class=\"goal-list\"><li class=\"reveal\" data-step=\"1\"><span class=\"goal-bullet\">&bull;<\/span><span>Graph parabolas using vertex + table OR vertex + intercepts (Pages 161–162)<\/span><\/li><li class=\"reveal\" data-step=\"2\"><span class=\"goal-bullet\">&bull;<\/span><span>State domain and range of graphed quadratic functions (Page 161)<\/span><\/li><li class=\"reveal\" data-step=\"3\"><span class=\"goal-bullet\">&bull;<\/span><span>Evaluate and solve quadratic/linear function equations (Page 163)<\/span><\/li><\/ul>\n        <\/div>\n        <div class=\"affirmation-strip reveal\" data-step=\"4\">Look how far you have come—you are connecting algebra and graphs together.<\/div>\n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Hello everyone. Welcome to Section 3.7: Graphing Quadratic Functions."}, {"reveal": [1], "highlight": [1], "speech": "Please open your course packet to page 161. First, we will graph quadratics using the vertex, a table of values, and intercepts."}, {"reveal": [2], "highlight": [2], "speech": "Second, on page 162, we will graph GCF and vertex-form parabolas."}, {"reveal": [3], "highlight": [3], "speech": "Then on page 163, we will practice mixed function evaluation and solving f of x equals g of x."}, {"reveal": [4], "speech": "Remember, look how far you have come—you are connecting algebra and graphs together."}]}, {"menuLabel": "2. Example 1 (Page 161)", "pageLabel": "Course Packet · Page 161", "pageShort": "Page 161", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 1 &mdash; Graph <i class=\"var\">g<\/i>(<i class=\"var\">x<\/i>) = <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> + 6<i class=\"var\">x<\/i> + 5 using vertex and table<\/span>\n          <span class=\"problem-concept\">Graphing Quadratics (1 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"split-work\">\n            <div class=\"math-work-area compact-steps side-left\">\n              <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">g<\/i>(<i class=\"var\">x<\/i>) = <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> + 6<i class=\"var\">x<\/i> + 5<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\">Vertex: <span class=\"subw\"><i class=\"var\">x<\/i><sub><i class=\"var\">v<\/i><\/sub><\/span> = &minus;3, &nbsp; <i class=\"var\">g<\/i>(&minus;3) = &minus;4 &rArr; (&minus;3, &minus;4)<\/span><\/div><div class=\"math-line given reveal\" data-step=\"2\" style=\"color:var(--ink-step);\"><span class=\"expr\"><table class=\"math-table\"><thead><tr><th><i class=\"var\">x<\/i><\/th><th><i class=\"var\">g<\/i>(<i class=\"var\">x<\/i>)<\/th><\/tr><\/thead><tbody><tr><td>&minus;5<\/td><td>0<\/td><\/tr><tr><td>&minus;4<\/td><td>&minus;3<\/td><\/tr><tr><td>&minus;3<\/td><td>&minus;4<\/td><\/tr><tr><td>&minus;2<\/td><td>&minus;3<\/td><\/tr><tr><td>&minus;1<\/td><td>0<\/td><\/tr><\/tbody><\/table><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\" style=\"padding-left:44px;\"><span class=\"answer-box\">Domain: (&minus;&infin;, &infin;) &nbsp;|&nbsp; Range: [&minus;4, &infin;)<\/span><\/div>\n            <\/div>\n            <div class=\"side-visual reveal\" data-step=\"0\">\n              <svg class=\"math-svg\" viewBox=\"0 0 300 280\" width=\"300\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp771919\"><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"55.5\" y1=\"24\" x2=\"55.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"87.0\" y1=\"24\" x2=\"87.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"118.5\" y1=\"24\" x2=\"118.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"150.0\" y1=\"24\" x2=\"150.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"181.5\" y1=\"24\" x2=\"181.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"213.0\" y1=\"24\" x2=\"213.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"244.5\" y1=\"24\" x2=\"244.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"276.0\" y1=\"24\" x2=\"276.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"256.0\" x2=\"276\" y2=\"256.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"236.7\" x2=\"276\" y2=\"236.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"217.3\" x2=\"276\" y2=\"217.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"198.0\" x2=\"276\" y2=\"198.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"178.7\" x2=\"276\" y2=\"178.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"159.3\" x2=\"276\" y2=\"159.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"140.0\" x2=\"276\" y2=\"140.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"120.7\" x2=\"276\" y2=\"120.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"101.3\" x2=\"276\" y2=\"101.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"82.0\" x2=\"276\" y2=\"82.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"62.7\" x2=\"276\" y2=\"62.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"43.3\" x2=\"276\" y2=\"43.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"276\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"140.0\" x2=\"282\" y2=\"140.0\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"286,140.0 279,136.0 279,144.0\" fill=\"#1e293b\"/><polygon points=\"14,140.0 21,136.0 21,144.0\" fill=\"#1e293b\"/><text x=\"289\" y=\"144.0\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"213.0\" y1=\"18\" x2=\"213.0\" y2=\"262\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"213.0,14 209.0,21 217.0,21\" fill=\"#1e293b\"/><polygon points=\"213.0,266 209.0,259 217.0,259\" fill=\"#1e293b\"/><text x=\"219.0\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;6<\/text><text x=\"87.0\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"150.0\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"276.0\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"207.0\" y=\"259.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;6<\/text><text x=\"207.0\" y=\"220.3\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"207.0\" y=\"181.7\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"207.0\" y=\"104.3\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"207.0\" y=\"65.7\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"207.0\" y=\"27.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">6<\/text><g clip-path=\"url(#cp771919)\"><polyline class=\"reveal\" data-step=\"2\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.6\" points=\"24.0,43.3 27.1,54.7 30.3,65.8 33.4,76.4 36.6,86.6 39.8,96.5 42.9,106.0 46.1,115.1 49.2,123.8 52.4,132.1 55.5,140.0 58.6,147.5 61.8,154.7 64.9,161.5 68.1,167.8 71.2,173.8 74.4,179.4 77.6,184.7 80.7,189.5 83.9,193.9 87.0,198.0 90.2,201.7 93.3,205.0 96.4,207.9 99.6,210.4 102.8,212.5 105.9,214.2 109.1,215.6 112.2,216.6 115.3,217.1 118.5,217.3 121.7,217.1 124.8,216.6 127.9,215.6 131.1,214.2 134.2,212.5 137.4,210.4 140.6,207.9 143.7,205.0 146.8,201.7 150.0,198.0 153.1,193.9 156.3,189.5 159.4,184.7 162.6,179.4 165.8,173.8 168.9,167.8 172.1,161.5 175.2,154.7 178.4,147.5 181.5,140.0 184.6,132.1 187.8,123.8 190.9,115.1 194.1,106.0 197.2,96.5 200.4,86.6 203.6,76.4 206.7,65.8 209.9,54.7 213.0,43.3 216.1,31.5 219.3,19.4 222.4,6.8 225.6,-6.2 228.8,-19.5 231.9,-33.2 235.1,-47.3 238.2,-61.8 241.4,-76.7 244.5,-92.0 247.6,-107.7 250.8,-123.7 253.9,-140.1 257.1,-157.0 260.2,-174.2 263.4,-191.8 266.6,-209.7 269.7,-228.1 272.9,-246.9 276.0,-266.0\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"118.5\" cy=\"217.3\" r=\"4.6\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"123.5\" y=\"229.3\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(-3,-4)<\/text><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"55.5\" cy=\"140.0\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"181.5\" cy=\"140.0\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><\/svg>\n            <\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Look at Example 1 on page 161: graph g of x equals x squared plus 6 x plus 5. Let's think about it. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "First find the vertex: x sub v is negative 6 over 2, which is negative 3, and g of negative 3 is negative 4.", "highlight": [1]}, {"reveal": [2], "speech": "Place the vertex in the middle of the table and pick symmetric x-values negative 5, negative 4, negative 2, negative 1, giving outputs 0, negative 3, negative 3, and 0. Plot the parabola.", "highlight": [2]}, {"reveal": [3], "speech": "Domain is negative infinity to infinity, and Range is bracket negative 4 to infinity.", "highlight": [3]}]}, {"menuLabel": "3. Example 2 (Page 161)", "pageLabel": "Course Packet · Page 161", "pageShort": "Page 161", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 2 &mdash; Graph <i class=\"var\">h<\/i>(<i class=\"var\">x<\/i>) = &minus;2<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> + 4<i class=\"var\">x<\/i> + 6 using vertex and intercepts<\/span>\n          <span class=\"problem-concept\">Graphing Quadratics (2 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"split-work\">\n            <div class=\"math-work-area compact-steps side-left\">\n              <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">h<\/i>(<i class=\"var\">x<\/i>) = &minus;2<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> + 4<i class=\"var\">x<\/i> + 6<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\">Vertex: <span class=\"subw\"><i class=\"var\">x<\/i><sub><i class=\"var\">v<\/i><\/sub><\/span> = 1, &nbsp; <i class=\"var\">h<\/i>(1) = 8 &rArr; (1, 8)<\/span><\/div><div class=\"math-line given reveal\" data-step=\"2\" style=\"color:var(--ink-step);\"><span class=\"expr\"><i class=\"var\">x<\/i>-ints: (&minus;1, 0), (3, 0) &nbsp;|&nbsp; <i class=\"var\">y<\/i>-int: (0, 6)<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\" style=\"padding-left:44px;\"><span class=\"answer-box\">Domain: (&minus;&infin;, &infin;) &nbsp;|&nbsp; Range: (&minus;&infin;, 8]<\/span><\/div>\n            <\/div>\n            <div class=\"side-visual reveal\" data-step=\"0\">\n              <svg class=\"math-svg\" viewBox=\"0 0 300 280\" width=\"300\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp405670\"><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"55.5\" y1=\"24\" x2=\"55.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"87.0\" y1=\"24\" x2=\"87.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"118.5\" y1=\"24\" x2=\"118.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"150.0\" y1=\"24\" x2=\"150.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"181.5\" y1=\"24\" x2=\"181.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"213.0\" y1=\"24\" x2=\"213.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"244.5\" y1=\"24\" x2=\"244.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"276.0\" y1=\"24\" x2=\"276.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"256.0\" x2=\"276\" y2=\"256.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"239.4\" x2=\"276\" y2=\"239.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"222.9\" x2=\"276\" y2=\"222.9\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"206.3\" x2=\"276\" y2=\"206.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"189.7\" x2=\"276\" y2=\"189.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"173.1\" x2=\"276\" y2=\"173.1\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"156.6\" x2=\"276\" y2=\"156.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"140.0\" x2=\"276\" y2=\"140.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"123.4\" x2=\"276\" y2=\"123.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"106.9\" x2=\"276\" y2=\"106.9\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"90.3\" x2=\"276\" y2=\"90.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"73.7\" x2=\"276\" y2=\"73.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"57.1\" x2=\"276\" y2=\"57.1\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"40.6\" x2=\"276\" y2=\"40.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"276\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"189.7\" x2=\"282\" y2=\"189.7\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"286,189.7 279,185.7 279,193.7\" fill=\"#1e293b\"/><polygon points=\"14,189.7 21,185.7 21,193.7\" fill=\"#1e293b\"/><text x=\"289\" y=\"193.7\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"118.5\" y1=\"18\" x2=\"118.5\" y2=\"262\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"118.5,14 114.5,21 122.5,21\" fill=\"#1e293b\"/><polygon points=\"118.5,266 114.5,259 122.5,259\" fill=\"#1e293b\"/><text x=\"124.5\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"55.5\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"181.5\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"244.5\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"112.5\" y=\"259.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"112.5\" y=\"225.9\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"112.5\" y=\"159.6\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"112.5\" y=\"126.4\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"112.5\" y=\"93.3\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">6<\/text><text x=\"112.5\" y=\"60.1\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">8<\/text><text x=\"112.5\" y=\"27.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">10<\/text><g clip-path=\"url(#cp405670)\"><polyline class=\"reveal\" data-step=\"2\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.6\" points=\"24.0,587.4 27.2,561.2 30.3,535.7 33.4,510.9 36.6,486.7 39.8,463.1 42.9,440.3 46.1,418.1 49.2,396.5 52.3,375.6 55.5,355.4 58.7,335.9 61.8,317.0 65.0,298.8 68.1,281.2 71.2,264.3 74.4,248.0 77.5,232.5 80.7,217.6 83.8,203.3 87.0,189.7 90.2,176.8 93.3,164.5 96.4,152.9 99.6,142.0 102.8,131.7 105.9,122.1 109.1,113.2 112.2,104.9 115.3,97.2 118.5,90.3 121.7,84.0 124.8,78.4 127.9,73.4 131.1,69.1 134.2,65.4 137.4,62.4 140.6,60.1 143.7,58.5 146.8,57.5 150.0,57.1 153.1,57.5 156.3,58.5 159.4,60.1 162.6,62.4 165.8,65.4 168.9,69.1 172.1,73.4 175.2,78.4 178.4,84.0 181.5,90.3 184.6,97.2 187.8,104.9 190.9,113.2 194.1,122.1 197.2,131.7 200.4,142.0 203.6,152.9 206.7,164.5 209.9,176.8 213.0,189.7 216.1,203.3 219.3,217.6 222.4,232.5 225.6,248.0 228.8,264.3 231.9,281.2 235.1,298.8 238.2,317.0 241.4,335.9 244.5,355.4 247.6,375.6 250.8,396.5 253.9,418.1 257.1,440.3 260.2,463.1 263.4,486.7 266.6,510.9 269.7,535.7 272.9,561.2 276.0,587.4\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"150.0\" cy=\"57.1\" r=\"4.6\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"156.0\" y=\"53.1\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(1,8)<\/text><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"87.0\" cy=\"189.7\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"213.0\" cy=\"189.7\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"118.5\" cy=\"90.3\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><\/svg>\n            <\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Look at Example 2 on page 161: graph h of x equals negative 2 x squared plus 4 x plus 6. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Find the vertex: x sub v equals negative 4 over negative 4, which is 1, and h of 1 equals 8, giving vertex 1 comma 8.", "highlight": [1]}, {"reveal": [2], "speech": "Setting h of x equals 0 and factoring out negative 2 gives x-intercepts negative 1 comma 0 and 3 comma 0, with y-intercept 0 comma 6. Sketch the downward parabola.", "highlight": [2]}, {"reveal": [3], "speech": "Domain is negative infinity to infinity, and Range is negative infinity to 8 bracket.", "highlight": [3]}]}, {"menuLabel": "4. Example 3 (Page 162)", "pageLabel": "Course Packet · Page 162", "pageShort": "Page 162", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 3 &mdash; Graph <i class=\"var\">g<\/i>(<i class=\"var\">x<\/i>) = 2<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> &minus; 8<i class=\"var\">x<\/i><\/span>\n          <span class=\"problem-concept\">More Quadratic Graphs (1 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"split-work\">\n            <div class=\"math-work-area side-left\">\n              <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">g<\/i>(<i class=\"var\">x<\/i>) = 2<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> &minus; 8<i class=\"var\">x<\/i><\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\"><i class=\"var\">x<\/i>-ints: 2<i class=\"var\">x<\/i>(<i class=\"var\">x<\/i> &minus; 4) = 0 &rArr; (0, 0), (4, 0) &nbsp;|&nbsp; <i class=\"var\">y<\/i>-int: (0, 0)<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"2\" style=\"padding-left:44px;\"><span class=\"answer-box\">Vertex: (2, &minus;8) &nbsp;|&nbsp; Opens upward<\/span><\/div>\n            <\/div>\n            <div class=\"side-visual reveal\" data-step=\"0\">\n              <svg class=\"math-svg\" viewBox=\"0 0 300 280\" width=\"300\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp378745\"><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"55.5\" y1=\"24\" x2=\"55.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"87.0\" y1=\"24\" x2=\"87.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"118.5\" y1=\"24\" x2=\"118.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"150.0\" y1=\"24\" x2=\"150.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"181.5\" y1=\"24\" x2=\"181.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"213.0\" y1=\"24\" x2=\"213.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"244.5\" y1=\"24\" x2=\"244.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"276.0\" y1=\"24\" x2=\"276.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"256.0\" x2=\"276\" y2=\"256.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"239.4\" x2=\"276\" y2=\"239.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"222.9\" x2=\"276\" y2=\"222.9\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"206.3\" x2=\"276\" y2=\"206.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"189.7\" x2=\"276\" y2=\"189.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"173.1\" x2=\"276\" y2=\"173.1\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"156.6\" x2=\"276\" y2=\"156.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"140.0\" x2=\"276\" y2=\"140.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"123.4\" x2=\"276\" y2=\"123.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"106.9\" x2=\"276\" y2=\"106.9\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"90.3\" x2=\"276\" y2=\"90.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"73.7\" x2=\"276\" y2=\"73.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"57.1\" x2=\"276\" y2=\"57.1\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"40.6\" x2=\"276\" y2=\"40.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"276\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"90.3\" x2=\"282\" y2=\"90.3\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"286,90.3 279,86.3 279,94.3\" fill=\"#1e293b\"/><polygon points=\"14,90.3 21,86.3 21,94.3\" fill=\"#1e293b\"/><text x=\"289\" y=\"94.3\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"87.0\" y1=\"18\" x2=\"87.0\" y2=\"262\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"87.0,14 83.0,21 91.0,21\" fill=\"#1e293b\"/><polygon points=\"87.0,266 83.0,259 91.0,259\" fill=\"#1e293b\"/><text x=\"93.0\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"103.3\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"150.0\" y=\"103.3\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"213.0\" y=\"103.3\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"276.0\" y=\"103.3\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">6<\/text><text x=\"81.0\" y=\"259.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;10<\/text><text x=\"81.0\" y=\"225.9\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;8<\/text><text x=\"81.0\" y=\"192.7\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;6<\/text><text x=\"81.0\" y=\"159.6\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"81.0\" y=\"126.4\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"81.0\" y=\"60.1\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"81.0\" y=\"27.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">4<\/text><g clip-path=\"url(#cp378745)\"><polyline class=\"reveal\" data-step=\"2\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.6\" points=\"24.0,-307.4 27.2,-281.2 30.3,-255.7 33.5,-230.9 36.6,-206.7 39.8,-183.1 42.9,-160.3 46.0,-138.1 49.2,-116.5 52.3,-95.6 55.5,-75.4 58.7,-55.9 61.8,-37.0 65.0,-18.8 68.1,-1.2 71.2,15.7 74.4,32.0 77.5,47.5 80.7,62.4 83.8,76.7 87.0,90.3 90.2,103.2 93.3,115.5 96.4,127.1 99.6,138.0 102.8,148.3 105.9,157.9 109.1,166.8 112.2,175.1 115.3,182.8 118.5,189.7 121.7,196.0 124.8,201.6 127.9,206.6 131.1,210.9 134.2,214.6 137.4,217.6 140.6,219.9 143.7,221.5 146.8,222.5 150.0,222.9 153.1,222.5 156.3,221.5 159.4,219.9 162.6,217.6 165.8,214.6 168.9,210.9 172.1,206.6 175.2,201.6 178.4,196.0 181.5,189.7 184.6,182.8 187.8,175.1 190.9,166.8 194.1,157.9 197.2,148.3 200.4,138.0 203.6,127.1 206.7,115.5 209.9,103.2 213.0,90.3 216.1,76.7 219.3,62.4 222.4,47.5 225.6,32.0 228.8,15.7 231.9,-1.2 235.1,-18.8 238.2,-37.0 241.4,-55.9 244.5,-75.4 247.6,-95.6 250.8,-116.5 253.9,-138.1 257.1,-160.3 260.2,-183.1 263.4,-206.7 266.6,-230.9 269.7,-255.7 272.9,-281.2 276.0,-307.4\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"87.0\" cy=\"90.3\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"213.0\" cy=\"90.3\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"150.0\" cy=\"222.9\" r=\"4.6\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"156.0\" y=\"226.9\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(2,-8)<\/text><\/g><\/svg>\n            <\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Turn to page 162 for Example 3: graph g of x equals 2 x squared minus 8 x. Let's think about it. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Factor out GCF 2 x to find x-intercepts 0 comma 0 and 4 comma 0, with y-intercept 0 comma 0.", "highlight": [1]}, {"reveal": [2], "speech": "The vertex sits halfway at x equals 2, with g of 2 equal to negative 8. Plot all three points and sketch the upward parabola.", "highlight": [2]}]}, {"menuLabel": "5. Example 4 (Page 162)", "pageLabel": "Course Packet · Page 162", "pageShort": "Page 162", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 4 &mdash; Graph <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = &minus;<span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span><span class=\"pow\">(<i class=\"var\">x<\/i> + 1)<sup>2<\/sup><\/span> + 8<\/span>\n          <span class=\"problem-concept\">More Quadratic Graphs (2 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"split-work\">\n            <div class=\"math-work-area side-left\">\n              <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = &minus;<span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span><span class=\"pow\">(<i class=\"var\">x<\/i> + 1)<sup>2<\/sup><\/span> + 8<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\">Vertex: (&minus;1, 8) &nbsp;|&nbsp; <i class=\"var\">y<\/i>-int: (0, <span class=\"frac\"><span class=\"num\">15<\/span><span class=\"den\">2<\/span><\/span>)<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"2\" style=\"padding-left:44px;\"><span class=\"answer-box\"><i class=\"var\">x<\/i>-ints: <span class=\"pow\">(<i class=\"var\">x<\/i> + 1)<sup>2<\/sup><\/span> = 16 &rArr; (&minus;5, 0), (3, 0)<\/span><\/div>\n            <\/div>\n            <div class=\"side-visual reveal\" data-step=\"0\">\n              <svg class=\"math-svg\" viewBox=\"0 0 300 280\" width=\"300\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp287673\"><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"49.2\" y1=\"24\" x2=\"49.2\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"74.4\" y1=\"24\" x2=\"74.4\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"99.6\" y1=\"24\" x2=\"99.6\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"124.8\" y1=\"24\" x2=\"124.8\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"150.0\" y1=\"24\" x2=\"150.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"175.2\" y1=\"24\" x2=\"175.2\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"200.4\" y1=\"24\" x2=\"200.4\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"225.6\" y1=\"24\" x2=\"225.6\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"250.8\" y1=\"24\" x2=\"250.8\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"276.0\" y1=\"24\" x2=\"276.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"256.0\" x2=\"276\" y2=\"256.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"236.7\" x2=\"276\" y2=\"236.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"217.3\" x2=\"276\" y2=\"217.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"198.0\" x2=\"276\" y2=\"198.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"178.7\" x2=\"276\" y2=\"178.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"159.3\" x2=\"276\" y2=\"159.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"140.0\" x2=\"276\" y2=\"140.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"120.7\" x2=\"276\" y2=\"120.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"101.3\" x2=\"276\" y2=\"101.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"82.0\" x2=\"276\" y2=\"82.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"62.7\" x2=\"276\" y2=\"62.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"43.3\" x2=\"276\" y2=\"43.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"276\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"217.3\" x2=\"282\" y2=\"217.3\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"286,217.3 279,213.3 279,221.3\" fill=\"#1e293b\"/><polygon points=\"14,217.3 21,213.3 21,221.3\" fill=\"#1e293b\"/><text x=\"289\" y=\"221.3\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"175.2\" y1=\"18\" x2=\"175.2\" y2=\"262\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"175.2,14 171.2,21 179.2,21\" fill=\"#1e293b\"/><polygon points=\"175.2,266 171.2,259 179.2,259\" fill=\"#1e293b\"/><text x=\"181.2\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"230.3\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;6<\/text><text x=\"74.4\" y=\"230.3\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"124.8\" y=\"230.3\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"225.6\" y=\"230.3\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"276.0\" y=\"230.3\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"169.2\" y=\"259.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"169.2\" y=\"181.7\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"169.2\" y=\"143.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"169.2\" y=\"104.3\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">6<\/text><text x=\"169.2\" y=\"65.7\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">8<\/text><text x=\"169.2\" y=\"27.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">10<\/text><g clip-path=\"url(#cp287673)\"><polyline class=\"reveal\" data-step=\"2\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.6\" points=\"24.0,304.3 27.1,292.4 30.3,280.8 33.5,269.4 36.6,258.4 39.8,247.7 42.9,237.3 46.0,227.2 49.2,217.3 52.4,207.8 55.5,198.6 58.7,189.7 61.8,181.1 65.0,172.8 68.1,164.8 71.2,157.1 74.4,149.7 77.5,142.6 80.7,135.8 83.8,129.3 87.0,123.1 90.2,117.2 93.3,111.6 96.4,106.3 99.6,101.3 102.8,96.7 105.9,92.3 109.1,88.2 112.2,84.4 115.3,80.9 118.5,77.8 121.7,74.9 124.8,72.3 127.9,70.1 131.1,68.1 134.2,66.4 137.4,65.1 140.6,64.0 143.7,63.3 146.8,62.8 150.0,62.7 153.1,62.8 156.3,63.3 159.4,64.0 162.6,65.1 165.8,66.4 168.9,68.1 172.1,70.1 175.2,72.3 178.4,74.9 181.5,77.8 184.6,80.9 187.8,84.4 190.9,88.2 194.1,92.3 197.2,96.7 200.4,101.3 203.6,106.3 206.7,111.6 209.9,117.2 213.0,123.1 216.1,129.3 219.3,135.8 222.4,142.6 225.6,149.7 228.8,157.1 231.9,164.8 235.1,172.8 238.2,181.1 241.4,189.7 244.5,198.6 247.6,207.8 250.8,217.3 253.9,227.2 257.1,237.3 260.2,247.7 263.4,258.4 266.6,269.4 269.7,280.8 272.9,292.4 276.0,304.3\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"150.0\" cy=\"62.7\" r=\"4.6\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"156.0\" y=\"58.7\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(-1,8)<\/text><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"49.2\" cy=\"217.3\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"250.8\" cy=\"217.3\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><\/svg>\n            <\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Look at Example 4 on page 162: graph f of x equals negative one half times x plus 1 squared plus 8. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Vertex form immediately gives vertex negative 1 comma 8, and f of 0 gives y-intercept 0 comma 7.5.", "highlight": [1]}, {"reveal": [2], "speech": "Using the square root property, x plus 1 squared equals 16, giving x-intercepts negative 5 comma 0 and 3 comma 0. Connect them in a smooth downward parabola.", "highlight": [2]}]}, {"menuLabel": "6. Example 5C (Page 163)", "pageLabel": "Course Packet · Page 163", "pageShort": "Page 163", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 5C &mdash; Given <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> &minus; 6<i class=\"var\">x<\/i> + 4, find <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i> + 5)<\/span>\n          <span class=\"problem-concept\">Mixed Function Practice (1 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"math-work-area\">\n            <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i> + 5) = <span class=\"pow\">(<i class=\"var\">x<\/i> + 5)<sup>2<\/sup><\/span> &minus; 6(<i class=\"var\">x<\/i> + 5) + 4<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i> + 5) = <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> + 10<i class=\"var\">x<\/i> + 25 &minus; 6<i class=\"var\">x<\/i> &minus; 30 + 4<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"2\" style=\"padding-left:44px;\"><span class=\"answer-box\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i> + 5) = <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> + 4<i class=\"var\">x<\/i> &minus; 1<\/span><\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Turn to page 163 for Example 5C: given f of x equals x squared minus 6 x plus 4, find f of x plus 5. Let's think about it. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Expand x plus 5 squared to get x squared plus 10 x plus 25, and distribute negative 6 to get negative 6 x minus 30, plus 4.", "highlight": [1]}, {"reveal": [2], "speech": "Combine like terms to get f of x plus 5 equals x squared plus 4 x minus 1.", "highlight": [2]}]}, {"menuLabel": "7. Example 5F (Page 163)", "pageLabel": "Course Packet · Page 163", "pageShort": "Page 163", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 5F &mdash; Solve <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = <i class=\"var\">g<\/i>(<i class=\"var\">x<\/i>) for <i class=\"var\">x<\/i><\/span>\n          <span class=\"problem-concept\">Mixed Function Practice (2 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"math-work-area\">\n            <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> &minus; 6<i class=\"var\">x<\/i> + 4 = &minus;2<i class=\"var\">x<\/i> + 25<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\"><span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> &minus; 4<i class=\"var\">x<\/i> &minus; 21 = 0<\/span><\/div><div class=\"math-line given reveal\" data-step=\"2\" style=\"color:var(--ink-step);\"><span class=\"expr\">(<i class=\"var\">x<\/i> &minus; 7)(<i class=\"var\">x<\/i> + 3) = 0<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\" style=\"padding-left:44px;\"><span class=\"answer-box\"><i class=\"var\">x<\/i> = 7, &nbsp; <i class=\"var\">x<\/i> = &minus;3<\/span><\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Look at Example 5F on page 163: solve f of x equals g of x, where f of x is x squared minus 6 x plus 4 and g of x is negative 2 x plus 25. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Add 2 x and subtract 25 from both sides to set equal to zero: x squared minus 4 x minus 21 equals 0.", "highlight": [1]}, {"reveal": [2], "speech": "Factor as x minus 7 times x plus 3 equals 0.", "highlight": [2]}, {"reveal": [3], "speech": "Setting each factor to zero gives x equals 7 and x equals negative 3. Fantastic work completing Unit 3!", "highlight": [3]}]}];
+
+    const state = {
+      slideIdx: 0,
+      stepIdx: -1,
+      isPlaying: false,
+      isThinkingPause: false,
+      thinkRemaining: 0,
+      thinkTimerId: null,
+      stepTimerId: null,
+      rate: 0.96,
+      pauseDuration: 60,
+      muted: false,
+      showSubtitles: false,
+      currentCaption: "",
+      selectedVoiceURI: "",
+      voices: [],
+      runToken: 0
+    };
+
+    const els = {
+      slideSelect: document.getElementById("slideSelect"),
+      topPagePill: document.getElementById("topPagePill"),
+      boardPageTag: document.getElementById("boardPageTag"),
+      boardBody: document.getElementById("boardBody"),
+      voiceIndicator: document.getElementById("voiceIndicator"),
+      voiceStatusText: document.getElementById("voiceStatusText"),
+      pauseBanner: document.getElementById("pauseBanner"),
+      pauseClock: document.getElementById("pauseClock"),
+      resumeThinkBtn: document.getElementById("resumeThinkBtn"),
+      startOverlay: document.getElementById("startOverlay"),
+      startVideoBtn: document.getElementById("startVideoBtn"),
+      playPauseBtn: document.getElementById("playPauseBtn"),
+      prevSlideBtn: document.getElementById("prevSlideBtn"),
+      nextSlideBtn: document.getElementById("nextSlideBtn"),
+      replaySlideBtn: document.getElementById("replaySlideBtn"),
+      fullscreenBtn: document.getElementById("fullscreenBtn"),
+      progressTrack: document.getElementById("progressTrack"),
+      progressFill: document.getElementById("progressFill"),
+      slideCounter: document.getElementById("slideCounter"),
+      optionsBtn: document.getElementById("optionsBtn"),
+      optionsPanel: document.getElementById("optionsPanel"),
+      speedSelect: document.getElementById("speedSelect"),
+      pauseDurationSelect: document.getElementById("pauseDurationSelect"),
+      voiceSelect: document.getElementById("voiceSelect"),
+      subtitlesToggle: document.getElementById("subtitlesToggle"),
+      subtitlesBtn: document.getElementById("subtitlesBtn"),
+      subtitleBar: document.getElementById("subtitleBar"),
+      muteToggle: document.getElementById("muteToggle"),
+      appShell: document.getElementById("appShell")
+    };
+
+    SLIDES.forEach((s, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = s.menuLabel;
+      els.slideSelect.appendChild(opt);
+    });
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      if (!all.length) return;
+      const english = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      state.voices = english.length ? english : all;
+
+      const prev = state.selectedVoiceURI;
+      els.voiceSelect.innerHTML = "";
+      state.voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = v.name + " (" + v.lang + ")";
+        els.voiceSelect.appendChild(opt);
+      });
+
+      if (prev && state.voices.some((v) => v.voiceURI === prev)) {
+        state.selectedVoiceURI = prev;
+      } else {
+        const preferred =
+          state.voices.find((v) => /natural|aria|jenny|zira|samantha|google us english/i.test(v.name)) ||
+          state.voices.find((v) => v.lang.toLowerCase() === "en-us") ||
+          state.voices[0];
+        state.selectedVoiceURI = preferred ? preferred.voiceURI : "";
+      }
+      els.voiceSelect.value = state.selectedVoiceURI;
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function clearTimersAndSpeech() {
+      state.runToken++;
+      if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+      if (state.thinkTimerId) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; }
+      state.isThinkingPause = false;
+      els.pauseBanner.classList.remove("visible");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function setVoiceStatus(mode, text) {
+      els.voiceIndicator.classList.remove("speaking", "thinking");
+      if (mode) els.voiceIndicator.classList.add(mode);
+      els.voiceStatusText.textContent = text;
+    }
+
+    function updateSubtitlesDisplay() {
+      els.subtitlesToggle.checked = state.showSubtitles;
+      els.subtitlesBtn.setAttribute("aria-pressed", String(state.showSubtitles));
+      els.subtitlesBtn.classList.toggle("cc-active", state.showSubtitles);
+      if (state.showSubtitles && state.currentCaption && !state.isThinkingPause) {
+        els.subtitleBar.textContent = state.currentCaption;
+        els.subtitleBar.classList.add("visible");
+      } else {
+        els.subtitleBar.classList.remove("visible");
+      }
+    }
+
+    function updateChrome() {
+      const slide = SLIDES[state.slideIdx];
+      els.topPagePill.textContent = slide.pageShort;
+      els.boardPageTag.textContent = slide.pageLabel;
+      els.slideSelect.value = String(state.slideIdx);
+      els.slideCounter.textContent = "Slide " + (state.slideIdx + 1) + " / " + SLIDES.length;
+
+      const totalSteps = Math.max(1, slide.steps.length);
+      const fracSlide = (state.slideIdx + Math.max(0, state.stepIdx + 1) / totalSteps) / SLIDES.length;
+      els.progressFill.style.width = Math.min(100, Math.round(fracSlide * 100)) + "%";
+
+      if (state.isThinkingPause) {
+        els.playPauseBtn.textContent = "\u25B6 Resume";
+        els.playPauseBtn.classList.add("pause-active");
+      } else if (state.isPlaying) {
+        els.playPauseBtn.textContent = "\u23F8 PAUSE";
+        els.playPauseBtn.classList.remove("pause-active");
+      } else {
+        els.playPauseBtn.textContent = "\u25B6 Play";
+        els.playPauseBtn.classList.remove("pause-active");
+      }
+    }
+
+    function renderSlide(idx) {
+      state.slideIdx = idx;
+      state.stepIdx = -1;
+      els.boardBody.innerHTML = SLIDES[idx].html;
+      updateChrome();
+    }
+
+    function applyStepVisuals(step) {
+      els.boardBody.querySelectorAll(".reveal").forEach((el) => el.classList.remove("active-highlight"));
+      if (step.reveal) {
+        step.reveal.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("shown"));
+        });
+      }
+      if (step.highlight) {
+        step.highlight.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("active-highlight"));
+        });
+      }
+    }
+
+    function speakText(text, token, onComplete) {
+      const words = text.trim().split(/\s+/).length;
+      const estimatedMs = Math.max(1800, Math.round((words / (2.55 * state.rate)) * 1000) + 550);
+
+      if (state.muted || !("speechSynthesis" in window)) {
+        setVoiceStatus("speaking", state.muted ? "Muted" : "Narrating");
+        state.stepTimerId = setTimeout(() => {
+          if (token === state.runToken && state.isPlaying) onComplete();
+        }, estimatedMs);
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = state.rate;
+        utter.pitch = 1.0;
+        const chosen = state.voices.find((v) => v.voiceURI === state.selectedVoiceURI);
+        if (chosen) utter.voice = chosen;
+
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+          if (token === state.runToken && state.isPlaying) {
+            state.stepTimerId = setTimeout(() => {
+              if (token === state.runToken && state.isPlaying) onComplete();
+            }, 420);
+          }
+        };
+
+        utter.onstart = () => { if (token === state.runToken) setVoiceStatus("speaking", "Narrating"); };
+        utter.onend = done;
+        utter.onerror = done;
+
+        state.stepTimerId = setTimeout(done, estimatedMs + 6500);
+        setVoiceStatus("speaking", "Narrating");
+        window.speechSynthesis.speak(utter);
+      } catch (_err) {
+        state.stepTimerId = setTimeout(() => {
+          if (token === state.runToken && state.isPlaying) onComplete();
+        }, estimatedMs);
+      }
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m + ":" + String(s).padStart(2, "0");
+    }
+
+    function enterThinkPause(token) {
+      if (state.pauseDuration <= 0) { advanceStep(); return; }
+      state.isThinkingPause = true;
+      state.thinkRemaining = state.pauseDuration;
+      els.pauseClock.textContent = formatClock(state.thinkRemaining);
+      els.pauseBanner.classList.add("visible");
+      setVoiceStatus("thinking", "PAUSE \u00B7 Your Turn");
+      updateChrome();
+      updateSubtitlesDisplay();
+
+      state.thinkTimerId = setInterval(() => {
+        if (token !== state.runToken) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; return; }
+        state.thinkRemaining--;
+        els.pauseClock.textContent = formatClock(Math.max(0, state.thinkRemaining));
+        if (state.thinkRemaining <= 0) {
+          clearInterval(state.thinkTimerId);
+          state.thinkTimerId = null;
+          state.isThinkingPause = false;
+          els.pauseBanner.classList.remove("visible");
+          updateChrome();
+          advanceStep();
+        }
+      }, 1000);
+    }
+
+    function runCurrentStep() {
+      const slide = SLIDES[state.slideIdx];
+      const step = slide.steps[state.stepIdx];
+      if (!step) return;
+      const token = ++state.runToken;
+      state.currentCaption = step.speech;
+      applyStepVisuals(step);
+      updateChrome();
+      updateSubtitlesDisplay();
+      speakText(step.speech, token, () => {
+        if (token !== state.runToken || !state.isPlaying) return;
+        if (step.thinkPause && state.pauseDuration > 0) enterThinkPause(token);
+        else advanceStep();
+      });
+    }
+
+    function advanceStep() {
+      const slide = SLIDES[state.slideIdx];
+      if (state.stepIdx + 1 < slide.steps.length) {
+        state.stepIdx++;
+        runCurrentStep();
+      } else if (state.slideIdx + 1 < SLIDES.length) {
+        const token = state.runToken;
+        state.stepTimerId = setTimeout(() => {
+          if (token !== state.runToken || !state.isPlaying) return;
+          renderSlide(state.slideIdx + 1);
+          state.stepIdx = 0;
+          runCurrentStep();
+        }, 700);
+      } else {
+        state.isPlaying = false;
+        setVoiceStatus("", "Lesson Complete");
+        updateChrome();
+      }
+    }
+
+    function startOrResume() {
+      els.startOverlay.classList.add("hidden");
+      if (state.isThinkingPause) {
+        clearTimersAndSpeech();
+        state.isPlaying = true;
+        advanceStep();
+        return;
+      }
+      if (!state.isPlaying) {
+        state.isPlaying = true;
+        if (state.stepIdx < 0) {
+          state.stepIdx = 0;
+          runCurrentStep();
+        } else if (state.slideIdx === SLIDES.length - 1 && state.stepIdx >= SLIDES[state.slideIdx].steps.length - 1) {
+          renderSlide(0);
+          state.stepIdx = 0;
+          runCurrentStep();
+        } else {
+          runCurrentStep();
+        }
+        updateChrome();
+      }
+    }
+
+    function pauseLecture() {
+      clearTimersAndSpeech();
+      state.isPlaying = false;
+      setVoiceStatus("thinking", "Paused");
+      updateChrome();
+    }
+
+    function jumpToSlide(idx, autoPlay) {
+      const clamped = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      clearTimersAndSpeech();
+      els.startOverlay.classList.add("hidden");
+      renderSlide(clamped);
+      if (autoPlay) {
+        state.isPlaying = true;
+        state.stepIdx = 0;
+        runCurrentStep();
+      } else {
+        state.isPlaying = false;
+        state.stepIdx = 0;
+        applyStepVisuals(SLIDES[clamped].steps[0]);
+        setVoiceStatus("", "Paused");
+        updateChrome();
+      }
+    }
+
+    els.startVideoBtn.addEventListener("click", () => { els.startOverlay.classList.add("hidden"); jumpToSlide(0, true); });
+    els.playPauseBtn.addEventListener("click", () => {
+      if (state.isThinkingPause) startOrResume();
+      else if (state.isPlaying) pauseLecture();
+      else startOrResume();
+    });
+    els.resumeThinkBtn.addEventListener("click", () => startOrResume());
+    els.prevSlideBtn.addEventListener("click", () => jumpToSlide(state.slideIdx - 1, state.isPlaying));
+    els.nextSlideBtn.addEventListener("click", () => jumpToSlide(state.slideIdx + 1, state.isPlaying));
+    els.replaySlideBtn.addEventListener("click", () => jumpToSlide(state.slideIdx, true));
+    els.slideSelect.addEventListener("change", (e) => jumpToSlide(Number(e.target.value), true));
+    els.progressTrack.addEventListener("click", (e) => {
+      const rect = els.progressTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
+      jumpToSlide(Math.floor(ratio * SLIDES.length), true);
+    });
+
+    els.optionsBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = els.optionsPanel.classList.toggle("open");
+      els.optionsBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!els.optionsPanel.contains(e.target) && e.target !== els.optionsBtn) {
+        els.optionsPanel.classList.remove("open");
+        els.optionsBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    els.speedSelect.addEventListener("change", (e) => { state.rate = Number(e.target.value); });
+    els.pauseDurationSelect.addEventListener("change", (e) => { state.pauseDuration = Number(e.target.value); });
+    els.voiceSelect.addEventListener("change", (e) => { state.selectedVoiceURI = e.target.value; });
+    els.subtitlesBtn.addEventListener("click", () => {
+      state.showSubtitles = !state.showSubtitles;
+      updateSubtitlesDisplay();
+    });
+    els.subtitlesToggle.addEventListener("change", (e) => {
+      state.showSubtitles = e.target.checked;
+      updateSubtitlesDisplay();
+    });
+    els.muteToggle.addEventListener("change", (e) => {
+      state.muted = e.target.checked;
+      if (state.muted && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+    els.fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) els.appShell.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+      if (e.code === "Space") { e.preventDefault(); els.playPauseBtn.click(); }
+      else if (e.code === "ArrowRight") { e.preventDefault(); els.nextSlideBtn.click(); }
+      else if (e.code === "ArrowLeft") { e.preventDefault(); els.prevSlideBtn.click(); }
+    });
+
+    renderSlide(0);
+    applyStepVisuals(SLIDES[0].steps[0]);
+  </script>
+</body>
+</html>

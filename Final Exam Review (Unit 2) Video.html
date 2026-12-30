@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M090 Final Exam Review: Unit 2 Video</title>
+  <style>
+    :root {
+      --studio-bg: #0f172a;
+      --chrome-bg: #1e293b;
+      --chrome-border: #334155;
+      --board-bg: #fcfcfa;
+      --board-grid: rgba(148, 163, 184, 0.08);
+      --ink-main: #0f172a;
+      --ink-muted: #475569;
+      --ink-step: #1d4ed8;
+      --ink-answer: #0f766e;
+      --ink-cancel: #dc2626;
+      --spotlight: #fef08a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --pause-amber: #d97706;
+      --pause-bg: #fffbeb;
+      --pause-border: #f59e0b;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-math: "Cambria Math", "Cambria", "Times New Roman", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; width: 100%;
+      background: var(--studio-bg);
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      padding: 6px 10px 8px;
+      gap: 6px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--chrome-bg);
+      border: 1px solid var(--chrome-border);
+      border-radius: 11px;
+      padding: 6px 14px;
+      flex-shrink: 0;
+    }
+
+    .title-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .rev-tag {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .video-title {
+      font-size: 0.95rem; font-weight: 700; color: #f8fafc;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .top-menus { display: flex; align-items: center; gap: 8px; flex-shrink: 0; position: relative; }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #0f172a; color: #e2e8f0; text-decoration: none;
+      border: 1px solid var(--chrome-border); border-radius: 8px;
+      padding: 5px 11px; font-size: 0.82rem; font-weight: 600;
+    }
+    .nav-pill:hover { border-color: #60a5fa; color: #ffffff; }
+
+    .menu-select {
+      background: #0f172a; color: #f1f5f9;
+      border: 1px solid var(--chrome-border); border-radius: 8px;
+      padding: 5px 10px; font-size: 0.82rem; font-family: var(--font-sans);
+      cursor: pointer; max-width: 280px;
+    }
+    .menu-select:hover { border-color: #60a5fa; }
+
+    .dropdown-wrap { position: relative; }
+    .dropdown-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #0f172a; color: #f1f5f9;
+      border: 1px solid var(--chrome-border); border-radius: 8px;
+      padding: 5px 11px; font-size: 0.82rem; font-family: var(--font-sans); cursor: pointer;
+    }
+    .dropdown-btn:hover { border-color: #60a5fa; }
+    .dropdown-panel {
+      display: none; position: absolute; right: 0; top: calc(100% + 8px);
+      width: 265px; background: #1e293b; border: 1px solid #475569;
+      border-radius: 10px; padding: 12px 14px;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.45);
+      z-index: 50; flex-direction: column; gap: 10px;
+    }
+    .dropdown-panel.open { display: flex; }
+    .opt-row { display: flex; flex-direction: column; gap: 4px; }
+    .opt-row label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; font-weight: 600; }
+    .opt-row select {
+      width: 100%; background: #0f172a; color: #f8fafc;
+      border: 1px solid #334155; border-radius: 6px; padding: 6px 8px; font-size: 0.82rem;
+    }
+    .opt-toggle { display: flex; align-items: center; justify-content: space-between; font-size: 0.83rem; color: #e2e8f0; cursor: pointer; }
+
+    /* Full-Screen Continuous Whiteboard */
+    .stage-wrapper {
+      flex: 1; min-height: 0;
+      display: flex; align-items: stretch; justify-content: center;
+    }
+    .whiteboard {
+      width: 100%;
+      height: 100%;
+      background-color: var(--board-bg);
+      background-image:
+        linear-gradient(to right, var(--board-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--board-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+      border: 2px solid rgba(255,255,255,0.14);
+      color: var(--ink-main);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .board-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px 30px;
+      border-bottom: 2px solid #e2e8f0;
+      background: rgba(255,255,255,0.92);
+      flex-shrink: 0;
+    }
+    .section-heading {
+      font-size: clamp(1.05rem, 1.85vh, 1.32rem);
+      font-weight: 800; color: #0f172a;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .page-badge {
+      font-size: 0.84rem; font-weight: 800; color: #1e40af;
+      background: #eff6ff; border: 1.5px solid #bfdbfe;
+      padding: 3px 12px; border-radius: 999px; white-space: nowrap;
+    }
+    .voice-indicator {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.8rem; font-weight: 700; color: #475569;
+      padding: 3px 11px; border-radius: 999px; background: #f1f5f9; border: 1px solid #e2e8f0;
+    }
+    .voice-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .voice-indicator.speaking .voice-dot { background: #16a34a; box-shadow: 0 0 0 4px rgba(22,163,74,0.22); animation: pulseDot 1.2s ease-in-out infinite; }
+    .voice-indicator.thinking .voice-dot { background: #d97706; box-shadow: 0 0 0 4px rgba(217,119,6,0.25); }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.22); opacity: 0.7; } }
+
+    .board-body {
+      flex: 1; min-height: 0;
+      padding: 16px 40px 20px;
+      display: flex; flex-direction: column; justify-content: flex-start;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    /* Goal Slide */
+    .goal-layout {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      gap: 20px; max-width: 980px; margin: 0 auto; width: 100%;
+    }
+    .goal-kicker {
+      font-size: 0.92rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #2563eb;
+    }
+    .goal-title {
+      font-size: clamp(1.9rem, 3.8vh, 2.75rem);
+      font-weight: 900; color: #0f172a; line-height: 1.18;
+    }
+    .goal-list {
+      list-style: none; display: flex; flex-direction: column; gap: 11px;
+      font-size: clamp(1.1rem, 2.0vh, 1.38rem); color: #1e293b; font-weight: 600;
+    }
+    .goal-list li {
+      display: flex; align-items: baseline; gap: 12px;
+      padding: 9px 16px; background: #f8fafc;
+      border-left: 4px solid #2563eb; border-radius: 7px;
+    }
+    .goal-list .bullet { color: #2563eb; font-weight: 900; }
+    .affirmation-banner {
+      background: #ecfdf5; border: 1.5px solid #a7f3d0; color: #065f46;
+      padding: 11px 18px; border-radius: 10px;
+      font-size: clamp(1.0rem, 1.85vh, 1.2rem); font-weight: 700;
+    }
+
+    /* Review Problem Layout */
+    .problem-layout {
+      flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0;
+    }
+    .problem-top {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; flex-shrink: 0;
+    }
+    .problem-badge {
+      font-size: clamp(1.28rem, 2.4vh, 1.78rem);
+      font-weight: 900; color: #0f172a;
+      background: #eff6ff; border-left: 5px solid #2563eb;
+      padding: 7px 16px; border-radius: 8px;
+    }
+    .problem-concept {
+      font-size: 0.9rem; font-weight: 700; color: #334155;
+      background: #f1f5f9; border: 1px solid #cbd5e1;
+      padding: 4px 12px; border-radius: 999px;
+    }
+
+    /* Prominent Clickable Lecture Reference Banner */
+    .ref-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+      background: #fefce8;
+      border: 1.5px solid #facc15;
+      border-left: 5px solid #ca8a04;
+      border-radius: 8px;
+      padding: 7px 14px;
+      flex-shrink: 0;
+    }
+    .ref-text {
+      font-size: clamp(0.92rem, 1.65vh, 1.12rem);
+      font-weight: 700; color: #713f12;
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .ref-label {
+      background: #ca8a04; color: #ffffff;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+    }
+    .ref-bar.workbook-only {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      border-left-color: #334155;
+    }
+    .ref-bar.workbook-only .ref-text { color: #1e293b; }
+    .ref-bar.workbook-only .ref-label { background: #334155; }
+    .ref-actions {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .help-select {
+      background: #0f766e; color: #ffffff;
+      border: 1.5px solid #0d9488; border-radius: 7px;
+      padding: 4px 10px; font-size: 0.84rem; font-weight: 700;
+      font-family: var(--font-sans); cursor: pointer;
+    }
+    .help-select:hover { background: #115e59; }
+    .help-select option { background: #ffffff; color: #0f172a; font-weight: 600; }
+
+    /* Expandable 3-Level Scaffolded Help Drawer */
+    .help-drawer {
+      display: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      border: 2px solid #93c5fd;
+      background: #eff6ff;
+      color: #0f172a;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    .help-drawer.open { display: flex; flex-direction: column; gap: 8px; }
+    .help-drawer.lvl-1 { background: #eff6ff; border-color: #60a5fa; }
+    .help-drawer.lvl-2 { background: #fffbeb; border-color: #f59e0b; }
+    .help-drawer.lvl-3 { background: #f5f3ff; border-color: #8b5cf6; }
+    .help-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+    }
+    .help-badge {
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 3px 10px; border-radius: 999px; color: #ffffff;
+    }
+    .lvl-1 .help-badge { background: #2563eb; }
+    .lvl-2 .help-badge { background: #d97706; }
+    .lvl-3 .help-badge { background: #7c3aed; }
+    .help-btns { display: inline-flex; align-items: center; gap: 5px; }
+    .help-pill {
+      background: #ffffff; color: #1e293b; border: 1.5px solid #cbd5e1;
+      border-radius: 6px; padding: 3px 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .help-pill:hover { border-color: #2563eb; color: #1d4ed8; }
+    .help-pill.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .help-body { font-size: clamp(0.95rem, 1.7vh, 1.14rem); line-height: 1.45; }
+    .help-list { margin-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+    .help-ex-title { font-weight: 800; color: #4c1d95; margin-bottom: 5px; font-family: var(--font-sans); }
+    .help-ex-work {
+      font-family: var(--font-math); font-size: 1.12em;
+      display: flex; flex-direction: column; gap: 5px; padding-left: 8px;
+    }
+    .help-ex-line { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ref-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #1e40af; color: #ffffff; text-decoration: none;
+      font-size: 0.82rem; font-weight: 700;
+      padding: 4px 12px; border-radius: 7px; white-space: nowrap;
+    }
+    .ref-link:hover { background: #1d4ed8; }
+
+    .prob-content {
+      flex: 1; min-height: 0;
+      display: flex; align-items: center; gap: 24px;
+    }
+    .prob-content.stack { flex-direction: column; align-items: stretch; gap: 10px; }
+    .math-work-area {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      gap: clamp(9px, 1.55vh, 16px); padding: 4px 8px;
+    }
+    .math-work-area.compact-steps { gap: clamp(5px, 0.95vh, 10px); }
+    .visual-side {
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 14px;
+    }
+    .math-svg { max-width: 100%; max-height: 290px; width: auto; height: auto; display: block; }
+
+    .reveal {
+      opacity: 0; transform: translateY(7px);
+      transition: opacity 0.4s ease, transform 0.4s ease, background-color 0.3s ease;
+      pointer-events: none;
+    }
+    .reveal.shown { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .reveal.active-highlight { background-color: var(--spotlight); border-radius: 8px; }
+    svg .reveal { transform: none; transition: opacity 0.4s ease; }
+
+    .math-line {
+      font-family: var(--font-math);
+      font-size: clamp(1.36rem, 2.7vh, 1.98rem);
+      line-height: 1.28;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 4px 12px; width: fit-content; max-width: 100%;
+      color: var(--ink-step); flex-wrap: wrap;
+    }
+    .compact-steps .math-line {
+      font-size: clamp(1.16rem, 2.2vh, 1.62rem);
+      padding: 2px 10px;
+    }
+    .math-line.given {
+      color: #0f172a;
+      font-size: clamp(1.66rem, 3.35vh, 2.38rem);
+      font-weight: 800;
+      padding: 5px 12px;
+    }
+    .compact-steps .math-line.given {
+      font-size: clamp(1.42rem, 2.75vh, 1.98rem);
+      font-weight: 800;
+    }
+    .math-line.plain { color: var(--ink-step); padding-left: 12px; }
+    .math-line.final-answer { color: var(--ink-answer); font-weight: 800; margin-top: 2px; }
+    .answer-box {
+      border: 3px solid var(--ink-answer);
+      border-radius: 9px; padding: 4px 14px;
+      background: #f0fdfa; color: var(--ink-answer); font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .eq-sign { width: 22px; text-align: center; font-weight: 700; flex-shrink: 0; }
+
+    /* Native Crisp Math Typography */
+    .expr { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .var { font-style: italic; font-family: var(--font-math); }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; line-height: 1.08; }
+    .frac .num { padding: 1px 5px 2px; border-bottom: 1.8px solid currentColor; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+    .frac .den { padding: 2px 5px 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+    .paren-wrap { display: inline-flex; align-items: center; }
+    .paren-tall { font-size: 1.55em; font-weight: 300; line-height: 0.9; transform: scaleY(1.12); display: inline-block; margin: 0 1px; }
+    .sup-tall { font-size: 0.62em; align-self: flex-start; position: relative; top: -0.22em; margin-left: 1px; line-height: 1; }
+    .pow { display: inline; white-space: nowrap; }
+    .pow sup, sup { font-size: 0.62em; line-height: 0; position: relative; top: -0.48em; vertical-align: baseline; margin-left: 1px; }
+    .subw { display: inline; white-space: nowrap; }
+    .subw sub, sub { font-size: 0.62em; line-height: 0; position: relative; bottom: -0.25em; vertical-align: baseline; }
+    .abs-wrap { display: inline-flex; align-items: center; gap: 2px; }
+    .abs-bar { font-weight: 400; transform: scaleY(1.1); display: inline-block; }
+    .rad-wrap { display: inline-flex; align-items: stretch; white-space: nowrap; }
+    .rad-idx { font-size: 0.55em; position: relative; top: -0.25em; margin-right: -2px; }
+    .rad-sym { font-size: 1.12em; line-height: 1.05; display: inline-flex; align-items: center; }
+    .rad-inner { border-top: 1.7px solid currentColor; padding: 1px 4px 0 3px; margin-top: 2px; display: inline-flex; align-items: center; gap: 3px; }
+    .dot { font-weight: 700; padding: 0 2px; }
+    .cancel { position: relative; display: inline-block; padding: 0 2px; }
+    .cancel::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 2.2px; background: var(--ink-cancel); transform: rotate(-32deg); }
+    .u1 { border-bottom: 2.2px solid #2563eb; padding-bottom: 1px; }
+    .u2 { border-bottom: 3px double #ea580c; padding-bottom: 1px; }
+    .u3 { text-decoration: underline wavy #0f766e; text-underline-offset: 4px; }
+    .word-ans { font-family: var(--font-sans); font-size: 0.84em; font-weight: 800; }
+    .method-tag {
+      font-family: var(--font-sans); font-size: 0.68em; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .method-tag.alt { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .calc-key {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-sans); font-size: 0.72em; font-weight: 700;
+      min-width: 1.5em; padding: 2px 6px; border-radius: 5px;
+      background: #ffffff; color: #0f172a;
+      border: 1.5px solid #64748b; box-shadow: 0 2px 0 #94a3b8;
+      line-height: 1.15; white-space: nowrap;
+    }
+    .calc-key.dark { background: #334155; color: #ffffff; border-color: #1e293b; box-shadow: 0 2px 0 #0f172a; }
+    .calc-key.enter { background: #1d4ed8; color: #ffffff; border-color: #1e3a8a; box-shadow: 0 2px 0 #1e3a8a; }
+    .calc-note { font-family: var(--font-sans); font-size: 0.74em; font-weight: 600; color: #475569; }
+    .math-table { border-collapse: collapse; background: #ffffff; font-family: var(--font-sans); font-size: 0.9rem; border: 1.5px solid #94a3b8; }
+    .math-table th, .math-table td { border: 1px solid #cbd5e1; padding: 5px 12px; text-align: center; color: #0f172a; }
+    .math-table th { background: #eff6ff; font-weight: 700; }
+
+    /* Optional Subtitles Strip (OFF by default) */
+    .subtitle-bar {
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+      width: min(920px, 92%); background: rgba(15, 23, 42, 0.92); color: #f8fafc;
+      padding: 9px 18px; border-radius: 10px;
+      font-size: 0.96rem; line-height: 1.4; text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      display: none; z-index: 12; pointer-events: none;
+    }
+    .subtitle-bar.visible { display: block; }
+
+    /* Inline PAUSE Banner */
+    .pause-banner {
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+      width: min(620px, 92%);
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--pause-bg); border: 2px solid var(--pause-border);
+      border-radius: 12px; padding: 10px 18px;
+      box-shadow: 0 8px 22px rgba(217,119,6,0.18); z-index: 15;
+    }
+    .pause-banner.visible { display: flex; }
+    .pause-badge { background: var(--pause-amber); color: #ffffff; font-weight: 800; font-size: 0.84rem; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 6px; }
+    .pause-msg { font-size: 0.92rem; font-weight: 700; color: #78350f; }
+    .pause-clock { font-family: "Consolas", monospace; font-size: 1.2rem; font-weight: 800; color: #92400e; min-width: 52px; text-align: center; }
+    .resume-btn { background: var(--accent); color: #ffffff; border: none; border-radius: 8px; padding: 7px 14px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .resume-btn:hover { background: var(--accent-hover); }
+
+    /* Start Overlay */
+    .start-overlay {
+      position: absolute; inset: 0; background: rgba(252, 252, 250, 0.95);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; z-index: 20; text-align: center; padding: 32px;
+    }
+    .start-overlay.hidden { display: none; }
+    .start-sub { font-size: 1rem; font-weight: 800; color: #1d4ed8; text-transform: uppercase; letter-spacing: 0.08em; }
+    .start-title { font-size: clamp(1.8rem, 3.6vh, 2.55rem); font-weight: 900; color: #0f172a; line-height: 1.22; max-width: 860px; }
+    .start-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--accent); color: #ffffff; border: none; border-radius: 999px;
+      padding: 15px 36px; font-size: 1.12rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37,99,235,0.35);
+    }
+    .start-btn:hover { background: var(--accent-hover); }
+
+    /* Bottom Controls */
+    .controls-bar {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--chrome-bg); border: 1px solid var(--chrome-border);
+      border-radius: 11px; padding: 6px 14px; flex-shrink: 0;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; }
+    .ctrl-btn {
+      background: #0f172a; color: #f1f5f9; border: 1px solid var(--chrome-border);
+      border-radius: 8px; padding: 6px 11px; font-size: 0.83rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .ctrl-btn:hover { border-color: #60a5fa; background: #172554; }
+    .ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; min-width: 100px; justify-content: center; }
+    .ctrl-btn.primary:hover { background: var(--accent-hover); }
+    .ctrl-btn.pause-active { background: var(--pause-amber); border-color: var(--pause-amber); color: #ffffff; }
+    .ctrl-btn.cc-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .progress-wrap { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 100px; }
+    .progress-track { flex: 1; height: 7px; background: #0f172a; border-radius: 999px; overflow: hidden; border: 1px solid #334155; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #8b5cf6); border-radius: 999px; transition: width 0.3s ease; }
+    .slide-counter { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="top-bar">
+      <div class="title-group">
+        <span class="rev-tag">Review</span>
+        <span class="video-title">M090 Final Exam Review: Unit 2 Video</span>
+      </div>
+      <div class="top-menus">
+        <a class="nav-pill" href="Review%20Videos%20Hub.html">&#9776; All Reviews</a>
+        <select class="menu-select" id="slideSelect" aria-label="Jump to Review Problem"></select>
+        <div class="dropdown-wrap">
+          <button class="dropdown-btn" id="optionsBtn" type="button" aria-expanded="false">Options &#9662;</button>
+          <div class="dropdown-panel" id="optionsPanel">
+            <div class="opt-row">
+              <label for="speedSelect">Narration Speed</label>
+              <select id="speedSelect">
+                <option value="0.88">0.88x (Slower)</option>
+                <option value="0.98" selected>1.0x (Normal)</option>
+                <option value="1.12">1.15x (Faster)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="pauseDurationSelect">Think-Time PAUSE</label>
+              <select id="pauseDurationSelect">
+                <option value="60" selected>1 minute (60s)</option>
+                <option value="120">2 minutes (120s)</option>
+                <option value="30">30 seconds</option>
+                <option value="0">Off (No auto-pause)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="voiceSelect">Lecturer Voice (Single Voice)</label>
+              <select id="voiceSelect"><option value="">Default System Voice</option></select>
+            </div>
+            <label class="opt-toggle">
+              <span>Show Subtitles (CC)</span>
+              <input type="checkbox" id="subtitlesToggle" />
+            </label>
+            <label class="opt-toggle">
+              <span>Mute Narration</span>
+              <input type="checkbox" id="muteToggle" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage-wrapper">
+      <section class="whiteboard" id="whiteboard" aria-live="polite">
+        <div class="board-header">
+          <div class="section-heading">M090 Final Exam Review — Unit 2 (Sections 2.0–2.7)</div>
+          <div class="header-meta">
+            <span class="page-badge" id="pageBadge">Final Exam Review · Pages 1–6</span>
+            <span class="voice-indicator" id="voiceIndicator">
+              <span class="voice-dot"></span>
+              <span id="voiceStatusText">Ready</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="board-body" id="boardBody"></div>
+
+        <div class="subtitle-bar" id="subtitleBar"></div>
+
+        <div class="pause-banner" id="pauseBanner">
+          <span class="pause-badge">PAUSE</span>
+          <span class="pause-msg">Try this review problem yourself!</span>
+          <span class="pause-clock" id="pauseClock">1:00</span>
+          <button class="resume-btn" id="resumeThinkBtn" type="button">Resume &#9654;</button>
+        </div>
+
+        <div class="start-overlay" id="startOverlay">
+          <div class="start-sub">M090 Spring 2027 &middot; Exam Review Video</div>
+          <div class="start-title">M090 Final Exam Review: Unit 2 Video</div>
+          <button class="start-btn" id="startVideoBtn" type="button">&#9654; Start Review Video</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls-bar">
+      <div class="ctrl-group">
+        <button class="ctrl-btn primary" id="playPauseBtn" type="button">&#9654; Play</button>
+        <button class="ctrl-btn" id="prevBtn" type="button">&#9664; Prev</button>
+        <button class="ctrl-btn" id="nextBtn" type="button">Next &#9654;</button>
+        <button class="ctrl-btn" id="replayBtn" type="button">&#8634; Replay</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 14</span>
+      </div>
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="subtitlesBtn" type="button" aria-pressed="false">CC Subtitles</button>
+        <button class="ctrl-btn" id="fullscreenBtn" type="button">&#9974; Full</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SLIDES = [{"menuLabel": "1. Review Goals & Study Guide", "pageShort": "Final Exam Review (Unit 2) · Pages 1–6", "html": "\n<div class=\"goal-layout\">\n  <div class=\"goal-kicker reveal\" data-step=\"0\">Exam Review Overview &middot; Final Exam Review (Unit 2) · Pages 1–6<\/div>\n  <h1 class=\"goal-title reveal\" data-step=\"0\">Final Exam Review: Unit 2 Video (Problems #1–#16)<\/h1>\n  <ul class=\"goal-list\"><li class=\"reveal\" data-step=\"1\"><span class=\"bullet\">&#9656;<\/span><span>Calculate slopes and write equations of lines from point-slope, two points, parallel & perpendicular lines (Sections 2.1–2.3)<\/span><\/li><li class=\"reveal\" data-step=\"2\"><span class=\"bullet\">&#9656;<\/span><span>Graph linear equations, identify functions, and evaluate or solve function notation (Sections 2.4–2.5)<\/span><\/li><li class=\"reveal\" data-step=\"3\"><span class=\"bullet\">&#9656;<\/span><span>Read linear graphs (intercepts, slope, domain & range) and build real-world linear models (Sections 2.5–2.7)<\/span><\/li><li class=\"reveal\" data-step=\"4\"><span class=\"bullet\">&#9656;<\/span><span>Every slide includes a clickable Lecture Reference showing the exact Section, page, and example to review!<\/span><\/li><\/ul>\n  <div class=\"affirmation-banner reveal\" data-step=\"5\">Mastering slope, intercepts, and function notation prepares you for every linear problem on the Final!<\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Hello everyone. Welcome to the M090 Final Exam Review for Unit 2, covering Problems 1 through 16."}, {"reveal": [1], "highlight": [1], "speech": "First, we will review calculating slopes and writing equations of lines—including parallel and perpendicular lines—from Sections 2.1 through 2.3."}, {"reveal": [2], "highlight": [2], "speech": "Next, we will identify functions and practice evaluating and solving linear functions from Sections 2.4 and 2.5."}, {"reveal": [3], "highlight": [3], "speech": "Finally, we will analyze linear graphs and model real-world applications from Sections 2.5 through 2.7."}, {"reveal": [4], "highlight": [4], "speech": "Click the Lecture Reference link on any slide whenever you want to revisit the matching Lecture Video and Course Packet examples."}, {"reveal": [5], "highlight": [5], "speech": "Remember: mastering slope, intercepts, and function notation prepares you for every linear problem on the Final. Let's begin!"}]}, {"menuLabel": "Problem #1A–D (Page 1)", "pageShort": "Final Rev. Page 1", "refSection": "2.2", "refSummary": "Section 2.2 Lecture Video &middot; Course Packet Page 73 &middot; Examples 1A–1D", "help": {"level1": "<ul class=\"help-list\"><li>Use the slope formula: rise over run = (y&#8322; &minus; y&#8321;) / (x&#8322; &minus; x&#8321;) — always put <b>y on top<\/b>!<\/li><li>Watch double negatives carefully, and remember 0 / k = 0 while k / 0 is Undefined.<\/li><\/ul>", "level2": "<ul class=\"help-list\"><li>Step 1: Label your points (x&#8321;, y&#8321;) and (x&#8322;, y&#8322;).<\/li><li>Step 2: Subtract the y-values in the numerator and the x-values in the exact same order in the denominator.<\/li><li>Step 3: Simplify using prime factorization before canceling.<\/li><\/ul>", "level3": "<div class=\"help-ex-title\">Similar Example: Find slope through (&minus;2, 5) and (4, &minus;7)<\/div><div class=\"help-ex-work\"><div class=\"help-ex-line\"><i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">&minus;7 &minus; 5<\/span><span class=\"den\">4 &minus; (&minus;2)<\/span><\/span> = <span class=\"frac\"><span class=\"num\">&minus;12<\/span><span class=\"den\">6<\/span><\/span> = <span class=\"frac\"><span class=\"num\">&minus;2 <span class=\"dot\">&middot;<\/span> <span class=\"cancel\">2<\/span> <span class=\"dot\">&middot;<\/span> <span class=\"cancel\">3<\/span><\/span><span class=\"den\"><span class=\"cancel\">2<\/span> <span class=\"dot\">&middot;<\/span> <span class=\"cancel\">3<\/span><\/span><\/span><\/div><div class=\"help-ex-line\">= <span class=\"answer-box\">&minus;2<\/span><\/div><\/div>", "speech1": "Hint: use y 2 minus y 1 over x 2 minus x 1, keeping y-values in the numerator and watching negative signs.", "speech2": "Guidance: label both points, subtract y-coordinates on top and x-coordinates in the same order on bottom, then reduce using prime factorization.", "speech3": "Similar example: slope through negative 2 comma 5 and 4 comma negative 7 is negative 7 minus 5 over 4 minus negative 2, which is negative 12 over 6, canceling to negative 2."}, "html": "\n<div class=\"problem-layout\">\n  <div class=\"problem-top reveal\" data-step=\"0\">\n    <span class=\"problem-badge\">Problem #1A–D &mdash; Calculate Slope Between Two Points (A–D)<\/span>\n    <span class=\"problem-concept\">Slope Formula<\/span>\n  <\/div>\n  <div class=\"ref-bar reveal\" data-step=\"0\">\n    <span class=\"ref-text\"><span class=\"ref-label\">Lecture Reference<\/span> Section 2.2 Lecture Video &middot; Course Packet Page 73 &middot; Examples 1A–1D<\/span>\n    <span class=\"ref-actions\"><select class=\"help-select\" aria-label=\"Select Help Level\"><option value=\"0\" selected>Need Help? (3 Levels &#9662;)<\/option><option value=\"1\">Level 1: Small Hint(s)<\/option><option value=\"2\">Level 2: Guidance (No Full Solution)<\/option><option value=\"3\">Level 3: Step-by-Step Similar Example<\/option><\/select><a class=\"ref-link\" href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.2%20-%20Slope%20of%20a%20Line%20Video.html\" target=\"_blank\" rel=\"noopener\">Open Section 2.2 Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"help-drawer\" aria-live=\"polite\"><\/div>\n  <div class=\"prob-content\">\n    <div class=\"math-work-area compact-steps\"><div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\"><span class=\"subw\"><i class=\"var\">y<\/i><sub>2<\/sub><\/span> &minus; <span class=\"subw\"><i class=\"var\">y<\/i><sub>1<\/sub><\/span><\/span><span class=\"den\"><span class=\"subw\"><i class=\"var\">x<\/i><sub>2<\/sub><\/span> &minus; <span class=\"subw\"><i class=\"var\">x<\/i><sub>1<\/sub><\/span><\/span><\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"1\"><span class=\"expr\">A. (1,2) &amp; (4,8): <i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">8&minus;2<\/span><span class=\"den\">4&minus;1<\/span><\/span> = <span class=\"frac\"><span class=\"num\">2<span class=\"dot\">&middot;<\/span><span class=\"cancel\">3<\/span><\/span><span class=\"den\"><span class=\"cancel\">3<\/span><\/span><\/span> = <span class=\"answer-box\">2<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">B. (&minus;1,7) &amp; (4,&minus;18): <i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">&minus;18&minus;7<\/span><span class=\"den\">4&minus;(&minus;1)<\/span><\/span> = <span class=\"frac\"><span class=\"num\">&minus;5<span class=\"dot\">&middot;<\/span><span class=\"cancel\">5<\/span><\/span><span class=\"den\"><span class=\"cancel\">5<\/span><\/span><\/span> = <span class=\"answer-box\">&minus;5<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">C. (0,3) &amp; (7,0): <i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">0&minus;3<\/span><span class=\"den\">7&minus;0<\/span><\/span> = <span class=\"answer-box\">&minus;<span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">7<\/span><\/span><\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\">D. (&minus;3,6) &amp; (&minus;1,9): <i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">9&minus;6<\/span><span class=\"den\">&minus;1&minus;(&minus;3)<\/span><\/span> = <span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">2<\/span><\/span><\/span><\/div><\/div>\n    \n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Problem 1 parts A through D on page 1: calculate the slope between each pair of points. Refer to Section 2.2, Page 73, Examples 1A through 1D. Pause and try them yourself!", "thinkPause": true}, {"reveal": [1], "speech": "In part A, 8 minus 2 over 4 minus 1 is 6 over 3, which prime factors and cancels to 2.", "highlight": [1]}, {"reveal": [2], "speech": "In part B, negative 18 minus 7 over 4 minus negative 1 is negative 25 over 5, canceling 5s to give negative 5.", "highlight": [2]}, {"reveal": [3], "speech": "In part C, 0 minus 3 over 7 minus 0 equals negative 3 sevenths.", "highlight": [3]}, {"reveal": [4], "speech": "In part D, 9 minus 6 over negative 1 minus negative 3 equals 3 halves.", "highlight": [4]}]}, {"menuLabel": "Problem #2–#5 (Page 1)", "pageShort": "Final Rev. Page 1", "refSection": "2.3", "refSummary": "Section 2.3 Lecture Video &middot; Course Packet Page 79 &middot; Examples 1–3", "help": {"level1": "<ul class=\"help-list\"><li>If given two points, always find the <b>slope m first<\/b>!<\/li><li>Then use point-slope form y &minus; y&#8321; = m(x &minus; x&#8321;) with either point (or y = mx + b if you already know the y-intercept).<\/li><\/ul>", "level2": "<ul class=\"help-list\"><li>Step 1: Compute slope m = (y&#8322; &minus; y&#8321;) / (x&#8322; &minus; x&#8321;) if two points are given.<\/li><li>Step 2: Substitute m and one point (x&#8321;, y&#8321;) into y &minus; y&#8321; = m(x &minus; x&#8321;).<\/li><li>Step 3: Distribute and isolate y (using an LCD if combining fractions), and write in function notation if requested.<\/li><\/ul>", "level3": "<div class=\"help-ex-title\">Similar Example: Linear function through (2, 1) and (5, 7)<\/div><div class=\"help-ex-work\"><div class=\"help-ex-line\"><i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">7 &minus; 1<\/span><span class=\"den\">5 &minus; 2<\/span><\/span> = <span class=\"frac\"><span class=\"num\">2 <span class=\"dot\">&middot;<\/span> <span class=\"cancel\">3<\/span><\/span><span class=\"den\"><span class=\"cancel\">3<\/span><\/span><\/span> = 2<\/div><div class=\"help-ex-line\"><i class=\"var\">y<\/i> &minus; 1 = 2(<i class=\"var\">x<\/i> &minus; 2) &rArr; <i class=\"var\">y<\/i> = 2<i class=\"var\">x<\/i> &minus; 3 &rArr; <span class=\"answer-box\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 2<i class=\"var\">x<\/i> &minus; 3<\/span><\/div><\/div>", "speech1": "Hint: find the slope first if given two points, then substitute the slope and one point into point-slope form.", "speech2": "Guidance: calculate slope m, plug m and a point into point-slope form, distribute, solve for y, and write using the requested function name.", "speech3": "Similar example: through 2 comma 1 and 5 comma 7, the slope is 6 over 3 equals 2. Point-slope gives y minus 1 equals 2 times x minus 2, so f of x equals 2 x minus 3."}, "html": "\n<div class=\"problem-layout\">\n  <div class=\"problem-top reveal\" data-step=\"0\">\n    <span class=\"problem-badge\">Problem #2–#5 &mdash; Find Line Equations from Slope & Point (#2–#5)<\/span>\n    <span class=\"problem-concept\">Point-Slope Form<\/span>\n  <\/div>\n  <div class=\"ref-bar reveal\" data-step=\"0\">\n    <span class=\"ref-text\"><span class=\"ref-label\">Lecture Reference<\/span> Section 2.3 Lecture Video &middot; Course Packet Page 79 &middot; Examples 1–3<\/span>\n    <span class=\"ref-actions\"><select class=\"help-select\" aria-label=\"Select Help Level\"><option value=\"0\" selected>Need Help? (3 Levels &#9662;)<\/option><option value=\"1\">Level 1: Small Hint(s)<\/option><option value=\"2\">Level 2: Guidance (No Full Solution)<\/option><option value=\"3\">Level 3: Step-by-Step Similar Example<\/option><\/select><a class=\"ref-link\" href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.3%20-%20Finding%20the%20Equation%20of%20a%20Line%20Video.html\" target=\"_blank\" rel=\"noopener\">Open Section 2.3 Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"help-drawer\" aria-live=\"polite\"><\/div>\n  <div class=\"prob-content\">\n    <div class=\"math-work-area compact-steps\"><div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\">Point-slope form: <i class=\"var\">y<\/i> &minus; <span class=\"subw\"><i class=\"var\">y<\/i><sub>1<\/sub><\/span> = <i class=\"var\">m<\/i>(<i class=\"var\">x<\/i> &minus; <span class=\"subw\"><i class=\"var\">x<\/i><sub>1<\/sub><\/span>)<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"1\"><span class=\"expr\">#2. <i class=\"var\">m<\/i>=7, (0,&minus;1): <i class=\"var\">y<\/i>+1 = 7(<i class=\"var\">x<\/i>&minus;0) &rArr; <span class=\"answer-box\"><i class=\"var\">y<\/i> = 7<i class=\"var\">x<\/i> &minus; 1<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">#3. <i class=\"var\">m<\/i>=&minus;3, (&minus;2,7): <i class=\"var\">y<\/i>&minus;7 = &minus;3(<i class=\"var\">x<\/i>+2) &rArr; <span class=\"answer-box\"><i class=\"var\">y<\/i> = &minus;3<i class=\"var\">x<\/i> + 1<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">#4. <i class=\"var\">m<\/i>=0, (&minus;2,7): <i class=\"var\">y<\/i>&minus;7 = 0(<i class=\"var\">x<\/i>+2) &rArr; <span class=\"answer-box\"><i class=\"var\">y<\/i> = 7<\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\">#5. <i class=\"var\">m<\/i>=5, (1,4): <i class=\"var\">y<\/i>&minus;4 = 5(<i class=\"var\">x<\/i>&minus;1) &rArr; <i class=\"var\">y<\/i> = 5<i class=\"var\">x<\/i> &minus; 1<\/span><\/div><\/div>\n    \n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Problems 2 through 5 on page 1: write each line equation given slope and a point. Refer to Section 2.3, Page 79, Examples 1 through 3. Pause and try them yourself!", "thinkPause": true}, {"reveal": [1], "speech": "For Problem 2, slope 7 and y-intercept 0 comma negative 1 gives y equals 7 x minus 1.", "highlight": [1]}, {"reveal": [2], "speech": "For Problem 3, y minus 7 equals negative 3 times x plus 2 expands to y equals negative 3 x plus 1.", "highlight": [2]}, {"reveal": [3], "speech": "For Problem 4, slope 0 means a horizontal line through y equals 7, so y equals 7.", "highlight": [3]}, {"reveal": [4], "speech": "For Problem 5, y minus 4 equals 5 times x minus 1 simplifies to y equals 5 x minus 1.", "highlight": [4]}]}, {"menuLabel": "Problem #6A–B (Page 2)", "pageShort": "Final Rev. Page 2", "refSection": "2.3", "refSummary": "Section 2.3 Lecture Video &middot; Course Packet Page 79 &middot; Examples 2 & 3", "help": {"level1": "<ul class=\"help-list\"><li>If given two points, always find the <b>slope m first<\/b>!<\/li><li>Then use point-slope form y &minus; y&#8321; = m(x &minus; x&#8321;) with either point (or y = mx + b if you already know the y-intercept).<\/li><\/ul>", "level2": "<ul class=\"help-list\"><li>Step 1: Compute slope m = (y&#8322; &minus; y&#8321;) / (x&#8322; &minus; x&#8321;) if two points are given.<\/li><li>Step 2: Substitute m and one point (x&#8321;, y&#8321;) into y &minus; y&#8321; = m(x &minus; x&#8321;).<\/li><li>Step 3: Distribute and isolate y (using an LCD if combining fractions), and write in function notation if requested.<\/li><\/ul>", "level3": "<div class=\"help-ex-title\">Similar Example: Linear function through (2, 1) and (5, 7)<\/div><div class=\"help-ex-work\"><div class=\"help-ex-line\"><i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">7 &minus; 1<\/span><span class=\"den\">5 &minus; 2<\/span><\/span> = <span class=\"frac\"><span class=\"num\">2 <span class=\"dot\">&middot;<\/span> <span class=\"cancel\">3<\/span><\/span><span class=\"den\"><span class=\"cancel\">3<\/span><\/span><\/span> = 2<\/div><div class=\"help-ex-line\"><i class=\"var\">y<\/i> &minus; 1 = 2(<i class=\"var\">x<\/i> &minus; 2) &rArr; <i class=\"var\">y<\/i> = 2<i class=\"var\">x<\/i> &minus; 3 &rArr; <span class=\"answer-box\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 2<i class=\"var\">x<\/i> &minus; 3<\/span><\/div><\/div>", "speech1": "Hint: find the slope first if given two points, then substitute the slope and one point into point-slope form.", "speech2": "Guidance: calculate slope m, plug m and a point into point-slope form, distribute, solve for y, and write using the requested function name.", "speech3": "Similar example: through 2 comma 1 and 5 comma 7, the slope is 6 over 3 equals 2. Point-slope gives y minus 1 equals 2 times x minus 2, so f of x equals 2 x minus 3."}, "html": "\n<div class=\"problem-layout\">\n  <div class=\"problem-top reveal\" data-step=\"0\">\n    <span class=\"problem-badge\">Problem #6A–B &mdash; Equation of a Line Through Two Points (A & B)<\/span>\n    <span class=\"problem-concept\">Two-Point Line Equations<\/span>\n  <\/div>\n  <div class=\"ref-bar reveal\" data-step=\"0\">\n    <span class=\"ref-text\"><span class=\"ref-label\">Lecture Reference<\/span> Section 2.3 Lecture Video &middot; Course Packet Page 79 &middot; Examples 2 & 3<\/span>\n    <span class=\"ref-actions\"><select class=\"help-select\" aria-label=\"Select Help Level\"><option value=\"0\" selected>Need Help? (3 Levels &#9662;)<\/option><option value=\"1\">Level 1: Small Hint(s)<\/option><option value=\"2\">Level 2: Guidance (No Full Solution)<\/option><option value=\"3\">Level 3: Step-by-Step Similar Example<\/option><\/select><a class=\"ref-link\" href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.3%20-%20Finding%20the%20Equation%20of%20a%20Line%20Video.html\" target=\"_blank\" rel=\"noopener\">Open Section 2.3 Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"help-drawer\" aria-live=\"polite\"><\/div>\n  <div class=\"prob-content\">\n    <div class=\"math-work-area compact-steps\"><div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\">A. (1, 2) and (4, 8) &nbsp;&nbsp;|&nbsp;&nbsp; B. (&minus;1, 7) and (4, &minus;18)<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"1\"><span class=\"expr\">A. <i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">6<\/span><span class=\"den\">3<\/span><\/span> = 2 &rArr; <i class=\"var\">y<\/i>&minus;2 = 2(<i class=\"var\">x<\/i>&minus;1) &rArr; <i class=\"var\">y<\/i>&minus;2 = 2<i class=\"var\">x<\/i>&minus;2 &rArr; <span class=\"answer-box\"><i class=\"var\">y<\/i> = 2<i class=\"var\">x<\/i><\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">B. <i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">&minus;25<\/span><span class=\"den\">5<\/span><\/span> = &minus;5 &rArr; <i class=\"var\">y<\/i>&minus;7 = &minus;5(<i class=\"var\">x<\/i>+1) &rArr; <i class=\"var\">y<\/i>&minus;7 = &minus;5<i class=\"var\">x<\/i>&minus;5<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\">B. <i class=\"var\">y<\/i> = &minus;5<i class=\"var\">x<\/i> + 2<\/span><\/div><\/div>\n    \n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Problem 6 parts A and B on page 2: find the line equation through each pair of points. Refer to Section 2.3, Page 79, Examples 2 and 3. Pause and try them yourself!", "thinkPause": true}, {"reveal": [1], "speech": "For part A, the slope is 2; plugging into point-slope form with 1 comma 2 gives y equals 2 x.", "highlight": [1]}, {"reveal": [2], "speech": "For part B, the slope is negative 5; plugging into point-slope form with negative 1 comma 7 gives y minus 7 equals negative 5 x minus 5.", "highlight": [2]}, {"reveal": [3], "speech": "Adding 7 gives y equals negative 5 x plus 2.", "highlight": [3]}]}, {"menuLabel": "Problem #7A–F (Page 2)", "pageShort": "Final Rev. Page 2", "refSection": "2.1", "refSummary": "Section 2.1 Lecture Video &middot; Course Packet Pages 67–68 &middot; Examples 4 & 5 (and Section 2.3, Page 80, Example 6)", "help": {"level1": "<ul class=\"help-list\"><li><b>Parallel lines<\/b> have the <b>exact same slope<\/b>!<\/li><li>Once you have the slope and a point, plug them into point-slope form y &minus; y&#8321; = m(x &minus; x&#8321;).<\/li><\/ul>", "level2": "<ul class=\"help-list\"><li>Step 1: Find the slope m of the given line (solve for y first if needed).<\/li><li>Step 2: Keep that exact same slope m and plug your given point into y &minus; y&#8321; = m(x &minus; x&#8321;).<\/li><li>Step 3: Distribute and solve for y to put the answer in slope-intercept form.<\/li><\/ul>", "level3": "<div class=\"help-ex-title\">Similar Example: Parallel to <i class=\"var\">y<\/i> = 4<i class=\"var\">x<\/i> &minus; 9 through (2, 3)<\/div><div class=\"help-ex-work\"><div class=\"help-ex-line\">Same slope: <i class=\"var\">m<\/i> = 4<\/div><div class=\"help-ex-line\"><i class=\"var\">y<\/i> &minus; 3 = 4(<i class=\"var\">x<\/i> &minus; 2) &rArr; <i class=\"var\">y<\/i> &minus; 3 = 4<i class=\"var\">x<\/i> &minus; 8 &rArr; <span class=\"answer-box\"><i class=\"var\">y<\/i> = 4<i class=\"var\">x<\/i> &minus; 5<\/span><\/div><\/div>", "speech1": "Hint: parallel lines share the exact same slope, then plug the slope and point into point-slope form.", "speech2": "Guidance: read the given line's slope, keep it unchanged, substitute your point into point-slope form, and solve for y.", "speech3": "Similar example: parallel to y equals 4 x minus 9 through 2 comma 3 keeps slope 4. Point-slope gives y minus 3 equals 4 times x minus 2, simplifying to y equals 4 x minus 5."}, "html": "\n<div class=\"problem-layout\">\n  <div class=\"problem-top reveal\" data-step=\"0\">\n    <span class=\"problem-badge\">Problem #7A–F &mdash; Full Analysis of 3x - 5y = 15 (A–F)<\/span>\n    <span class=\"problem-concept\">Linear Equations & Parallel Lines<\/span>\n  <\/div>\n  <div class=\"ref-bar reveal\" data-step=\"0\">\n    <span class=\"ref-text\"><span class=\"ref-label\">Lecture Reference<\/span> Section 2.1 Lecture Video &middot; Course Packet Pages 67–68 &middot; Examples 4 & 5 (and Section 2.3, Page 80, Example 6)<\/span>\n    <span class=\"ref-actions\"><select class=\"help-select\" aria-label=\"Select Help Level\"><option value=\"0\" selected>Need Help? (3 Levels &#9662;)<\/option><option value=\"1\">Level 1: Small Hint(s)<\/option><option value=\"2\">Level 2: Guidance (No Full Solution)<\/option><option value=\"3\">Level 3: Step-by-Step Similar Example<\/option><\/select><a class=\"ref-link\" href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.1%20-%20Linear%20Equations%20in%20Two%20Variables%20Video.html\" target=\"_blank\" rel=\"noopener\">Open Section 2.1 Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"help-drawer\" aria-live=\"polite\"><\/div>\n  <div class=\"prob-content\">\n    <div class=\"math-work-area compact-steps\"><div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\">3<i class=\"var\">x<\/i> &minus; 5<i class=\"var\">y<\/i> = 15<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"1\"><span class=\"expr\">A. &minus;5<i class=\"var\">y<\/i> = &minus;3<i class=\"var\">x<\/i> + 15 &rArr; <span class=\"answer-box\"><i class=\"var\">y<\/i> = <span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">5<\/span><\/span><i class=\"var\">x<\/i> &minus; 3<\/span> &nbsp;|&nbsp; E. <i class=\"var\">m<\/i> = <span class=\"answer-box\"><span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">5<\/span><\/span><\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">B. <i class=\"var\">x<\/i>-int (set <i class=\"var\">y<\/i>=0): <span class=\"answer-box\">(5, 0)<\/span> &nbsp;|&nbsp; C. <i class=\"var\">y<\/i>-int (set <i class=\"var\">x<\/i>=0): <span class=\"answer-box\">(0, &minus;3)<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">D. Plot (0, &minus;3) and (5, 0) and connect with a straight line<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\">F. Parallel (same <i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">5<\/span><\/span>) through (0, 2): <i class=\"var\">y<\/i> = <span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">5<\/span><\/span><i class=\"var\">x<\/i> + 2<\/span><\/div><\/div>\n    <div class=\"visual-side reveal\" data-step=\"0\"><svg class=\"math-svg\" viewBox=\"0 0 280 230\" width=\"280\" height=\"230\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp385536\"><rect x=\"24\" y=\"24\" width=\"232\" height=\"182\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"232\" height=\"182\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"47.2\" y1=\"24\" x2=\"47.2\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"70.4\" y1=\"24\" x2=\"70.4\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"93.6\" y1=\"24\" x2=\"93.6\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"116.8\" y1=\"24\" x2=\"116.8\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"140.0\" y1=\"24\" x2=\"140.0\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"163.2\" y1=\"24\" x2=\"163.2\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"186.4\" y1=\"24\" x2=\"186.4\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"209.6\" y1=\"24\" x2=\"209.6\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"232.8\" y1=\"24\" x2=\"232.8\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"256.0\" y1=\"24\" x2=\"256.0\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"206.0\" x2=\"256\" y2=\"206.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"185.8\" x2=\"256\" y2=\"185.8\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"165.6\" x2=\"256\" y2=\"165.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"145.3\" x2=\"256\" y2=\"145.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"125.1\" x2=\"256\" y2=\"125.1\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"104.9\" x2=\"256\" y2=\"104.9\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"84.7\" x2=\"256\" y2=\"84.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"64.4\" x2=\"256\" y2=\"64.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"44.2\" x2=\"256\" y2=\"44.2\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"256\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"104.9\" x2=\"262\" y2=\"104.9\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"266,104.9 259,100.9 259,108.9\" fill=\"#1e293b\"/><polygon points=\"14,104.9 21,100.9 21,108.9\" fill=\"#1e293b\"/><text x=\"269\" y=\"108.9\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"116.8\" y1=\"18\" x2=\"116.8\" y2=\"212\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"116.8,14 112.8,21 120.8,21\" fill=\"#1e293b\"/><polygon points=\"116.8,216 112.8,209 120.8,209\" fill=\"#1e293b\"/><text x=\"122.8\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"117.9\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"70.4\" y=\"117.9\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"163.2\" y=\"117.9\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"209.6\" y=\"117.9\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"256.0\" y=\"117.9\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">6<\/text><text x=\"110.8\" y=\"188.8\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"110.8\" y=\"148.3\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"110.8\" y=\"67.4\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"110.8\" y=\"27.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">4<\/text><g clip-path=\"url(#cp385536)\"><line class=\"reveal\" data-step=\"3\" x1=\"-22.4\" y1=\"238.4\" x2=\"302.4\" y2=\"68.5\" stroke=\"#1d4ed8\" stroke-width=\"2.6\"/><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"116.8\" cy=\"165.6\" r=\"4.6\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"122.8\" y=\"173.6\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(0,-3)<\/text><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"232.8\" cy=\"104.9\" r=\"4.6\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"208.8\" y=\"96.9\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(5,0)<\/text><\/g><text x=\"140.0\" y=\"14\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">fe2_7<\/text><\/svg><\/div>\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Problem 7 parts A through F on page 2: analyze 3 x minus 5 y equals 15. Refer to Section 2.1, Pages 67 and 68, Examples 4 and 5, and Section 2.3, Page 80, Example 6. Pause and try it yourself!", "thinkPause": true}, {"reveal": [1], "speech": "Solve for y to get slope-intercept form y equals 3 fifths x minus 3, which also gives slope m equals 3 fifths.", "highlight": [1]}, {"reveal": [2], "speech": "Set y equal to 0 for x-intercept 5 comma 0, and set x equal to 0 for y-intercept 0 comma negative 3—always write intercepts as ordered pairs!", "highlight": [2]}, {"reveal": [3], "speech": "Plot 0 comma negative 3 and 5 comma 0 and connect them.", "highlight": [3]}, {"reveal": [4], "speech": "For part F, a parallel line keeps the same slope 3 fifths and passes through y-intercept 0 comma 2, giving y equals 3 fifths x plus 2.", "highlight": [4]}]}, {"menuLabel": "Problem #8A–F (Page 3)", "pageShort": "Final Rev. Page 3", "refSection": "2.1", "refSummary": "Section 2.1 Lecture Video &middot; Course Packet Pages 67–68 &middot; Examples 4 & 5 (and Section 2.3, Page 80, Example 7)", "help": {"level1": "<ul class=\"help-list\"><li><b>Perpendicular lines<\/b> have <b>opposite reciprocal<\/b> slopes (flip the fraction AND change the sign!).<\/li><li>First rewrite the given line in y = mx + b form so you can see its true slope.<\/li><\/ul>", "level2": "<ul class=\"help-list\"><li>Step 1: Solve the given equation for y to find its slope m&#8321;.<\/li><li>Step 2: Flip m&#8321; and change its sign to get the perpendicular slope m&#8322;.<\/li><li>Step 3: Plug m&#8322; and your given point into y &minus; y&#8321; = m(x &minus; x&#8321;) and solve for y.<\/li><\/ul>", "level3": "<div class=\"help-ex-title\">Similar Example: Perpendicular to 2<i class=\"var\">x<\/i> + 5<i class=\"var\">y<\/i> = 10 through (4, &minus;1)<\/div><div class=\"help-ex-work\"><div class=\"help-ex-line\">5<i class=\"var\">y<\/i> = &minus;2<i class=\"var\">x<\/i> + 10 &rArr; <i class=\"var\">y<\/i> = &minus;<span class=\"frac\"><span class=\"num\">2<\/span><span class=\"den\">5<\/span><\/span><i class=\"var\">x<\/i> + 2 &rArr; m&#8321; = &minus;<span class=\"frac\"><span class=\"num\">2<\/span><span class=\"den\">5<\/span><\/span><\/div><div class=\"help-ex-line\">Opposite reciprocal: <i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">2<\/span><\/span><\/div><div class=\"help-ex-line\"><i class=\"var\">y<\/i> + 1 = <span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">2<\/span><\/span>(<i class=\"var\">x<\/i> &minus; 4) &rArr; <i class=\"var\">y<\/i> + 1 = <span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">2<\/span><\/span><i class=\"var\">x<\/i> &minus; 10 &rArr; <span class=\"answer-box\"><i class=\"var\">y<\/i> = <span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">2<\/span><\/span><i class=\"var\">x<\/i> &minus; 11<\/span><\/div><\/div>", "speech1": "Hint: perpendicular slopes are opposite reciprocals—flip the fraction and switch its sign after solving the given line for y.", "speech2": "Guidance: isolate y in the given equation to read its slope, flip and negate it for the perpendicular slope, then use point-slope form with your point.", "speech3": "Similar example: perpendicular to 2 x plus 5 y equals 10 through 4 comma negative 1. The given slope is negative 2 fifths, so the perpendicular slope is positive 5 halves. Point-slope gives y equals 5 halves x minus 11."}, "html": "\n<div class=\"problem-layout\">\n  <div class=\"problem-top reveal\" data-step=\"0\">\n    <span class=\"problem-badge\">Problem #8A–F &mdash; Full Analysis of x - 2y = 3 (A–F)<\/span>\n    <span class=\"problem-concept\">Linear Equations & Perpendicular Lines<\/span>\n  <\/div>\n  <div class=\"ref-bar reveal\" data-step=\"0\">\n    <span class=\"ref-text\"><span class=\"ref-label\">Lecture Reference<\/span> Section 2.1 Lecture Video &middot; Course Packet Pages 67–68 &middot; Examples 4 & 5 (and Section 2.3, Page 80, Example 7)<\/span>\n    <span class=\"ref-actions\"><select class=\"help-select\" aria-label=\"Select Help Level\"><option value=\"0\" selected>Need Help? (3 Levels &#9662;)<\/option><option value=\"1\">Level 1: Small Hint(s)<\/option><option value=\"2\">Level 2: Guidance (No Full Solution)<\/option><option value=\"3\">Level 3: Step-by-Step Similar Example<\/option><\/select><a class=\"ref-link\" href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.1%20-%20Linear%20Equations%20in%20Two%20Variables%20Video.html\" target=\"_blank\" rel=\"noopener\">Open Section 2.1 Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"help-drawer\" aria-live=\"polite\"><\/div>\n  <div class=\"prob-content\">\n    <div class=\"math-work-area compact-steps\"><div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">x<\/i> &minus; 2<i class=\"var\">y<\/i> = 3<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"1\"><span class=\"expr\">A. &minus;2<i class=\"var\">y<\/i> = &minus;<i class=\"var\">x<\/i> + 3 &rArr; <span class=\"answer-box\"><i class=\"var\">y<\/i> = <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span><i class=\"var\">x<\/i> &minus; <span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">2<\/span><\/span><\/span> &nbsp;|&nbsp; E. <i class=\"var\">m<\/i> = <span class=\"answer-box\"><span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span><\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">B. <i class=\"var\">x<\/i>-int: <span class=\"answer-box\">(3, 0)<\/span> &nbsp;|&nbsp; C. <i class=\"var\">y<\/i>-int: <span class=\"answer-box\">(0, &minus;<span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">2<\/span><\/span>)<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">D. Plot (3, 0) and (0, &minus;1.5) and draw the line<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\">F. Perp. <i class=\"var\">m<\/i> = &minus;2 through (1, 2): <i class=\"var\">y<\/i>&minus;2 = &minus;2(<i class=\"var\">x<\/i>&minus;1) &rArr; <i class=\"var\">y<\/i> = &minus;2<i class=\"var\">x<\/i> + 4<\/span><\/div><\/div>\n    <div class=\"visual-side reveal\" data-step=\"0\"><svg class=\"math-svg\" viewBox=\"0 0 280 230\" width=\"280\" height=\"230\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp946398\"><rect x=\"24\" y=\"24\" width=\"232\" height=\"182\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"232\" height=\"182\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"49.8\" y1=\"24\" x2=\"49.8\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"75.6\" y1=\"24\" x2=\"75.6\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"101.3\" y1=\"24\" x2=\"101.3\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"127.1\" y1=\"24\" x2=\"127.1\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"152.9\" y1=\"24\" x2=\"152.9\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"178.7\" y1=\"24\" x2=\"178.7\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"204.4\" y1=\"24\" x2=\"204.4\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"230.2\" y1=\"24\" x2=\"230.2\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"256.0\" y1=\"24\" x2=\"256.0\" y2=\"206\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"206.0\" x2=\"256\" y2=\"206.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"180.0\" x2=\"256\" y2=\"180.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"154.0\" x2=\"256\" y2=\"154.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"128.0\" x2=\"256\" y2=\"128.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"102.0\" x2=\"256\" y2=\"102.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"76.0\" x2=\"256\" y2=\"76.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"50.0\" x2=\"256\" y2=\"50.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"256\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"102.0\" x2=\"262\" y2=\"102.0\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"266,102.0 259,98.0 259,106.0\" fill=\"#1e293b\"/><polygon points=\"14,102.0 21,98.0 21,106.0\" fill=\"#1e293b\"/><text x=\"269\" y=\"106.0\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"127.1\" y1=\"18\" x2=\"127.1\" y2=\"212\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"127.1,14 123.1,21 131.1,21\" fill=\"#1e293b\"/><polygon points=\"127.1,216 123.1,209 131.1,209\" fill=\"#1e293b\"/><text x=\"133.1\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"115.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"75.6\" y=\"115.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"178.7\" y=\"115.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"230.2\" y=\"115.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"121.1\" y=\"209.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"121.1\" y=\"157.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"121.1\" y=\"53.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><g clip-path=\"url(#cp946398)\"><line class=\"reveal\" data-step=\"3\" x1=\"-27.6\" y1=\"219.0\" x2=\"307.6\" y2=\"50.0\" stroke=\"#1d4ed8\" stroke-width=\"2.6\"/><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"204.4\" cy=\"102.0\" r=\"4.6\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"194.4\" y=\"94.0\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(3,0)<\/text><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"127.1\" cy=\"141.0\" r=\"4.6\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"133.1\" y=\"151.0\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(0,-3/2)<\/text><\/g><text x=\"140.0\" y=\"14\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">fe2_8<\/text><\/svg><\/div>\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Problem 8 parts A through F on page 3: analyze x minus 2 y equals 3. Refer to Section 2.1, Pages 67 and 68, Examples 4 and 5, and Section 2.3, Page 80, Example 7. Pause and try it yourself!", "thinkPause": true}, {"reveal": [1], "speech": "Solve for y to get y equals one half x minus 3 halves, so slope m equals one half.", "highlight": [1]}, {"reveal": [2], "speech": "Set y equal to 0 for x-intercept 3 comma 0, and set x equal to 0 for y-intercept 0 comma negative 3 halves.", "highlight": [2]}, {"reveal": [3], "speech": "Plot both intercepts and sketch the line.", "highlight": [3]}, {"reveal": [4], "speech": "For part F, the perpendicular slope is the opposite reciprocal negative 2. Using point-slope form through 1 comma 2 gives y equals negative 2 x plus 4.", "highlight": [4]}]}, {"menuLabel": "Problem #9A–D (Page 3)", "pageShort": "Final Rev. Page 3", "refSection": "2.4", "refSummary": "Section 2.4 Lecture Video &middot; Course Packet Pages 83–84 &middot; Examples 1 & 2", "help": {"level1": "<ul class=\"help-list\"><li>A relation is a function if every <b>input (x-value)<\/b> has <b>only one output (y-value)<\/b>.<\/li><li>For a graph, use the <b>Vertical Line Test<\/b>: if ANY vertical line hits the graph twice, it is NOT a function.<\/li><\/ul>", "level2": "<ul class=\"help-list\"><li>Step 1: For ordered pairs, scan the x-coordinates—if an x-value repeats with two DIFFERENT y-values, it is Not a function (repeating y-values are fine!).<\/li><li>Step 2: For a graph, sweep an imaginary vertical line left to right and check whether it ever crosses more than once.<\/li><\/ul>", "level3": "<div class=\"help-ex-title\">Similar Example: Test {(1, 4), (2, 4), (3, 7)} and {(2, 1), (2, 5), (3, 8)}<\/div><div class=\"help-ex-work\"><div class=\"help-ex-line\">{(1, 4), (2, 4), (3, 7)} &rarr; all <i class=\"var\">x<\/i>-values unique &rArr; <span class=\"answer-box\"><span class=\"word-ans\">Function<\/span><\/span><\/div><div class=\"help-ex-line\">{(2, 1), (2, 5), (3, 8)} &rarr; input 2 has two outputs &rArr; <span class=\"answer-box\"><span class=\"word-ans\">Not a function<\/span><\/span><\/div><\/div>", "speech1": "Hint: check if any x-value repeats with different y-values, or use the Vertical Line Test on graphs.", "speech2": "Guidance: for sets, look only at whether an x-coordinate repeats with different outputs; for graphs, check if any vertical line intersects more than once.", "speech3": "Similar example: 1 comma 4, 2 comma 4, 3 comma 7 is a Function because all x-values are unique, whereas 2 comma 1, 2 comma 5, 3 comma 8 is Not a function because input 2 has two outputs."}, "html": "\n<div class=\"problem-layout\">\n  <div class=\"problem-top reveal\" data-step=\"0\">\n    <span class=\"problem-badge\">Problem #9A–D &mdash; Determine Whether Relations Are Functions (A–D)<\/span>\n    <span class=\"problem-concept\">Functions<\/span>\n  <\/div>\n  <div class=\"ref-bar reveal\" data-step=\"0\">\n    <span class=\"ref-text\"><span class=\"ref-label\">Lecture Reference<\/span> Section 2.4 Lecture Video &middot; Course Packet Pages 83–84 &middot; Examples 1 & 2<\/span>\n    <span class=\"ref-actions\"><select class=\"help-select\" aria-label=\"Select Help Level\"><option value=\"0\" selected>Need Help? (3 Levels &#9662;)<\/option><option value=\"1\">Level 1: Small Hint(s)<\/option><option value=\"2\">Level 2: Guidance (No Full Solution)<\/option><option value=\"3\">Level 3: Step-by-Step Similar Example<\/option><\/select><a class=\"ref-link\" href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.4%20Intro%20to%20Functions%20Video.html\" target=\"_blank\" rel=\"noopener\">Open Section 2.4 Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"help-drawer\" aria-live=\"polite\"><\/div>\n  <div class=\"prob-content\">\n    <div class=\"math-work-area compact-steps\"><div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\">A relation is a function if every input x-value is unique<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"1\"><span class=\"expr\">A. {(-3,5), (2,5), (2,3), (-1,-2)} &rarr; 2 repeats &rArr; <span class=\"answer-box\"><span class=\"word-ans\">No<\/span><\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">B. {(0,-4), (2,2), (0,2), (6,3)} &rarr; 0 repeats &rArr; <span class=\"answer-box\"><span class=\"word-ans\">No<\/span><\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">C. {(-1,-2), (0,5), (-2,3), (3,-2)} &rarr; all <i class=\"var\">x<\/i> unique &rArr; <span class=\"answer-box\"><span class=\"word-ans\">Yes<\/span><\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\">D. {(0,6), (1,2), (2,3), (4,2)} &rarr; all <i class=\"var\">x<\/i> unique &rArr; <span class=\"word-ans\">Yes<\/span><\/span><\/div><\/div>\n    \n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Problem 9 parts A through D on page 3: determine if each set of ordered pairs is a function. Refer to Section 2.4, Pages 83 and 84, Examples 1 and 2. Pause and try them yourself!", "thinkPause": true}, {"reveal": [1], "speech": "In A, input 2 repeats with different outputs 5 and 3, so No.", "highlight": [1]}, {"reveal": [2], "speech": "In B, input 0 repeats with negative 4 and 2, so No.", "highlight": [2]}, {"reveal": [3], "speech": "In C, every x-value is unique, so Yes.", "highlight": [3]}, {"reveal": [4], "speech": "In D, every x-value is unique, so Yes.", "highlight": [4]}]}, {"menuLabel": "Problem #10A–C (Page 4)", "pageShort": "Final Rev. Page 4", "refSection": "2.5", "refSummary": "Section 2.5 Lecture Video &middot; Course Packet Page 88 &middot; Examples 3A, 3G, 3H & 4A", "help": {"level1": "<ul class=\"help-list\"><li><b>f(number)<\/b> or <b>f(expression)<\/b> means PLUG IN for x (using parentheses!).<\/li><li><b>Solve f(x) = number<\/b> means SET THE WHOLE FORMULA equal to that number and solve for x!<\/li><\/ul>", "level2": "<ul class=\"help-list\"><li>Step 1: When evaluating f(input), replace every x with (input) and simplify completely.<\/li><li>Step 2: When solving f(x) = output, write formula = output and solve the equation for x.<\/li><\/ul>", "level3": "<div class=\"help-ex-title\">Similar Example: For <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 4<i class=\"var\">x<\/i> &minus; 3, find <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i> + 2) and solve <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 17<\/div><div class=\"help-ex-work\"><div class=\"help-ex-line\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i> + 2) = 4(<i class=\"var\">x<\/i> + 2) &minus; 3 = 4<i class=\"var\">x<\/i> + 8 &minus; 3 = <span class=\"answer-box\">4<i class=\"var\">x<\/i> + 5<\/span><\/div><div class=\"help-ex-line\">4<i class=\"var\">x<\/i> &minus; 3 = 17 &rArr; 4<i class=\"var\">x<\/i> = 20 &rArr; <span class=\"answer-box\"><i class=\"var\">x<\/i> = 5<\/span><\/div><\/div>", "speech1": "Hint: f of an input means plug into x with parentheses, whereas solving f of x equals a number means set the formula equal to that number.", "speech2": "Guidance: for evaluating, substitute into every x with parentheses and simplify; for solving, set the entire expression equal to the given output and isolate x.", "speech3": "Similar example: for f of x equals 4 x minus 3, f of x plus 2 equals 4 times x plus 2 minus 3, giving 4 x plus 5. Solving f of x equals 17 gives 4 x equals 20, so x equals 5."}, "html": "\n<div class=\"problem-layout\">\n  <div class=\"problem-top reveal\" data-step=\"0\">\n    <span class=\"problem-badge\">Problem #10A–C &mdash; Evaluate & Solve f(x) = 6x + 5 (A–C)<\/span>\n    <span class=\"problem-concept\">Function Notation<\/span>\n  <\/div>\n  <div class=\"ref-bar reveal\" data-step=\"0\">\n    <span class=\"ref-text\"><span class=\"ref-label\">Lecture Reference<\/span> Section 2.5 Lecture Video &middot; Course Packet Page 88 &middot; Examples 3A, 3G, 3H & 4A<\/span>\n    <span class=\"ref-actions\"><select class=\"help-select\" aria-label=\"Select Help Level\"><option value=\"0\" selected>Need Help? (3 Levels &#9662;)<\/option><option value=\"1\">Level 1: Small Hint(s)<\/option><option value=\"2\">Level 2: Guidance (No Full Solution)<\/option><option value=\"3\">Level 3: Step-by-Step Similar Example<\/option><\/select><a class=\"ref-link\" href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.5%20Function%20Notation%20Video.html\" target=\"_blank\" rel=\"noopener\">Open Section 2.5 Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"help-drawer\" aria-live=\"polite\"><\/div>\n  <div class=\"prob-content\">\n    <div class=\"math-work-area compact-steps\"><div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 6<i class=\"var\">x<\/i> + 5<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"1\"><span class=\"expr\">A. <i class=\"var\">f<\/i>(&minus;4) = 6(&minus;4) + 5 = &minus;24 + 5 = <span class=\"answer-box\">&minus;19<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">B. <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i> &minus; 1) = 6(<i class=\"var\">x<\/i> &minus; 1) + 5 = 6<i class=\"var\">x<\/i> &minus; 6 + 5 = <span class=\"answer-box\">6<i class=\"var\">x<\/i> &minus; 1<\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\">C. <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 23 &rArr; 6<i class=\"var\">x<\/i> + 5 = 23 &rArr; 6<i class=\"var\">x<\/i> = 18 &rArr; <i class=\"var\">x<\/i> = 3<\/span><\/div><\/div>\n    \n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Problem 10 on page 4: for f of x equals 6 x plus 5, complete parts A, B, and C. Refer to Section 2.5, Page 88, Examples 3A, 3G, 3H, and 4A. Pause and try it yourself!", "thinkPause": true}, {"reveal": [1], "speech": "For part A, substitute negative 4: negative 24 plus 5 equals negative 19.", "highlight": [1]}, {"reveal": [2], "speech": "For part B, substitute x minus 1 in parentheses: 6 x minus 6 plus 5 equals 6 x minus 1.", "highlight": [2]}, {"reveal": [3], "speech": "For part C, set the function equal to 23—do not replace x with 23! Solving 6 x plus 5 equals 23 gives 6 x equals 18, so x equals 3.", "highlight": [3]}]}, {"menuLabel": "Problem #11A–C (Page 4)", "pageShort": "Final Rev. Page 4", "refSection": "2.5", "refSummary": "Section 2.5 Lecture Video &middot; Course Packet Page 88 &middot; Examples 3A, 3G, 3H & 4B", "help": {"level1": "<ul class=\"help-list\"><li><b>f(number)<\/b> or <b>f(expression)<\/b> means PLUG IN for x (using parentheses!).<\/li><li><b>Solve f(x) = number<\/b> means SET THE WHOLE FORMULA equal to that number and solve for x!<\/li><\/ul>", "level2": "<ul class=\"help-list\"><li>Step 1: When evaluating f(input), replace every x with (input) and simplify completely.<\/li><li>Step 2: When solving f(x) = output, write formula = output and solve the equation for x.<\/li><\/ul>", "level3": "<div class=\"help-ex-title\">Similar Example: For <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 4<i class=\"var\">x<\/i> &minus; 3, find <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i> + 2) and solve <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 17<\/div><div class=\"help-ex-work\"><div class=\"help-ex-line\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i> + 2) = 4(<i class=\"var\">x<\/i> + 2) &minus; 3 = 4<i class=\"var\">x<\/i> + 8 &minus; 3 = <span class=\"answer-box\">4<i class=\"var\">x<\/i> + 5<\/span><\/div><div class=\"help-ex-line\">4<i class=\"var\">x<\/i> &minus; 3 = 17 &rArr; 4<i class=\"var\">x<\/i> = 20 &rArr; <span class=\"answer-box\"><i class=\"var\">x<\/i> = 5<\/span><\/div><\/div>", "speech1": "Hint: f of an input means plug into x with parentheses, whereas solving f of x equals a number means set the formula equal to that number.", "speech2": "Guidance: for evaluating, substitute into every x with parentheses and simplify; for solving, set the entire expression equal to the given output and isolate x.", "speech3": "Similar example: for f of x equals 4 x minus 3, f of x plus 2 equals 4 times x plus 2 minus 3, giving 4 x plus 5. Solving f of x equals 17 gives 4 x equals 20, so x equals 5."}, "html": "\n<div class=\"problem-layout\">\n  <div class=\"problem-top reveal\" data-step=\"0\">\n    <span class=\"problem-badge\">Problem #11A–C &mdash; Evaluate & Solve f(x) = -3x - 4 (A–C)<\/span>\n    <span class=\"problem-concept\">Function Notation<\/span>\n  <\/div>\n  <div class=\"ref-bar reveal\" data-step=\"0\">\n    <span class=\"ref-text\"><span class=\"ref-label\">Lecture Reference<\/span> Section 2.5 Lecture Video &middot; Course Packet Page 88 &middot; Examples 3A, 3G, 3H & 4B<\/span>\n    <span class=\"ref-actions\"><select class=\"help-select\" aria-label=\"Select Help Level\"><option value=\"0\" selected>Need Help? (3 Levels &#9662;)<\/option><option value=\"1\">Level 1: Small Hint(s)<\/option><option value=\"2\">Level 2: Guidance (No Full Solution)<\/option><option value=\"3\">Level 3: Step-by-Step Similar Example<\/option><\/select><a class=\"ref-link\" href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.5%20Function%20Notation%20Video.html\" target=\"_blank\" rel=\"noopener\">Open Section 2.5 Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"help-drawer\" aria-live=\"polite\"><\/div>\n  <div class=\"prob-content\">\n    <div class=\"math-work-area compact-steps\"><div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = &minus;3<i class=\"var\">x<\/i> &minus; 4<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"1\"><span class=\"expr\">A. <i class=\"var\">f<\/i>(2) = &minus;3(2) &minus; 4 = &minus;6 &minus; 4 = <span class=\"answer-box\">&minus;10<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">B. <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i> + 4) = &minus;3(<i class=\"var\">x<\/i> + 4) &minus; 4 = &minus;3<i class=\"var\">x<\/i> &minus; 12 &minus; 4 = <span class=\"answer-box\">&minus;3<i class=\"var\">x<\/i> &minus; 16<\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\">C. <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 38 &rArr; &minus;3<i class=\"var\">x<\/i> &minus; 4 = 38 &rArr; &minus;3<i class=\"var\">x<\/i> = 42 &rArr; <i class=\"var\">x<\/i> = &minus;14<\/span><\/div><\/div>\n    \n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Problem 11 on page 4: for f of x equals negative 3 x minus 4, complete parts A, B, and C. Refer to Section 2.5, Page 88, Examples 3A, 3G, 3H, and 4B. Pause and try it yourself!", "thinkPause": true}, {"reveal": [1], "speech": "For part A, f of 2 equals negative 6 minus 4, which is negative 10.", "highlight": [1]}, {"reveal": [2], "speech": "For part B, negative 3 times x plus 4, minus 4 gives negative 3 x minus 16.", "highlight": [2]}, {"reveal": [3], "speech": "For part C, set negative 3 x minus 4 equal to 38: negative 3 x equals 42, so x equals negative 14.", "highlight": [3]}]}, {"menuLabel": "Problem #12A–G (Page 5)", "pageShort": "Final Rev. Page 5", "refSection": "2.5", "refSummary": "Section 2.5 Lecture Video &middot; Course Packet Page 89 &middot; Examples 5A–5I", "help": {"level1": "<ul class=\"help-list\"><li>To find <b>f(a)<\/b>, start at x = a and read the y-height on the line; to solve <b>f(x) = b<\/b>, start at y = b and read the x-value.<\/li><li>Slope is rise / run between any two clear grid points on the line.<\/li><\/ul>", "level2": "<ul class=\"help-list\"><li>Step 1: Locate two clean grid intersections on the line to find slope m = rise / run.<\/li><li>Step 2: Read the x-intercept (where y = 0) and y-intercept (where x = 0) as ordered pairs.<\/li><li>Step 3: A non-vertical line with arrows on both ends has Domain (-&infin;, &infin;) and Range (-&infin;, &infin;).<\/li><\/ul>", "level3": "<div class=\"help-ex-title\">Similar Example: Line through (0, 2) and (4, 0)<\/div><div class=\"help-ex-work\"><div class=\"help-ex-line\">Slope: <i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">0 &minus; 2<\/span><span class=\"den\">4 &minus; 0<\/span><\/span> = &minus;<span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span>; &nbsp; <i class=\"var\">x<\/i>-int: (4, 0); &nbsp; <i class=\"var\">y<\/i>-int: (0, 2)<\/div><div class=\"help-ex-line\">Equation: <span class=\"answer-box\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = &minus;<span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span><i class=\"var\">x<\/i> + 2<\/span><\/div><\/div>", "speech1": "Hint: f of a reads the y-value at x equals a, while f of x equals b finds the x-value at height b.", "speech2": "Guidance: read two clean grid points for slope rise over run, list intercepts as ordered pairs, and note that lines extending forever have all real numbers for domain and range.", "speech3": "Similar example: a line through 0 comma 2 and 4 comma 0 has slope negative one half, x-intercept 4 comma 0, y-intercept 0 comma 2, and equation f of x equals negative one half x plus 2."}, "html": "\n<div class=\"problem-layout\">\n  <div class=\"problem-top reveal\" data-step=\"0\">\n    <span class=\"problem-badge\">Problem #12A–G &mdash; Read Linear Function Graph (A–G)<\/span>\n    <span class=\"problem-concept\">Reading Function Graphs<\/span>\n  <\/div>\n  <div class=\"ref-bar reveal\" data-step=\"0\">\n    <span class=\"ref-text\"><span class=\"ref-label\">Lecture Reference<\/span> Section 2.5 Lecture Video &middot; Course Packet Page 89 &middot; Examples 5A–5I<\/span>\n    <span class=\"ref-actions\"><select class=\"help-select\" aria-label=\"Select Help Level\"><option value=\"0\" selected>Need Help? (3 Levels &#9662;)<\/option><option value=\"1\">Level 1: Small Hint(s)<\/option><option value=\"2\">Level 2: Guidance (No Full Solution)<\/option><option value=\"3\">Level 3: Step-by-Step Similar Example<\/option><\/select><a class=\"ref-link\" href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.5%20Function%20Notation%20Video.html\" target=\"_blank\" rel=\"noopener\">Open Section 2.5 Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"help-drawer\" aria-live=\"polite\"><\/div>\n  <div class=\"prob-content\">\n    <div class=\"math-work-area compact-steps\"><div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\">Line through (-2, -3), (-1, 0), (0, 3), (1, 6)<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"1\"><span class=\"expr\">A. <i class=\"var\">f<\/i>(1) = <span class=\"answer-box\">6<\/span> &nbsp;|&nbsp; B. <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = &minus;3 when <span class=\"answer-box\"><i class=\"var\">x<\/i> = &minus;2<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">C. <i class=\"var\">x<\/i>-int: <span class=\"answer-box\">(&minus;1, 0)<\/span> &nbsp;|&nbsp; D. <i class=\"var\">y<\/i>-int: <span class=\"answer-box\">(0, 3)<\/span> &nbsp;|&nbsp; E. <i class=\"var\">m<\/i> = <span class=\"answer-box\">3<\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\">F. Domain: (&minus;&infin;, &infin;) &nbsp;|&nbsp; G. Range: (&minus;&infin;, &infin;)<\/span><\/div><\/div>\n    <div class=\"visual-side reveal\" data-step=\"0\"><svg class=\"math-svg\" viewBox=\"0 0 270 250\" width=\"270\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp497911\"><rect x=\"24\" y=\"24\" width=\"222\" height=\"202\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"222\" height=\"202\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"226\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"51.8\" y1=\"24\" x2=\"51.8\" y2=\"226\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"79.5\" y1=\"24\" x2=\"79.5\" y2=\"226\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"107.2\" y1=\"24\" x2=\"107.2\" y2=\"226\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"135.0\" y1=\"24\" x2=\"135.0\" y2=\"226\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"162.8\" y1=\"24\" x2=\"162.8\" y2=\"226\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"190.5\" y1=\"24\" x2=\"190.5\" y2=\"226\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"218.2\" y1=\"24\" x2=\"218.2\" y2=\"226\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"246.0\" y1=\"24\" x2=\"246.0\" y2=\"226\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"226.0\" x2=\"246\" y2=\"226.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"209.2\" x2=\"246\" y2=\"209.2\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"192.3\" x2=\"246\" y2=\"192.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"175.5\" x2=\"246\" y2=\"175.5\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"158.7\" x2=\"246\" y2=\"158.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"141.8\" x2=\"246\" y2=\"141.8\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"125.0\" x2=\"246\" y2=\"125.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"108.2\" x2=\"246\" y2=\"108.2\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"91.3\" x2=\"246\" y2=\"91.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"74.5\" x2=\"246\" y2=\"74.5\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"57.7\" x2=\"246\" y2=\"57.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"40.8\" x2=\"246\" y2=\"40.8\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"246\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"141.8\" x2=\"252\" y2=\"141.8\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"256,141.8 249,137.8 249,145.8\" fill=\"#1e293b\"/><polygon points=\"14,141.8 21,137.8 21,145.8\" fill=\"#1e293b\"/><text x=\"259\" y=\"145.8\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"135.0\" y1=\"18\" x2=\"135.0\" y2=\"232\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"135.0,14 131.0,21 139.0,21\" fill=\"#1e293b\"/><polygon points=\"135.0,236 131.0,229 139.0,229\" fill=\"#1e293b\"/><text x=\"141.0\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"154.8\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"79.5\" y=\"154.8\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"190.5\" y=\"154.8\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"246.0\" y=\"154.8\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"129.0\" y=\"212.2\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"129.0\" y=\"178.5\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"129.0\" y=\"111.2\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"129.0\" y=\"77.5\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"129.0\" y=\"43.8\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">6<\/text><g clip-path=\"url(#cp497911)\"><line x1=\"-31.5\" y1=\"394.3\" x2=\"301.5\" y2=\"-211.7\" stroke=\"#1e293b\" stroke-width=\"2.6\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"162.8\" cy=\"40.8\" r=\"4.6\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"2.2\"/><text x=\"168.8\" y=\"44.8\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(1,6)<\/text><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"135.0\" cy=\"91.3\" r=\"4.6\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"141.0\" y=\"95.3\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(0,3)<\/text><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"107.2\" cy=\"141.8\" r=\"4.6\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"71.2\" y=\"135.8\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(-1,0)<\/text><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"79.5\" cy=\"192.3\" r=\"4.6\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"2.2\"/><text x=\"37.5\" y=\"196.3\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(-2,-3)<\/text><\/g><text x=\"135.0\" y=\"14\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">fe2_12<\/text><\/svg><\/div>\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Problem 12 on page 5: use the linear graph to answer parts A through G. Refer to Section 2.5, Page 89, Examples 5A through 5I. Pause and try it yourself!", "thinkPause": true}, {"reveal": [1], "speech": "From the plotted points, f of 1 equals 6, and f of x equals negative 3 when x equals negative 2.", "highlight": [1]}, {"reveal": [2], "speech": "The x-intercept is negative 1 comma 0, the y-intercept is 0 comma 3, and rising 3 for every 1 unit right gives slope 3.", "highlight": [2]}, {"reveal": [3], "speech": "Because the line extends forever in both directions, both Domain and Range are negative infinity to infinity.", "highlight": [3]}]}, {"menuLabel": "Problem #13A–G (Page 5)", "pageShort": "Final Rev. Page 5", "refSection": "2.5", "refSummary": "Section 2.5 Lecture Video &middot; Course Packet Page 89 &middot; Examples 5A–5I", "help": {"level1": "<ul class=\"help-list\"><li>To find <b>f(a)<\/b>, start at x = a and read the y-height on the line; to solve <b>f(x) = b<\/b>, start at y = b and read the x-value.<\/li><li>Slope is rise / run between any two clear grid points on the line.<\/li><\/ul>", "level2": "<ul class=\"help-list\"><li>Step 1: Locate two clean grid intersections on the line to find slope m = rise / run.<\/li><li>Step 2: Read the x-intercept (where y = 0) and y-intercept (where x = 0) as ordered pairs.<\/li><li>Step 3: A non-vertical line with arrows on both ends has Domain (-&infin;, &infin;) and Range (-&infin;, &infin;).<\/li><\/ul>", "level3": "<div class=\"help-ex-title\">Similar Example: Line through (0, 2) and (4, 0)<\/div><div class=\"help-ex-work\"><div class=\"help-ex-line\">Slope: <i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">0 &minus; 2<\/span><span class=\"den\">4 &minus; 0<\/span><\/span> = &minus;<span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span>; &nbsp; <i class=\"var\">x<\/i>-int: (4, 0); &nbsp; <i class=\"var\">y<\/i>-int: (0, 2)<\/div><div class=\"help-ex-line\">Equation: <span class=\"answer-box\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = &minus;<span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span><i class=\"var\">x<\/i> + 2<\/span><\/div><\/div>", "speech1": "Hint: f of a reads the y-value at x equals a, while f of x equals b finds the x-value at height b.", "speech2": "Guidance: read two clean grid points for slope rise over run, list intercepts as ordered pairs, and note that lines extending forever have all real numbers for domain and range.", "speech3": "Similar example: a line through 0 comma 2 and 4 comma 0 has slope negative one half, x-intercept 4 comma 0, y-intercept 0 comma 2, and equation f of x equals negative one half x plus 2."}, "html": "\n<div class=\"problem-layout\">\n  <div class=\"problem-top reveal\" data-step=\"0\">\n    <span class=\"problem-badge\">Problem #13A–G &mdash; Read Linear Function Graph (A–G)<\/span>\n    <span class=\"problem-concept\">Reading Function Graphs<\/span>\n  <\/div>\n  <div class=\"ref-bar reveal\" data-step=\"0\">\n    <span class=\"ref-text\"><span class=\"ref-label\">Lecture Reference<\/span> Section 2.5 Lecture Video &middot; Course Packet Page 89 &middot; Examples 5A–5I<\/span>\n    <span class=\"ref-actions\"><select class=\"help-select\" aria-label=\"Select Help Level\"><option value=\"0\" selected>Need Help? (3 Levels &#9662;)<\/option><option value=\"1\">Level 1: Small Hint(s)<\/option><option value=\"2\">Level 2: Guidance (No Full Solution)<\/option><option value=\"3\">Level 3: Step-by-Step Similar Example<\/option><\/select><a class=\"ref-link\" href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.5%20Function%20Notation%20Video.html\" target=\"_blank\" rel=\"noopener\">Open Section 2.5 Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"help-drawer\" aria-live=\"polite\"><\/div>\n  <div class=\"prob-content\">\n    <div class=\"math-work-area compact-steps\"><div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\">Line through (-6, 0), (-3, -1), (0, -2), (3, -3)<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"1\"><span class=\"expr\">A. <i class=\"var\">f<\/i>(3) = <span class=\"answer-box\">&minus;3<\/span> &nbsp;|&nbsp; B. <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = &minus;1 when <span class=\"answer-box\"><i class=\"var\">x<\/i> = &minus;3<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">C. <i class=\"var\">x<\/i>-int: <span class=\"answer-box\">(&minus;6, 0)<\/span> &nbsp;|&nbsp; D. <i class=\"var\">y<\/i>-int: <span class=\"answer-box\">(0, &minus;2)<\/span> &nbsp;|&nbsp; E. <i class=\"var\">m<\/i> = <span class=\"answer-box\">&minus;<span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">3<\/span><\/span><\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\">F. Domain: (&minus;&infin;, &infin;) &nbsp;|&nbsp; G. Range: (&minus;&infin;, &infin;)<\/span><\/div><\/div>\n    <div class=\"visual-side reveal\" data-step=\"0\"><svg class=\"math-svg\" viewBox=\"0 0 290 220\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp769542\"><rect x=\"24\" y=\"24\" width=\"242\" height=\"172\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"242\" height=\"172\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"44.2\" y1=\"24\" x2=\"44.2\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"64.3\" y1=\"24\" x2=\"64.3\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"84.5\" y1=\"24\" x2=\"84.5\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"104.7\" y1=\"24\" x2=\"104.7\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"124.8\" y1=\"24\" x2=\"124.8\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"145.0\" y1=\"24\" x2=\"145.0\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"165.2\" y1=\"24\" x2=\"165.2\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"185.3\" y1=\"24\" x2=\"185.3\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"205.5\" y1=\"24\" x2=\"205.5\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"225.7\" y1=\"24\" x2=\"225.7\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"245.8\" y1=\"24\" x2=\"245.8\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"266.0\" y1=\"24\" x2=\"266.0\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"196.0\" x2=\"266\" y2=\"196.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"174.5\" x2=\"266\" y2=\"174.5\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"153.0\" x2=\"266\" y2=\"153.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"131.5\" x2=\"266\" y2=\"131.5\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"110.0\" x2=\"266\" y2=\"110.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"88.5\" x2=\"266\" y2=\"88.5\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"67.0\" x2=\"266\" y2=\"67.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"45.5\" x2=\"266\" y2=\"45.5\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"266\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"88.5\" x2=\"272\" y2=\"88.5\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"276,88.5 269,84.5 269,92.5\" fill=\"#1e293b\"/><polygon points=\"14,88.5 21,84.5 21,92.5\" fill=\"#1e293b\"/><text x=\"279\" y=\"92.5\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"165.2\" y1=\"18\" x2=\"165.2\" y2=\"202\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"165.2,14 161.2,21 169.2,21\" fill=\"#1e293b\"/><polygon points=\"165.2,206 161.2,199 169.2,199\" fill=\"#1e293b\"/><text x=\"171.2\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"44.2\" y=\"101.5\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;6<\/text><text x=\"84.5\" y=\"101.5\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"124.8\" y=\"101.5\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"205.5\" y=\"101.5\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"245.8\" y=\"101.5\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"159.2\" y=\"177.5\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"159.2\" y=\"134.5\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"159.2\" y=\"48.5\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><g clip-path=\"url(#cp769542)\"><line x1=\"-16.3\" y1=\"67.0\" x2=\"306.3\" y2=\"181.7\" stroke=\"#1e293b\" stroke-width=\"2.6\"/><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"44.2\" cy=\"88.5\" r=\"4.6\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"48.2\" y=\"80.5\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(-6,0)<\/text><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"104.7\" cy=\"110.0\" r=\"4.6\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"2.2\"/><text x=\"94.7\" y=\"124.0\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(-3,-1)<\/text><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"165.2\" cy=\"131.5\" r=\"4.6\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"171.2\" y=\"127.5\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(0,-2)<\/text><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"225.7\" cy=\"153.0\" r=\"4.6\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"2.2\"/><text x=\"229.7\" y=\"147.0\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(3,-3)<\/text><\/g><text x=\"145.0\" y=\"14\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">fe2_13<\/text><\/svg><\/div>\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Problem 13 on page 5: use the linear graph to answer parts A through G. Refer to Section 2.5, Page 89, Examples 5A through 5I. Pause and try it yourself!", "thinkPause": true}, {"reveal": [1], "speech": "From the graph, f of 3 equals negative 3, and f of x equals negative 1 at x equals negative 3.", "highlight": [1]}, {"reveal": [2], "speech": "The x-intercept is negative 6 comma 0, the y-intercept is 0 comma negative 2, and going down 1 right 3 gives slope negative one third.", "highlight": [2]}, {"reveal": [3], "speech": "Both Domain and Range are negative infinity to infinity.", "highlight": [3]}]}, {"menuLabel": "Problem #14 (Page 6)", "pageShort": "Final Rev. Page 6", "refSection": "2.7", "refSummary": "Section 2.7 Lecture Video &middot; Course Packet Page 97 &middot; Example 1", "help": {"level1": "<ul class=\"help-list\"><li>Look for the <b>one-time starting fee<\/b> (that's b) and the <b>rate per unit<\/b> ('per hour', 'per mile', 'per month'—that's slope m).<\/li><li>Plug into the model f(x) = mx + b.<\/li><\/ul>", "level2": "<ul class=\"help-list\"><li>Step 1: Identify b (fixed starting amount) and m (rate of change per unit).<\/li><li>Step 2: Write the function using the exact letters requested in the prompt.<\/li><li>Step 3: If asked for a total cost, plug in the input; if given a budget/total, set the function equal to that total and solve.<\/li><\/ul>", "level3": "<div class=\"help-ex-title\">Similar Example: Tutor charges $20 booking fee + $30 per hour (h hours); cost for 5 hours?<\/div><div class=\"help-ex-work\"><div class=\"help-ex-line\">Model: <span class=\"answer-box\"><i class=\"var\">C<\/i>(<i class=\"var\">h<\/i>) = 30<i class=\"var\">h<\/i> + 20<\/span><\/div><div class=\"help-ex-line\">For 5 hours: <i class=\"var\">C<\/i>(5) = 30(5) + 20 = <span class=\"answer-box\">$170<\/span><\/div><\/div>", "speech1": "Hint: the one-time starting fee is b, and the rate per hour, mile, or month is the slope m.", "speech2": "Guidance: build m x plus b with the requested variable names, then either plug in an input or set the formula equal to a given total and solve.", "speech3": "Similar example: a $20 booking fee plus $30 per hour gives C of h equals 30 h plus 20. For 5 hours, C of 5 equals $170."}, "html": "\n<div class=\"problem-layout\">\n  <div class=\"problem-top reveal\" data-step=\"0\">\n    <span class=\"problem-badge\">Problem #14 &mdash; Gym Membership Linear Model<\/span>\n    <span class=\"problem-concept\">Linear Applications<\/span>\n  <\/div>\n  <div class=\"ref-bar reveal\" data-step=\"0\">\n    <span class=\"ref-text\"><span class=\"ref-label\">Lecture Reference<\/span> Section 2.7 Lecture Video &middot; Course Packet Page 97 &middot; Example 1<\/span>\n    <span class=\"ref-actions\"><select class=\"help-select\" aria-label=\"Select Help Level\"><option value=\"0\" selected>Need Help? (3 Levels &#9662;)<\/option><option value=\"1\">Level 1: Small Hint(s)<\/option><option value=\"2\">Level 2: Guidance (No Full Solution)<\/option><option value=\"3\">Level 3: Step-by-Step Similar Example<\/option><\/select><a class=\"ref-link\" href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.7%20Applications%20of%20Linear%20Functions%20Video.html\" target=\"_blank\" rel=\"noopener\">Open Section 2.7 Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"help-drawer\" aria-live=\"polite\"><\/div>\n  <div class=\"prob-content\">\n    <div class=\"math-work-area compact-steps\"><div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><span class=\"word-ans\">Joining fee $80 + $45 per month (t months)<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"1\"><span class=\"expr\"><i class=\"var\">m<\/i> = 45, <i class=\"var\">b<\/i> = 80 &rArr; <span class=\"answer-box\"><i class=\"var\">p<\/i>(<i class=\"var\">t<\/i>) = 45<i class=\"var\">t<\/i> + 80<\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"2\"><span class=\"answer-box\">12 months: <i class=\"var\">p<\/i>(12) = 45(12) + 80 = $620<\/span><\/div><\/div>\n    \n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Problem 14 on page 6: a gym charges an $80 joining fee plus $45 per month. Write p of t and find the 12-month cost. Refer to Section 2.7, Page 97, Example 1. Pause and try it yourself!", "thinkPause": true}, {"reveal": [1], "speech": "With slope 45 and initial fee 80, p of t equals 45 t plus 80.", "highlight": [1]}, {"reveal": [2], "speech": "Plug in t equals 12: 45 times 12 plus 80 equals $620.", "highlight": [2]}]}, {"menuLabel": "Problem #15 (Page 6)", "pageShort": "Final Rev. Page 6", "refSection": "2.7", "refSummary": "Section 2.7 Lecture Video &middot; Course Packet Page 97 &middot; Examples 1 & 2", "help": {"level1": "<ul class=\"help-list\"><li>Look for the <b>one-time starting fee<\/b> (that's b) and the <b>rate per unit<\/b> ('per hour', 'per mile', 'per month'—that's slope m).<\/li><li>Plug into the model f(x) = mx + b.<\/li><\/ul>", "level2": "<ul class=\"help-list\"><li>Step 1: Identify b (fixed starting amount) and m (rate of change per unit).<\/li><li>Step 2: Write the function using the exact letters requested in the prompt.<\/li><li>Step 3: If asked for a total cost, plug in the input; if given a budget/total, set the function equal to that total and solve.<\/li><\/ul>", "level3": "<div class=\"help-ex-title\">Similar Example: Tutor charges $20 booking fee + $30 per hour (h hours); cost for 5 hours?<\/div><div class=\"help-ex-work\"><div class=\"help-ex-line\">Model: <span class=\"answer-box\"><i class=\"var\">C<\/i>(<i class=\"var\">h<\/i>) = 30<i class=\"var\">h<\/i> + 20<\/span><\/div><div class=\"help-ex-line\">For 5 hours: <i class=\"var\">C<\/i>(5) = 30(5) + 20 = <span class=\"answer-box\">$170<\/span><\/div><\/div>", "speech1": "Hint: the one-time starting fee is b, and the rate per hour, mile, or month is the slope m.", "speech2": "Guidance: build m x plus b with the requested variable names, then either plug in an input or set the formula equal to a given total and solve.", "speech3": "Similar example: a $20 booking fee plus $30 per hour gives C of h equals 30 h plus 20. For 5 hours, C of 5 equals $170."}, "html": "\n<div class=\"problem-layout\">\n  <div class=\"problem-top reveal\" data-step=\"0\">\n    <span class=\"problem-badge\">Problem #15 &mdash; Car Rental Linear Model<\/span>\n    <span class=\"problem-concept\">Linear Applications<\/span>\n  <\/div>\n  <div class=\"ref-bar reveal\" data-step=\"0\">\n    <span class=\"ref-text\"><span class=\"ref-label\">Lecture Reference<\/span> Section 2.7 Lecture Video &middot; Course Packet Page 97 &middot; Examples 1 & 2<\/span>\n    <span class=\"ref-actions\"><select class=\"help-select\" aria-label=\"Select Help Level\"><option value=\"0\" selected>Need Help? (3 Levels &#9662;)<\/option><option value=\"1\">Level 1: Small Hint(s)<\/option><option value=\"2\">Level 2: Guidance (No Full Solution)<\/option><option value=\"3\">Level 3: Step-by-Step Similar Example<\/option><\/select><a class=\"ref-link\" href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.7%20Applications%20of%20Linear%20Functions%20Video.html\" target=\"_blank\" rel=\"noopener\">Open Section 2.7 Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"help-drawer\" aria-live=\"polite\"><\/div>\n  <div class=\"prob-content\">\n    <div class=\"math-work-area compact-steps\"><div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><span class=\"word-ans\">Daily fee $35 + $0.25 per mile (x miles); total cost $72.50<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"1\"><span class=\"expr\"><i class=\"var\">m<\/i> = 0.25, <i class=\"var\">b<\/i> = 35 &rArr; <span class=\"answer-box\"><i class=\"var\">C<\/i>(<i class=\"var\">x<\/i>) = 0.25<i class=\"var\">x<\/i> + 35<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">0.25<i class=\"var\">x<\/i> + 35 = 72.50 &rArr; 0.25<i class=\"var\">x<\/i> = 37.50<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\"><i class=\"var\">x<\/i> = 150 miles<\/span><\/div><\/div>\n    \n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Problem 15 on page 6: car rental is $35 plus 25 cents per mile. Write C of x and find miles for $72.50. Refer to Section 2.7, Page 97, Examples 1 and 2. Pause and try it yourself!", "thinkPause": true}, {"reveal": [1], "speech": "With rate 0.25 and initial fee 35, C of x equals 0.25 x plus 35.", "highlight": [1]}, {"reveal": [2], "speech": "Set C of x equal to 72.50 and subtract 35 to get 0.25 x equals 37.50.", "highlight": [2]}, {"reveal": [3], "speech": "Divide by 0.25 to get 150 miles.", "highlight": [3]}]}, {"menuLabel": "Problem #16 (Page 6)", "pageShort": "Final Rev. Page 6", "refSection": "2.7", "refSummary": "Section 2.7 Lecture Video &middot; Course Packet Page 98 &middot; Examples 3 & 4", "help": {"level1": "<ul class=\"help-list\"><li>Turn the two given facts into <b>two ordered pairs (input, output)<\/b>!<\/li><li>Check if the input is 'years since 2000' or similar before forming your ordered pairs.<\/li><\/ul>", "level2": "<ul class=\"help-list\"><li>Step 1: Write two ordered pairs (x&#8321;, y&#8321;) and (x&#8322;, y&#8322;) matching (independent, dependent).<\/li><li>Step 2: Calculate the rate of change (slope) m = (y&#8322; &minus; y&#8321;) / (x&#8322; &minus; x&#8321;).<\/li><li>Step 3: Use point-slope form to write the linear function, then answer any follow-up interpretation or prediction.<\/li><\/ul>", "level3": "<div class=\"help-ex-title\">Similar Example: 2 shirts cost $34 and 6 shirts cost $82; find C(s)<\/div><div class=\"help-ex-work\"><div class=\"help-ex-line\">Points: (2, 34) and (6, 82) &rArr; <i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">82 &minus; 34<\/span><span class=\"den\">6 &minus; 2<\/span><\/span> = <span class=\"frac\"><span class=\"num\">48<\/span><span class=\"den\">4<\/span><\/span> = 12<\/div><div class=\"help-ex-line\"><i class=\"var\">y<\/i> &minus; 34 = 12(<i class=\"var\">s<\/i> &minus; 2) &rArr; <span class=\"answer-box\"><i class=\"var\">C<\/i>(<i class=\"var\">s<\/i>) = 12<i class=\"var\">s<\/i> + 10<\/span><\/div><\/div>", "speech1": "Hint: organize the two given facts into two ordered pairs of input comma output, then find the slope.", "speech2": "Guidance: form two ordered pairs, compute slope m, plug into point-slope form to get your linear function, then use it to interpret or predict.", "speech3": "Similar example: 2 shirts cost $34 and 6 shirts cost $82. From 2 comma 34 and 6 comma 82, slope is 48 over 4 equals 12, and point-slope gives C of s equals 12 s plus 10."}, "html": "\n<div class=\"problem-layout\">\n  <div class=\"problem-top reveal\" data-step=\"0\">\n    <span class=\"problem-badge\">Problem #16 &mdash; Maximum Heart Rate Linear Application<\/span>\n    <span class=\"problem-concept\">Two-Point Linear Applications<\/span>\n  <\/div>\n  <div class=\"ref-bar reveal\" data-step=\"0\">\n    <span class=\"ref-text\"><span class=\"ref-label\">Lecture Reference<\/span> Section 2.7 Lecture Video &middot; Course Packet Page 98 &middot; Examples 3 & 4<\/span>\n    <span class=\"ref-actions\"><select class=\"help-select\" aria-label=\"Select Help Level\"><option value=\"0\" selected>Need Help? (3 Levels &#9662;)<\/option><option value=\"1\">Level 1: Small Hint(s)<\/option><option value=\"2\">Level 2: Guidance (No Full Solution)<\/option><option value=\"3\">Level 3: Step-by-Step Similar Example<\/option><\/select><a class=\"ref-link\" href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.7%20Applications%20of%20Linear%20Functions%20Video.html\" target=\"_blank\" rel=\"noopener\">Open Section 2.7 Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"help-drawer\" aria-live=\"polite\"><\/div>\n  <div class=\"prob-content\">\n    <div class=\"math-work-area compact-steps\"><div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\">Points (age, bpm): (20, 200) and (55, 165)<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"1\"><span class=\"expr\"><i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">165 &minus; 200<\/span><span class=\"den\">55 &minus; 20<\/span><\/span> = <span class=\"frac\"><span class=\"num\">&minus;35<\/span><span class=\"den\">35<\/span><\/span> = &minus;1<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\"><i class=\"var\">y<\/i>&minus;200 = &minus;1(<i class=\"var\">x<\/i>&minus;20) &rArr; <span class=\"answer-box\"><i class=\"var\">B<\/i>(<i class=\"var\">x<\/i>) = &minus;<i class=\"var\">x<\/i> + 220<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">Slope <i class=\"var\">m<\/i> = &minus;1 &rArr; <span class=\"answer-box\"><span class=\"word-ans\">Decreases by 1 bpm per year<\/span><\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\">Age 80: <i class=\"var\">B<\/i>(80) = &minus;(80) + 220 = 140 bpm<\/span><\/div><\/div>\n    \n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Problem 16 on page 6: max heart rate is 200 bpm at age 20 and 165 bpm at age 55. Find B of x, interpret the slope, and predict for an 80-year-old. Refer to Section 2.7, Page 98, Examples 3 and 4. Pause and try it yourself!", "thinkPause": true}, {"reveal": [1], "speech": "Find slope: 165 minus 200 over 55 minus 20 equals negative 35 over 35, which is negative 1.", "highlight": [1]}, {"reveal": [2], "speech": "Use point-slope form with 20 comma 200 to get B of x equals negative x plus 220.", "highlight": [2]}, {"reveal": [3], "speech": "The slope negative 1 means max heart rate decreases by 1 beat per minute each year.", "highlight": [3]}, {"reveal": [4], "speech": "For an 80-year-old, plug in x equals 80 to get 140 beats per minute. Awesome job completing Final Exam Review Unit 2!", "highlight": [4]}]}];
+    const state = {
+      slideIdx: 0, stepIdx: -1, isPlaying: false, isThinkingPause: false,
+      thinkRemaining: 0, thinkTimerId: null, stepTimerId: null,
+      rate: 0.98, pauseDuration: 60, muted: false,
+      showSubtitles: false, currentCaption: "",
+      selectedVoiceURI: "", voices: [], runToken: 0
+    };
+
+    const els = {
+      boardBody: document.getElementById("boardBody"),
+      pageBadge: document.getElementById("pageBadge"),
+      voiceIndicator: document.getElementById("voiceIndicator"),
+      voiceStatusText: document.getElementById("voiceStatusText"),
+      pauseBanner: document.getElementById("pauseBanner"),
+      pauseClock: document.getElementById("pauseClock"),
+      resumeThinkBtn: document.getElementById("resumeThinkBtn"),
+      startOverlay: document.getElementById("startOverlay"),
+      startVideoBtn: document.getElementById("startVideoBtn"),
+      playPauseBtn: document.getElementById("playPauseBtn"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      replayBtn: document.getElementById("replayBtn"),
+      fullscreenBtn: document.getElementById("fullscreenBtn"),
+      progressFill: document.getElementById("progressFill"),
+      slideCounter: document.getElementById("slideCounter"),
+      slideSelect: document.getElementById("slideSelect"),
+      optionsBtn: document.getElementById("optionsBtn"),
+      optionsPanel: document.getElementById("optionsPanel"),
+      speedSelect: document.getElementById("speedSelect"),
+      pauseDurationSelect: document.getElementById("pauseDurationSelect"),
+      voiceSelect: document.getElementById("voiceSelect"),
+      subtitlesToggle: document.getElementById("subtitlesToggle"),
+      subtitlesBtn: document.getElementById("subtitlesBtn"),
+      subtitleBar: document.getElementById("subtitleBar"),
+      muteToggle: document.getElementById("muteToggle"),
+      appShell: document.getElementById("appShell")
+    };
+
+    SLIDES.forEach((sl, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = sl.menuLabel;
+      els.slideSelect.appendChild(opt);
+    });
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      if (!all.length) return;
+      const english = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      state.voices = english.length ? english : all;
+      const prev = state.selectedVoiceURI;
+      els.voiceSelect.innerHTML = "";
+      state.voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = v.name + " (" + v.lang + ")";
+        els.voiceSelect.appendChild(opt);
+      });
+      if (prev && state.voices.some((v) => v.voiceURI === prev)) state.selectedVoiceURI = prev;
+      else {
+        const pref = state.voices.find((v) => /natural|aria|jenny|zira|samantha|google us english/i.test(v.name)) ||
+                     state.voices.find((v) => v.lang.toLowerCase() === "en-us") || state.voices[0];
+        state.selectedVoiceURI = pref ? pref.voiceURI : "";
+      }
+      els.voiceSelect.value = state.selectedVoiceURI;
+    }
+    if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+
+    function clearTimersAndSpeech() {
+      state.runToken++;
+      if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+      if (state.thinkTimerId) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; }
+      state.isThinkingPause = false;
+      els.pauseBanner.classList.remove("visible");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function setVoiceStatus(mode, text) {
+      els.voiceIndicator.classList.remove("speaking", "thinking");
+      if (mode) els.voiceIndicator.classList.add(mode);
+      els.voiceStatusText.textContent = text;
+    }
+
+    function updateSubtitles() {
+      els.subtitlesToggle.checked = state.showSubtitles;
+      els.subtitlesBtn.setAttribute("aria-pressed", String(state.showSubtitles));
+      els.subtitlesBtn.classList.toggle("cc-active", state.showSubtitles);
+      if (state.showSubtitles && state.currentCaption && !state.isThinkingPause) {
+        els.subtitleBar.textContent = state.currentCaption;
+        els.subtitleBar.classList.add("visible");
+      } else {
+        els.subtitleBar.classList.remove("visible");
+      }
+    }
+
+    function updateChrome() {
+      const sl = SLIDES[state.slideIdx];
+      els.pageBadge.textContent = sl.pageShort;
+      els.slideSelect.value = String(state.slideIdx);
+      els.slideCounter.textContent = "Slide " + (state.slideIdx + 1) + " / " + SLIDES.length;
+      const fracDone = (state.slideIdx + Math.max(0, state.stepIdx + 1) / sl.steps.length) / SLIDES.length;
+      els.progressFill.style.width = Math.min(100, Math.round(fracDone * 100)) + "%";
+      if (state.isThinkingPause) {
+        els.playPauseBtn.textContent = "\u25B6 Resume";
+        els.playPauseBtn.classList.add("pause-active");
+      } else if (state.isPlaying) {
+        els.playPauseBtn.textContent = "\u23F8 PAUSE";
+        els.playPauseBtn.classList.remove("pause-active");
+      } else {
+        els.playPauseBtn.textContent = "\u25B6 Play";
+        els.playPauseBtn.classList.remove("pause-active");
+      }
+    }
+
+    function speakHelp(text) {
+      if (!text || state.muted || !("speechSynthesis" in window)) return;
+      clearTimersAndSpeech();
+      state.isPlaying = false;
+      updateChrome();
+      try {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = state.rate;
+        utter.pitch = 1.0;
+        const chosen = state.voices.find((v) => v.voiceURI === state.selectedVoiceURI);
+        if (chosen) utter.voice = chosen;
+        utter.onstart = () => setVoiceStatus("speaking", "Reading Help");
+        utter.onend = () => setVoiceStatus("", "Ready");
+        utter.onerror = () => setVoiceStatus("", "Ready");
+        window.speechSynthesis.speak(utter);
+      } catch (_e) {}
+    }
+
+    function setHelpLevel(level) {
+      const sl = SLIDES[state.slideIdx];
+      const drawer = els.boardBody.querySelector(".help-drawer");
+      const sel = els.boardBody.querySelector(".help-select");
+      if (!drawer || !sl.help) return;
+      if (sel) sel.value = String(level);
+      drawer.classList.remove("open", "lvl-1", "lvl-2", "lvl-3");
+      if (level <= 0) return;
+      const labels = {
+        1: "Level 1 \u00B7 Small Hint(s)",
+        2: "Level 2 \u00B7 Guided Setup (Without Full Solution)",
+        3: "Level 3 \u00B7 Step-by-Step Similar Example"
+      };
+      const bodyHtml = sl.help["level" + level] || "";
+      const speechTxt = sl.help["speech" + level] || "";
+      drawer.classList.add("open", "lvl-" + level);
+      drawer.innerHTML =
+        '<div class="help-head">' +
+          '<span class="help-badge">' + labels[level] + '</span>' +
+          '<div class="help-btns">' +
+            '<button type="button" class="help-pill' + (level === 1 ? ' active' : '') + '" data-hlvl="1">L1 Hint</button>' +
+            '<button type="button" class="help-pill' + (level === 2 ? ' active' : '') + '" data-hlvl="2">L2 Guide</button>' +
+            '<button type="button" class="help-pill' + (level === 3 ? ' active' : '') + '" data-hlvl="3">L3 Example</button>' +
+            '<button type="button" class="help-pill" data-hread="1">&#128266; Listen</button>' +
+            '<button type="button" class="help-pill" data-hlvl="0">&#10005; Hide</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="help-body">' + bodyHtml + '</div>';
+      drawer.querySelectorAll("[data-hlvl]").forEach((btn) => {
+        btn.addEventListener("click", () => setHelpLevel(Number(btn.getAttribute("data-hlvl"))));
+      });
+      const readBtn = drawer.querySelector("[data-hread]");
+      if (readBtn) readBtn.addEventListener("click", () => speakHelp(speechTxt));
+    }
+
+    function bindHelpControls() {
+      const sel = els.boardBody.querySelector(".help-select");
+      if (sel) {
+        sel.addEventListener("change", (e) => setHelpLevel(Number(e.target.value)));
+      }
+    }
+
+    function renderSlide(idx) {
+      state.slideIdx = idx;
+      state.stepIdx = -1;
+      els.boardBody.innerHTML = SLIDES[idx].html;
+      els.boardBody.scrollTop = 0;
+      bindHelpControls();
+      updateChrome();
+    }
+
+    function applyStepVisuals(step) {
+      els.boardBody.querySelectorAll(".reveal").forEach((el) => el.classList.remove("active-highlight"));
+      if (step.reveal) {
+        step.reveal.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("shown"));
+        });
+      }
+      if (step.highlight) {
+        step.highlight.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("active-highlight"));
+        });
+      }
+    }
+
+    function speakText(text, token, onComplete) {
+      const words = text.trim().split(/\s+/).length;
+      const estimatedMs = Math.max(1700, Math.round((words / (2.6 * state.rate)) * 1000) + 500);
+      if (state.muted || !("speechSynthesis" in window)) {
+        setVoiceStatus("speaking", state.muted ? "Muted" : "Narrating");
+        state.stepTimerId = setTimeout(() => { if (token === state.runToken && state.isPlaying) onComplete(); }, estimatedMs);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = state.rate;
+        utter.pitch = 1.0;
+        const chosen = state.voices.find((v) => v.voiceURI === state.selectedVoiceURI);
+        if (chosen) utter.voice = chosen;
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+          if (token === state.runToken && state.isPlaying) {
+            state.stepTimerId = setTimeout(() => { if (token === state.runToken && state.isPlaying) onComplete(); }, 400);
+          }
+        };
+        utter.onstart = () => { if (token === state.runToken) setVoiceStatus("speaking", "Narrating"); };
+        utter.onend = done;
+        utter.onerror = done;
+        state.stepTimerId = setTimeout(done, estimatedMs + 6000);
+        setVoiceStatus("speaking", "Narrating");
+        window.speechSynthesis.speak(utter);
+      } catch (_e) {
+        state.stepTimerId = setTimeout(() => { if (token === state.runToken && state.isPlaying) onComplete(); }, estimatedMs);
+      }
+    }
+
+    function formatClock(sec) { return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }
+
+    function enterThinkPause(token) {
+      if (state.pauseDuration <= 0) { advanceStep(); return; }
+      state.isThinkingPause = true;
+      state.thinkRemaining = state.pauseDuration;
+      els.pauseClock.textContent = formatClock(state.thinkRemaining);
+      els.pauseBanner.classList.add("visible");
+      setVoiceStatus("thinking", "PAUSE \u00B7 Think Time");
+      updateChrome();
+      updateSubtitles();
+      state.thinkTimerId = setInterval(() => {
+        if (token !== state.runToken) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; return; }
+        state.thinkRemaining--;
+        els.pauseClock.textContent = formatClock(Math.max(0, state.thinkRemaining));
+        if (state.thinkRemaining <= 0) {
+          clearInterval(state.thinkTimerId); state.thinkTimerId = null;
+          state.isThinkingPause = false;
+          els.pauseBanner.classList.remove("visible");
+          updateChrome();
+          advanceStep();
+        }
+      }, 1000);
+    }
+
+    function runStep() {
+      const sl = SLIDES[state.slideIdx];
+      const step = sl.steps[state.stepIdx];
+      if (!step) return;
+      const token = ++state.runToken;
+      state.currentCaption = step.speech;
+      applyStepVisuals(step);
+      updateChrome();
+      updateSubtitles();
+      speakText(step.speech, token, () => {
+        if (token !== state.runToken || !state.isPlaying) return;
+        if (step.thinkPause && state.pauseDuration > 0) enterThinkPause(token);
+        else advanceStep();
+      });
+    }
+
+    function advanceStep() {
+      const sl = SLIDES[state.slideIdx];
+      if (state.stepIdx + 1 < sl.steps.length) {
+        state.stepIdx++;
+        runStep();
+      } else if (state.slideIdx + 1 < SLIDES.length) {
+        renderSlide(state.slideIdx + 1);
+        state.stepIdx = 0;
+        runStep();
+      } else {
+        state.isPlaying = false;
+        setVoiceStatus("", "Review Complete");
+        updateChrome();
+      }
+    }
+
+    function jumpToSlide(idx, autoPlay) {
+      clearTimersAndSpeech();
+      els.startOverlay.classList.add("hidden");
+      renderSlide(idx);
+      if (autoPlay) {
+        state.isPlaying = true;
+        state.stepIdx = 0;
+        runStep();
+      } else {
+        state.isPlaying = false;
+        state.stepIdx = 0;
+        applyStepVisuals(SLIDES[idx].steps[0]);
+        setVoiceStatus("", "Ready");
+        updateChrome();
+      }
+    }
+
+    function startOrResume() {
+      els.startOverlay.classList.add("hidden");
+      if (state.isThinkingPause) {
+        clearTimersAndSpeech();
+        state.isPlaying = true;
+        advanceStep();
+        return;
+      }
+      if (!state.isPlaying) {
+        state.isPlaying = true;
+        if (state.stepIdx < 0) state.stepIdx = 0;
+        runStep();
+      }
+    }
+
+    function pauseVideo() {
+      clearTimersAndSpeech();
+      state.isPlaying = false;
+      setVoiceStatus("thinking", "Paused");
+      updateChrome();
+    }
+
+    els.startVideoBtn.addEventListener("click", () => jumpToSlide(0, true));
+    els.playPauseBtn.addEventListener("click", () => {
+      if (state.isThinkingPause) startOrResume();
+      else if (state.isPlaying) pauseVideo();
+      else startOrResume();
+    });
+    els.resumeThinkBtn.addEventListener("click", startOrResume);
+    els.prevBtn.addEventListener("click", () => jumpToSlide(Math.max(0, state.slideIdx - 1), state.isPlaying));
+    els.nextBtn.addEventListener("click", () => jumpToSlide(Math.min(SLIDES.length - 1, state.slideIdx + 1), state.isPlaying));
+    els.replayBtn.addEventListener("click", () => jumpToSlide(state.slideIdx, true));
+    els.slideSelect.addEventListener("change", (e) => jumpToSlide(Number(e.target.value), true));
+    els.optionsBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = els.optionsPanel.classList.toggle("open");
+      els.optionsBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!els.optionsPanel.contains(e.target) && e.target !== els.optionsBtn) {
+        els.optionsPanel.classList.remove("open");
+        els.optionsBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    els.speedSelect.addEventListener("change", (e) => { state.rate = Number(e.target.value); });
+    els.pauseDurationSelect.addEventListener("change", (e) => { state.pauseDuration = Number(e.target.value); });
+    els.voiceSelect.addEventListener("change", (e) => { state.selectedVoiceURI = e.target.value; });
+    els.subtitlesBtn.addEventListener("click", () => { state.showSubtitles = !state.showSubtitles; updateSubtitles(); });
+    els.subtitlesToggle.addEventListener("change", (e) => { state.showSubtitles = e.target.checked; updateSubtitles(); });
+    els.muteToggle.addEventListener("change", (e) => {
+      state.muted = e.target.checked;
+      if (state.muted && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+    els.fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) els.appShell.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+      if (e.code === "Space") { e.preventDefault(); els.playPauseBtn.click(); }
+      else if (e.code === "ArrowRight") els.nextBtn.click();
+      else if (e.code === "ArrowLeft") els.prevBtn.click();
+    });
+
+    renderSlide(0);
+    applyStepVisuals(SLIDES[0].steps[0]);
+  </script>
+</body>
+</html>

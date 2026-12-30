@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M090 Spring 2027 Lecture Videos</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 28px 20px 44px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .hero {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    h1 { font-size: 1.6rem; font-weight: 800; color: #f8fafc; }
+    .sub { color: #94a3b8; font-size: 0.96rem; }
+    .picker-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select {
+      background: #0f172a; color: #f8fafc; border: 1px solid #475569;
+      border-radius: 8px; padding: 10px 14px; font-size: 0.94rem; cursor: pointer;
+    }
+    #videoSelect { flex: 1; min-width: 280px; }
+    .open-btn {
+      background: #2563eb; color: #ffffff; border: none; border-radius: 8px;
+      padding: 10px 20px; font-size: 0.94rem; font-weight: 700; cursor: pointer;
+      text-decoration: none;
+    }
+    .open-btn:hover { background: #1d4ed8; }
+    details {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    summary {
+      padding: 14px 20px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+    }
+    summary:hover { background: #263549; }
+    .vid-list { display: flex; flex-direction: column; border-top: 1px solid #334155; }
+    .vid-link {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      padding: 11px 20px;
+      text-decoration: none; color: #e2e8f0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+      font-size: 0.94rem;
+    }
+    .vid-link:last-child { border-bottom: none; }
+    .vid-link:hover { background: #172554; color: #ffffff; }
+    .pg {
+      font-size: 0.8rem; font-weight: 600; color: #93c5fd;
+      background: rgba(37, 99, 235, 0.2); padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>M090 Introductory Algebra &mdash; Spring 2027 Lecture Videos</h1>
+      <p class="sub">Aligned with M090_CoursePacket_202730_Full_Park (29 Lecture Videos across Units 1&ndash;4)</p>
+      <div class="picker-row">
+        <select id="unitSelect" aria-label="Select Unit"></select>
+        <select id="videoSelect" aria-label="Select Lecture Video"></select>
+        <a id="launchLink" class="open-btn" href="#">&#9654; Open Video</a>
+      </div>
+    </div>
+    <div id="unitAccordions" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </div>
+  <script>
+    const CATALOG = [["Unit 1", [["Section 1.0: The Language of Algebra and Arithmetic Review Video", "Section 1.0 - The Language of Algebra and Arithmetic Review Video.html", "Pages 3–4"], ["Section 1.1: Evaluating and Translating Algebraic Expressions Video", "Section 1.1 - Evaluating and Translating Algebraic Expressions Video.html", "Pages 7–8"], ["Section 1.2: Simplifying Monomial Expressions with Exponents Video", "Section 1.2 - Simplifying Monomial Expressions with Exponents Video.html", "Pages 11–14"], ["Section 1.3: Adding and Subtracting Polynomials; Distributive Property Video", "Section 1.3 - Adding and Subtracting Polynomials; Distributive Property Video.html", "Pages 19–20"], ["Section 1.4: Multiplying Polynomials Video", "Section 1.4 - Multiplying Polynomials Video.html", "Pages 23–24"], ["Section 1.5: Adding and Subtracting Rational Expressions Video", "Section 1.5 - Adding and Subtracting Rational Expressions Video.html", "Pages 27–28"], ["Section 1.6: Solving Linear Equations Video", "Section 1.6 - Solving Linear Equations Video.html", "Pages 31–32"], ["Section 1.7: Solving Linear Equations with Fractions Video", "Section 1.7 - Solving Linear Equations with Fractions Video.html", "Pages 35–37"], ["Section 1.8: Solving Formulas for a Specified Variable Video", "Section 1.8 - Solving Formulas for a Specified Variable Video.html", "Pages 41–42"], ["Section 1.9: Solving Linear Inequalities Video", "Section 1.9 - Solving Linear Inequalities Video.html", "Pages 45–46"]]], ["Unit 2", [["Section 2.0: Intro to Graphing Video", "Section 2.0 - Intro to Graphing Video.html", "Pages 59–62"], ["Section 2.1: Linear Equations in Two Variables Video", "Section 2.1 - Linear Equations in Two Variables Video.html", "Pages 65–70"], ["Section 2.2: Slope of a Line Video", "Section 2.2 - Slope of a Line Video.html", "Pages 73–75"], ["Section 2.3: Finding the Equation of a Line Video", "Section 2.3 - Finding the Equation of a Line Video.html", "Pages 79–80"], ["Section 2.4 Intro to Functions Video", "Section 2.4 Intro to Functions Video.html", "Pages 83–84"], ["Section 2.5 Function Notation Video", "Section 2.5 Function Notation Video.html", "Pages 87–89"], ["Section 2.6 Linear Functions Video", "Section 2.6 Linear Functions Video.html", "Pages 93–94"], ["Section 2.7 Applications of Linear Functions Video", "Section 2.7 Applications of Linear Functions Video.html", "Pages 97–99"]]], ["Unit 3", [["Section 3.0: Intro to Quadratic Functions Video", "Section 3.0 - Intro to Quadratic Functions Video.html", "Pages 115–117"], ["Section 3.1: Finding the Vertex and y-intercept for Quadratic Functions Video", "Section 3.1 - Finding the Vertex and y-intercept for Quadratic Functions Video.html", "Pages 121–123"], ["Section 3.2: Finding Intercepts of Quadratic Functions (Quadratic Formula) Video", "Section 3.2 - Finding Intercepts of Quadratic Functions (Quadratic Formula) Video.html", "Pages 127–130"], ["Section 3.3 Part 1: Finding Intercepts of Quadratic Functions (Factoring Trinomials) Video", "Section 3.3 Part 1 - Finding Intercepts of Quadratic Functions (Factoring Trinomials) Video.html", "Pages 133–134"], ["Section 3.3 Part 2: Finding Intercepts of Quadratic Functions (Factoring Trinomials) Video", "Section 3.3 Part 2 - Finding Intercepts of Quadratic Functions (Factoring Trinomials) Video.html", "Pages 137–139"], ["Section 3.4: Finding Intercepts of Quadratic Functions (Greatest Common Factor) Video", "Section 3.4 - Finding Intercepts of Quadratic Functions (Greatest Common Factor) Video.html", "Pages 143–146"], ["Section 3.5: Finding Intercepts of Quadratic Functions (Square Root Property) Video", "Section 3.5 - Finding Intercepts of Quadratic Functions (Square Root Property) Video.html", "Pages 149–151"], ["Section 3.6: Finding Intercepts and Vertex for Quadratic Functions Video", "Section 3.6 - Finding Intercepts and Vertex for Quadratic Functions Video.html", "Pages 155–157"], ["Section 3.7: Graphing Quadratic Functions Video", "Section 3.7 - Graphing Quadratic Functions Video.html", "Pages 161–163"]]], ["Unit 4", [["Section 4.0: Extensions of Function Notation Video", "Section 4.0 - Extensions of Function Notation Video.html", "Pages 177–178"], ["Section 4.1: Composition of Functions Video", "Section 4.1 - Composition of Functions Video.html", "Pages 181–182"]]]];
+    const unitSel = document.getElementById("unitSelect");
+    const vidSel = document.getElementById("videoSelect");
+    const launch = document.getElementById("launchLink");
+    const acc = document.getElementById("unitAccordions");
+
+    CATALOG.forEach(([uName, vids], idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = uName + " (" + vids.length + " videos)";
+      unitSel.appendChild(opt);
+
+      const det = document.createElement("details");
+      if (idx === 0) det.open = true;
+      det.innerHTML = "<summary><span>" + uName + "</span><span class='pg'>" + vids.length + " Lessons &#9662;</span></summary>" +
+        "<div class='vid-list'>" +
+        vids.map(([t, f, p]) => "<a class='vid-link' href='" + encodeURI(f) + "'><span>" + t + "</span><span class='pg'>" + p + "</span></a>").join("") +
+        "</div>";
+      acc.appendChild(det);
+    });
+
+    function populateVideos(uIdx) {
+      vidSel.innerHTML = "";
+      CATALOG[uIdx][1].forEach(([t, f, p]) => {
+        const opt = document.createElement("option");
+        opt.value = encodeURI(f);
+        opt.textContent = t + " (" + p + ")";
+        vidSel.appendChild(opt);
+      });
+      launch.href = vidSel.value;
+    }
+    unitSel.addEventListener("change", () => populateVideos(Number(unitSel.value)));
+    vidSel.addEventListener("change", () => { launch.href = vidSel.value; });
+    populateVideos(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M090 Unit 2 Error Analysis Discussion Video</title>
+  <style>
+    :root {
+      --studio-bg: #0f172a;
+      --chrome-bg: #1e293b;
+      --chrome-border: #334155;
+      --board-bg: #fcfcfa;
+      --board-grid: rgba(148, 163, 184, 0.08);
+      --ink-main: #0f172a;
+      --ink-muted: #475569;
+      --ink-step: #1d4ed8;
+      --ink-answer: #0f766e;
+      --ink-cancel: #dc2626;
+      --spotlight: #fef08a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --pause-amber: #d97706;
+      --pause-bg: #fffbeb;
+      --pause-border: #f59e0b;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-math: "Cambria Math", "Cambria", "Times New Roman", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; width: 100%;
+      background: var(--studio-bg);
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .app-shell {
+      display: flex; flex-direction: column;
+      height: 100vh; width: 100vw;
+      padding: 6px 10px 8px; gap: 6px;
+    }
+
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--chrome-bg); border: 1px solid var(--chrome-border);
+      border-radius: 11px; padding: 6px 14px; flex-shrink: 0;
+    }
+    .title-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .err-tag {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: #ffffff; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 999px; flex-shrink: 0;
+    }
+    .video-title {
+      font-size: 0.95rem; font-weight: 700; color: #f8fafc;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .top-menus { display: flex; align-items: center; gap: 8px; flex-shrink: 0; position: relative; }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #0f172a; color: #e2e8f0; text-decoration: none;
+      border: 1px solid var(--chrome-border); border-radius: 8px;
+      padding: 5px 11px; font-size: 0.82rem; font-weight: 600;
+    }
+    .nav-pill:hover { border-color: #60a5fa; color: #ffffff; }
+
+    .menu-select {
+      background: #0f172a; color: #f1f5f9;
+      border: 1px solid var(--chrome-border); border-radius: 8px;
+      padding: 5px 10px; font-size: 0.82rem; font-family: var(--font-sans);
+      cursor: pointer; max-width: 300px;
+    }
+    .menu-select:hover { border-color: #60a5fa; }
+
+    .dropdown-wrap { position: relative; }
+    .dropdown-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #0f172a; color: #f1f5f9;
+      border: 1px solid var(--chrome-border); border-radius: 8px;
+      padding: 5px 11px; font-size: 0.82rem; font-family: var(--font-sans); cursor: pointer;
+    }
+    .dropdown-btn:hover { border-color: #60a5fa; }
+    .dropdown-panel {
+      display: none; position: absolute; right: 0; top: calc(100% + 8px);
+      width: 270px; background: #1e293b; border: 1px solid #475569;
+      border-radius: 10px; padding: 12px 14px;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.45);
+      z-index: 50; flex-direction: column; gap: 10px;
+    }
+    .dropdown-panel.open { display: flex; }
+    .opt-row { display: flex; flex-direction: column; gap: 4px; }
+    .opt-row label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; font-weight: 600; }
+    .opt-row select {
+      width: 100%; background: #0f172a; color: #f8fafc;
+      border: 1px solid #334155; border-radius: 6px; padding: 6px 8px; font-size: 0.82rem;
+    }
+    .opt-toggle { display: flex; align-items: center; justify-content: space-between; font-size: 0.83rem; color: #e2e8f0; cursor: pointer; }
+
+    /* Full-Screen Classroom Whiteboard */
+    .stage-wrapper { flex: 1; min-height: 0; display: flex; align-items: stretch; justify-content: center; }
+    .whiteboard {
+      width: 100%; height: 100%;
+      background-color: var(--board-bg);
+      background-image:
+        linear-gradient(to right, var(--board-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--board-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+      border: 2px solid rgba(255,255,255,0.14);
+      color: var(--ink-main);
+      position: relative;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+
+    .board-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px 30px;
+      border-bottom: 2px solid #e2e8f0;
+      background: rgba(255,255,255,0.92);
+      flex-shrink: 0;
+    }
+    .section-heading { font-size: clamp(1.05rem, 1.85vh, 1.32rem); font-weight: 800; color: #0f172a; }
+    .header-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .page-badge {
+      font-size: 0.84rem; font-weight: 800; color: #991b1b;
+      background: #fef2f2; border: 1.5px solid #fecaca;
+      padding: 3px 12px; border-radius: 999px; white-space: nowrap;
+    }
+    .voice-indicator {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.8rem; font-weight: 700; color: #475569;
+      padding: 3px 11px; border-radius: 999px; background: #f1f5f9; border: 1px solid #e2e8f0;
+    }
+    .voice-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .voice-indicator.speaking .voice-dot { background: #16a34a; box-shadow: 0 0 0 4px rgba(22,163,74,0.22); animation: pulseDot 1.2s ease-in-out infinite; }
+    .voice-indicator.thinking .voice-dot { background: #d97706; box-shadow: 0 0 0 4px rgba(217,119,6,0.25); }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.22); opacity: 0.7; } }
+
+    .board-body {
+      flex: 1; min-height: 0;
+      padding: 14px 36px 20px;
+      display: flex; flex-direction: column; justify-content: flex-start;
+      overflow-y: auto; position: relative;
+    }
+
+    /* Goal Slide */
+    .goal-layout {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      gap: 18px; max-width: 980px; margin: 0 auto; width: 100%;
+    }
+    .goal-kicker { font-size: 0.92rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #dc2626; }
+    .goal-title { font-size: clamp(1.9rem, 3.8vh, 2.7rem); font-weight: 900; color: #0f172a; line-height: 1.18; }
+    .goal-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: clamp(1.08rem, 1.95vh, 1.34rem); color: #1e293b; font-weight: 600; }
+    .goal-list li { display: flex; align-items: baseline; gap: 12px; padding: 9px 16px; background: #f8fafc; border-left: 4px solid #dc2626; border-radius: 7px; }
+    .goal-list .bullet { color: #dc2626; font-weight: 900; }
+    .affirmation-banner {
+      background: #ecfdf5; border: 1.5px solid #a7f3d0; color: #065f46;
+      padding: 11px 18px; border-radius: 10px;
+      font-size: clamp(1.0rem, 1.85vh, 1.2rem); font-weight: 700;
+    }
+
+    /* Classroom Discussion Error Analysis Layout */
+    .ea-layout {
+      flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0;
+    }
+    .ea-top {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; flex-shrink: 0;
+    }
+    .ea-title {
+      font-size: clamp(1.25rem, 2.35vh, 1.72rem);
+      font-weight: 900; color: #0f172a;
+      background: #fef2f2; border-left: 5px solid #dc2626;
+      padding: 6px 16px; border-radius: 8px;
+    }
+    .ea-ref {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.86rem; font-weight: 700; color: #713f12;
+      background: #fefce8; border: 1.5px solid #facc15;
+      padding: 4px 12px; border-radius: 999px;
+    }
+    .ea-ref.wb-only { background: #f1f5f9; border-color: #94a3b8; color: #1e293b; }
+    .ea-ref a {
+      background: #1e40af; color: #ffffff; text-decoration: none;
+      font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    }
+    .ea-ref a:hover { background: #1d4ed8; }
+
+    .prompt-strip {
+      font-size: clamp(1.2rem, 2.25vh, 1.62rem);
+      font-weight: 800; color: #0f172a;
+      background: #eff6ff; border: 1.5px solid #bfdbfe; border-left: 5px solid #2563eb;
+      border-radius: 8px; padding: 8px 16px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .prompt-strip .expr { font-family: var(--font-math); font-size: 1.15em; }
+
+    /* Two-Column Side-by-Side Comparison: Student Work (Left) vs Correct Solution (Right) */
+    .ea-columns {
+      flex: 1; min-height: 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) { .ea-columns { grid-template-columns: 1fr; } }
+
+    .ea-card {
+      border-radius: 12px; padding: 14px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      border: 2px solid #cbd5e1; background: #ffffff;
+    }
+    .ea-card.student-card { border-color: #fca5a5; background: #fffafa; }
+    .ea-card.correct-card { border-color: #86efac; background: #f8fffb; }
+
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 6px; border-bottom: 1.5px solid rgba(148,163,184,0.35);
+    }
+    .card-badge {
+      font-size: 0.82rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 3px 11px; border-radius: 999px; color: #ffffff;
+    }
+    .student-card .card-badge { background: #dc2626; }
+    .correct-card .card-badge { background: #0f766e; }
+    .card-sub { font-size: 0.84rem; font-weight: 700; color: #64748b; }
+
+    .work-stack {
+      display: flex; flex-direction: column; gap: 9px;
+      justify-content: center; flex: 1;
+    }
+
+    .student-line {
+      font-family: var(--font-math);
+      font-size: clamp(1.22rem, 2.35vh, 1.72rem);
+      color: #1e293b; padding: 5px 12px; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      width: fit-content; max-width: 100%;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+      border: 2px solid transparent;
+    }
+    .student-line.error-spotted {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+      font-weight: 700;
+    }
+    .err-pill {
+      display: none;
+      font-family: var(--font-sans); font-size: 0.68em; font-weight: 800;
+      background: #dc2626; color: #ffffff; padding: 2px 8px; border-radius: 999px;
+      letter-spacing: 0.03em; white-space: nowrap;
+    }
+    .student-line.error-spotted .err-pill { display: inline-block; }
+
+    .discuss-box {
+      background: #fffbeb; border: 1.5px solid #f59e0b; border-left: 5px solid #d97706;
+      border-radius: 9px; padding: 9px 14px;
+      font-size: clamp(0.95rem, 1.72vh, 1.16rem); color: #78350f; font-weight: 700;
+      line-height: 1.38;
+    }
+    .discuss-tag {
+      display: inline-block; background: #d97706; color: #ffffff;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 6px; margin-right: 7px;
+    }
+
+    .why-box {
+      background: #fef2f2; border: 1.5px solid #f87171; border-left: 5px solid #dc2626;
+      border-radius: 9px; padding: 9px 14px;
+      font-size: clamp(0.94rem, 1.68vh, 1.14rem); color: #7f1d1d; font-weight: 600;
+      line-height: 1.38;
+    }
+    .why-tag {
+      display: inline-block; background: #dc2626; color: #ffffff;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 6px; margin-right: 7px;
+    }
+
+    /* Prominent Show Correct Answer Gate inside Correct Solution Card */
+    .correct-gate {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      padding: 18px 16px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 2px dashed #10b981;
+      margin: auto 0;
+    }
+    .correct-gate.visible { display: flex; }
+    .correct-gate-note {
+      font-size: clamp(0.95rem, 1.72vh, 1.15rem);
+      font-weight: 700; color: #065f46; line-height: 1.35;
+    }
+    .show-ans-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #0f766e; color: #ffffff; border: none;
+      border-radius: 999px; padding: 12px 26px;
+      font-size: 1.04rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.3);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    .show-ans-btn:hover { background: #115e59; transform: translateY(-1px); }
+    .add-time-btn {
+      background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b;
+      border-radius: 7px; padding: 5px 10px; font-size: 0.82rem; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
+    }
+    .add-time-btn:hover { background: #fde68a; }
+
+    .takeaway-bar {
+      background: #ecfdf5; border: 1.5px solid #34d399; border-left: 5px solid #059669;
+      border-radius: 9px; padding: 9px 16px;
+      font-size: clamp(0.98rem, 1.78vh, 1.2rem); color: #065f46; font-weight: 800;
+      flex-shrink: 0;
+    }
+    .takeaway-tag {
+      display: inline-block; background: #059669; color: #ffffff;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 6px; margin-right: 8px;
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(7px);
+      transition: opacity 0.4s ease, transform 0.4s ease, background-color 0.3s ease;
+      pointer-events: none;
+    }
+    .reveal.shown { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .reveal.active-highlight { background-color: var(--spotlight); border-radius: 8px; }
+
+    .math-line {
+      font-family: var(--font-math);
+      font-size: clamp(1.22rem, 2.35vh, 1.74rem);
+      line-height: 1.28;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 4px 10px; width: fit-content; max-width: 100%;
+      color: var(--ink-step); flex-wrap: wrap;
+    }
+    .math-line.plain { color: var(--ink-step); padding-left: 10px; }
+    .math-line.final-answer { color: var(--ink-answer); font-weight: 800; margin-top: 2px; }
+    .answer-box {
+      border: 3px solid var(--ink-answer); border-radius: 9px; padding: 4px 14px;
+      background: #f0fdfa; color: var(--ink-answer); font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .eq-sign { width: 20px; text-align: center; font-weight: 700; flex-shrink: 0; }
+
+    /* Native Crisp Math Typography */
+    .expr { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .var { font-style: italic; font-family: var(--font-math); }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; line-height: 1.08; }
+    .frac .num { padding: 1px 5px 2px; border-bottom: 1.8px solid currentColor; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+    .frac .den { padding: 2px 5px 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+    .paren-wrap { display: inline-flex; align-items: center; }
+    .paren-tall { font-size: 1.55em; font-weight: 300; line-height: 0.9; transform: scaleY(1.12); display: inline-block; margin: 0 1px; }
+    .sup-tall { font-size: 0.62em; align-self: flex-start; position: relative; top: -0.22em; margin-left: 1px; line-height: 1; }
+    .pow { display: inline; white-space: nowrap; }
+    .pow sup, sup { font-size: 0.62em; line-height: 0; position: relative; top: -0.48em; vertical-align: baseline; margin-left: 1px; }
+    .subw { display: inline; white-space: nowrap; }
+    .subw sub, sub { font-size: 0.62em; line-height: 0; position: relative; bottom: -0.25em; vertical-align: baseline; }
+    .abs-wrap { display: inline-flex; align-items: center; gap: 2px; }
+    .abs-bar { font-weight: 400; transform: scaleY(1.1); display: inline-block; }
+    .rad-wrap { display: inline-flex; align-items: stretch; white-space: nowrap; }
+    .rad-idx { font-size: 0.55em; position: relative; top: -0.25em; margin-right: -2px; }
+    .rad-sym { font-size: 1.12em; line-height: 1.05; display: inline-flex; align-items: center; }
+    .rad-inner { border-top: 1.7px solid currentColor; padding: 1px 4px 0 3px; margin-top: 2px; display: inline-flex; align-items: center; gap: 3px; }
+    .dot { font-weight: 700; padding: 0 2px; }
+    .cancel { position: relative; display: inline-block; padding: 0 2px; }
+    .cancel::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 2.2px; background: var(--ink-cancel); transform: rotate(-32deg); }
+    .word-ans { font-family: var(--font-sans); font-size: 0.86em; font-weight: 800; }
+    .method-tag {
+      font-family: var(--font-sans); font-size: 0.68em; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* Optional Subtitles Strip (OFF by default) */
+    .subtitle-bar {
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+      width: min(920px, 92%); background: rgba(15, 23, 42, 0.92); color: #f8fafc;
+      padding: 9px 18px; border-radius: 10px;
+      font-size: 0.96rem; line-height: 1.4; text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      display: none; z-index: 12; pointer-events: none;
+    }
+    .subtitle-bar.visible { display: block; }
+
+    /* Classroom Discussion PAUSE Banner */
+    .pause-banner {
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+      width: min(680px, 92%);
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--pause-bg); border: 2px solid var(--pause-border);
+      border-radius: 12px; padding: 10px 18px;
+      box-shadow: 0 8px 22px rgba(217,119,6,0.22); z-index: 15;
+    }
+    .pause-banner.visible { display: flex; }
+    .pause-badge { background: var(--pause-amber); color: #ffffff; font-weight: 800; font-size: 0.84rem; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 6px; }
+    .pause-msg { font-size: 0.94rem; font-weight: 800; color: #78350f; }
+    .pause-clock { font-family: "Consolas", monospace; font-size: 1.24rem; font-weight: 800; color: #92400e; min-width: 54px; text-align: center; }
+    .resume-btn { background: var(--accent); color: #ffffff; border: none; border-radius: 8px; padding: 7px 14px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .resume-btn:hover { background: var(--accent-hover); }
+
+    /* Start Overlay */
+    .start-overlay {
+      position: absolute; inset: 0; background: rgba(252, 252, 250, 0.95);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; z-index: 20; text-align: center; padding: 32px;
+    }
+    .start-overlay.hidden { display: none; }
+    .start-sub { font-size: 1rem; font-weight: 800; color: #dc2626; text-transform: uppercase; letter-spacing: 0.08em; }
+    .start-title { font-size: clamp(1.8rem, 3.6vh, 2.55rem); font-weight: 900; color: #0f172a; line-height: 1.22; max-width: 860px; }
+    .start-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #dc2626; color: #ffffff; border: none; border-radius: 999px;
+      padding: 15px 36px; font-size: 1.12rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(220,38,38,0.32);
+    }
+    .start-btn:hover { background: #b91c1c; }
+
+    /* Bottom Controls */
+    .controls-bar {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--chrome-bg); border: 1px solid var(--chrome-border);
+      border-radius: 11px; padding: 6px 14px; flex-shrink: 0;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; }
+    .ctrl-btn {
+      background: #0f172a; color: #f1f5f9; border: 1px solid var(--chrome-border);
+      border-radius: 8px; padding: 6px 11px; font-size: 0.83rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .ctrl-btn:hover { border-color: #60a5fa; background: #172554; }
+    .ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; min-width: 100px; justify-content: center; }
+    .ctrl-btn.primary:hover { background: var(--accent-hover); }
+    .ctrl-btn.step-btn { background: #0f766e; border-color: #0d9488; color: #ffffff; }
+    .ctrl-btn.step-btn:hover { background: #115e59; }
+    .ctrl-btn.pause-active { background: var(--pause-amber); border-color: var(--pause-amber); color: #ffffff; }
+    .ctrl-btn.cc-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .progress-wrap { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 90px; }
+    .progress-track { flex: 1; height: 7px; background: #0f172a; border-radius: 999px; overflow: hidden; border: 1px solid #334155; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #dc2626, #f59e0b, #10b981); border-radius: 999px; transition: width 0.3s ease; }
+    .slide-counter { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="top-bar">
+      <div class="title-group">
+        <span class="err-tag">Error Analysis</span>
+        <span class="video-title">M090 Unit 2 Error Analysis Discussion Video</span>
+      </div>
+      <div class="top-menus">
+        <a class="nav-pill" href="Error%20Analysis%20Videos%20Hub.html">&#9776; All Units</a>
+        <select class="menu-select" id="slideSelect" aria-label="Jump to Error Topic"></select>
+        <div class="dropdown-wrap">
+          <button class="dropdown-btn" id="optionsBtn" type="button" aria-expanded="false">Options &#9662;</button>
+          <div class="dropdown-panel" id="optionsPanel">
+            <div class="opt-row">
+              <label for="speedSelect">Narration Speed</label>
+              <select id="speedSelect">
+                <option value="0.88">0.88x (Slower)</option>
+                <option value="0.98" selected>1.0x (Normal)</option>
+                <option value="1.12">1.15x (Faster)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="pauseDurationSelect">Class Discussion PAUSE</label>
+              <select id="pauseDurationSelect">
+                <option value="60">1 minute (60s)</option>
+                <option value="120" selected>2 minutes (120s)</option>
+                <option value="180">3 minutes (180s)</option>
+                <option value="0">Manual (Hold until clicked)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="voiceSelect">Lecturer Voice (Single Voice)</label>
+              <select id="voiceSelect"><option value="">Default System Voice</option></select>
+            </div>
+            <label class="opt-toggle">
+              <span>Show Subtitles (CC)</span>
+              <input type="checkbox" id="subtitlesToggle" />
+            </label>
+            <label class="opt-toggle">
+              <span>Mute Narration (Live Class)</span>
+              <input type="checkbox" id="muteToggle" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage-wrapper">
+      <section class="whiteboard" id="whiteboard" aria-live="polite">
+        <div class="board-header">
+          <div class="section-heading">Unit 2 Error Analysis — Classroom Discussion (Sections 2.1–2.7)</div>
+          <div class="header-meta">
+            <span class="page-badge" id="pageBadge">Unit 2 · 8 Discussions</span>
+            <span class="voice-indicator" id="voiceIndicator">
+              <span class="voice-dot"></span>
+              <span id="voiceStatusText">Ready</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="board-body" id="boardBody"></div>
+
+        <div class="subtitle-bar" id="subtitleBar"></div>
+
+        <div class="pause-banner" id="pauseBanner">
+          <span class="pause-badge">CLASS PAUSE</span>
+          <span class="pause-msg" id="pauseMsg">Discuss with a partner: Where is the error &amp; why?</span>
+          <span class="pause-clock" id="pauseClock">2:00</span>
+          <button class="add-time-btn" id="addTimeBtn" type="button">+1 min</button>
+          <button class="resume-btn" id="resumeThinkBtn" type="button">Reveal Error &#9654;</button>
+        </div>
+
+        <div class="start-overlay" id="startOverlay">
+          <div class="start-sub">M090 Spring 2027 &middot; Classroom Error Analysis Discussion</div>
+          <div class="start-title">M090 Unit 2 Error Analysis Discussion Video</div>
+          <button class="start-btn" id="startVideoBtn" type="button">&#9654; Start Discussion Video</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls-bar">
+      <div class="ctrl-group">
+        <button class="ctrl-btn primary" id="playPauseBtn" type="button">&#9654; Play</button>
+        <button class="ctrl-btn step-btn" id="nextStepBtn" type="button">Next Stage &#9654;|</button>
+        <button class="ctrl-btn" id="prevBtn" type="button">&#9664; Prev</button>
+        <button class="ctrl-btn" id="nextBtn" type="button">Next &#9654;</button>
+        <button class="ctrl-btn" id="replayBtn" type="button">&#8634; Replay</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 9</span>
+      </div>
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="subtitlesBtn" type="button" aria-pressed="false">CC Subtitles</button>
+        <button class="ctrl-btn" id="fullscreenBtn" type="button">&#9974; Full</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SLIDES = [{"menuLabel": "1. Classroom Discussion Guide", "badgeShort": "Unit 2 · 8 Classic Mistakes (Sections 2.1–2.7)", "html": "\n<div class=\"goal-layout\">\n  <div class=\"goal-kicker reveal\" data-step=\"0\">Classroom Discussion Guide &middot; Unit 2 · 8 Classic Mistakes (Sections 2.1–2.7)<\/div>\n  <h1 class=\"goal-title reveal\" data-step=\"0\">Unit 2 Error Analysis: Classroom Discussion Video<\/h1>\n  <ul class=\"goal-list\"><li class=\"reveal\" data-step=\"1\"><span class=\"bullet\">&#9656;<\/span><span>Stage 1: Examine the Sample Student Work and discuss with a partner during CLASS PAUSE.<\/span><\/li><li class=\"reveal\" data-step=\"2\"><span class=\"bullet\">&#9656;<\/span><span>Stage 2: Identify the exact misconception and WHY students fall into it.<\/span><\/li><li class=\"reveal\" data-step=\"3\"><span class=\"bullet\">&#9656;<\/span><span>Stage 3: Compare with the correct step-by-step solution and Key Takeaway.<\/span><\/li><li class=\"reveal\" data-step=\"4\"><span class=\"bullet\">&#9656;<\/span><span>Covers Sections 2.1–2.7: Intercepts, Slope Formula, HOY/VUX, Perpendicular Lines, Functions, f(a) vs. f(x)=a, Graphs & Word Models.<\/span><\/li><\/ul>\n  <div class=\"affirmation-banner reveal\" data-step=\"5\">Analyzing errors deepens your understanding of graphs, lines, and functions!<\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Hello everyone. Welcome to the Unit 2 Error Analysis Classroom Discussion Video."}, {"reveal": [1], "highlight": [1], "speech": "On each slide, inspect the sample student work and pause to discuss with a partner what went wrong and why."}, {"reveal": [2], "highlight": [2], "speech": "Next, we will spotlight the exact mistake and unpack the misconception behind it."}, {"reveal": [3], "highlight": [3], "speech": "Then we will walk through the correct solution and lock in a practical rule to prevent the error."}, {"reveal": [4], "highlight": [4], "speech": "This Unit 2 discussion covers 8 high-impact mistakes across Sections 2.1 through 2.7."}, {"reveal": [5], "highlight": [5], "speech": "Remember: analyzing errors deepens your mastery of graphs, lines, and functions. Let's get started!"}]}, {"menuLabel": "1. Sec. 2.1 — Intercepts Written Backwards or Not as Ordered Pairs", "badgeShort": "Sec. 2.1 · Error #1", "refSection": "2.1", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #1 (Sec. 2.1) &mdash; Intercepts Written Backwards or Not as Ordered Pairs<\/span>\n    <span class=\"ea-ref\">Section 2.1 &middot; Pages 65–68 &middot; Examples 2A & 4 <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.1%20-%20Linear%20Equations%20in%20Two%20Variables%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Find the <i class=\"var\">x<\/i>-intercept and <i class=\"var\">y<\/i>-intercept of &nbsp; 2<i class=\"var\">x<\/i> &minus; 3<i class=\"var\">y<\/i> = 12<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><i class=\"var\">x<\/i>-intercept: set <i class=\"var\">x<\/i> = 0 &rArr; &minus;3<i class=\"var\">y<\/i> = 12 &rArr; <i class=\"var\">y<\/i> = &minus;4<\/span><span class=\"err-pill\">&#10007; Swapped x=0 & y=0!<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><i class=\"var\">y<\/i>-intercept: set <i class=\"var\">y<\/i> = 0 &rArr; 2<i class=\"var\">x<\/i> = 12 &rArr; <i class=\"var\">x<\/i> = 6<\/span><span class=\"err-pill\">&#10007; Missing Ordered Pairs<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Which coordinate is ALWAYS 0 on the x-axis? Which coordinate is ALWAYS 0 on the y-axis?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Students think 'for x-intercept, plug 0 into x'—which is backwards! Every point on the x-axis has height y = 0, and intercepts should always be written as ordered pairs.\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\"><i class=\"var\">x<\/i>-int (set <i class=\"var\">y<\/i> = 0): 2<i class=\"var\">x<\/i> = 12 &rArr; <i class=\"var\">x<\/i> = 6 &rArr; <span class=\"answer-box\">(6, 0)<\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\"><i class=\"var\">y<\/i>-int (set <i class=\"var\">x<\/i> = 0): &minus;3<i class=\"var\">y<\/i> = 12 &rArr; <i class=\"var\">y<\/i> = &minus;4 &rArr; (0, &minus;4)<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"4\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Think OPPOSITE letter = 0: x-intercept &rarr; (x, 0) [set y = 0]; y-intercept &rarr; (0, y) [set x = 0]!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 1 from Section 2.1: find the x- and y-intercepts of 2 x minus 3 y equals 12. The student plugged 0 into x to find the x-intercept and didn't write ordered pairs. Discuss which coordinate is 0 on each axis!"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Setting x equal to 0 actually finds the y-intercept, not the x-intercept—the student swapped them!"}, {"reveal": [2], "highlight": [2], "speech": "For the x-intercept, set the opposite variable y equal to 0: 2 x equals 12 gives ordered pair 6 comma 0."}, {"reveal": [3], "highlight": [3], "speech": "For the y-intercept, set x equal to 0: negative 3 y equals 12 gives ordered pair 0 comma negative 4!"}, {"reveal": [4], "highlight": [4], "speech": "Key Takeaway: always set the opposite variable to 0 and write intercepts as ordered pairs."}]}, {"menuLabel": "2. Sec. 2.2 — Upside-Down or Mismatched Slope Formula", "badgeShort": "Sec. 2.2 · Error #2", "refSection": "2.2", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #2 (Sec. 2.2) &mdash; Upside-Down or Mismatched Slope Formula<\/span>\n    <span class=\"ea-ref\">Section 2.2 &middot; Page 73 &middot; Examples 1A & 1B <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.2%20-%20Slope%20of%20a%20Line%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Find the slope through &nbsp; (&minus;1, 2) &nbsp; and &nbsp; (3, &minus;6)<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">3 &minus; (&minus;1)<\/span><span class=\"den\">&minus;6 &minus; 2<\/span><\/span> = <span class=\"frac\"><span class=\"num\">4<\/span><span class=\"den\">&minus;8<\/span><\/span> = &minus;<span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span><\/span><span class=\"err-pill\">&#10007; Put x on Top!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Check rise over run! Which coordinate measures vertical RISE, and which measures horizontal RUN?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Because x comes before y alphabetically, students accidentally put x in the numerator—giving the reciprocal of the true slope!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\"><i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\"><span class=\"subw\"><i class=\"var\">y<\/i><sub>2<\/sub><\/span> &minus; <span class=\"subw\"><i class=\"var\">y<\/i><sub>1<\/sub><\/span><\/span><span class=\"den\"><span class=\"subw\"><i class=\"var\">x<\/i><sub>2<\/sub><\/span> &minus; <span class=\"subw\"><i class=\"var\">x<\/i><sub>1<\/sub><\/span><\/span><\/span> = <span class=\"frac\"><span class=\"num\">&minus;6 &minus; 2<\/span><span class=\"den\">3 &minus; (&minus;1)<\/span><\/span><\/span><\/div><div class=\"math-line reveal\" data-step=\"3\"><span class=\"eq-sign\">=<\/span><span class=\"expr\"><span class=\"frac\"><span class=\"num\">&minus;8<\/span><span class=\"den\">4<\/span><\/span> = <span class=\"frac\"><span class=\"num\">&minus;2 <span class=\"dot\">&middot;<\/span> <span class=\"cancel\">2<\/span> <span class=\"dot\">&middot;<\/span> <span class=\"cancel\">2<\/span><\/span><span class=\"den\"><span class=\"cancel\">2<\/span> <span class=\"dot\">&middot;<\/span> <span class=\"cancel\">2<\/span><\/span><\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"eq-sign\">=<\/span><span class=\"answer-box\">&minus;2<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Rise (y) ALWAYS goes on top; Run (x) ALWAYS goes on bottom—and keep both points in the same subtraction order!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 2 from Section 2.2: find the slope through negative 1 comma 2 and 3 comma negative 6. The student got negative one half. Discuss: did they put rise on top or run on top?"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "The formula is upside down! The student put x minus x in the numerator and y minus y in the denominator."}, {"reveal": [2], "highlight": [2], "speech": "Always put y on top: negative 6 minus 2 over 3 minus negative 1."}, {"reveal": [3], "highlight": [3], "speech": "That gives negative 8 over 4. Prime factoring cancels two pairs of 2s."}, {"reveal": [4], "highlight": [4], "speech": "The true slope is negative 2!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: rise is y on top, run is x on bottom—always double-check before subtracting."}]}, {"menuLabel": "3. Sec. 2.1–2.3 — Confusing Horizontal (y = c) & Vertical (x = c)", "badgeShort": "Sec. 2.1–2.3 · Error #3", "refSection": "2.1", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #3 (Sec. 2.1–2.3) &mdash; Confusing Horizontal (y = c) & Vertical (x = c)<\/span>\n    <span class=\"ea-ref\">Section 2.1 &middot; Page 70 &middot; Examples 7 & 8 <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.1%20-%20Linear%20Equations%20in%20Two%20Variables%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Write the equation of the line through &nbsp; (&minus;4, 5) &nbsp; and &nbsp; (2, 5)<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\"><span class=\"expr\">The line is horizontal (parallel to the x-axis)<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">Equation: <i class=\"var\">x<\/i> = 5<\/span><span class=\"err-pill\">&#10007; Swapped x and y!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Look at the two given points (-4, 5) and (2, 5). Does x stay 5, or does y stay 5?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Because horizontal lines are parallel to the x-axis, students mistakenly write 'x =' instead of checking which coordinate stays constant!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">Slope <i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">5 &minus; 5<\/span><span class=\"den\">2 &minus; (&minus;4)<\/span><\/span> = <span class=\"frac\"><span class=\"num\">0<\/span><span class=\"den\">6<\/span><\/span> = 0 &nbsp; (Horizontal: HOY)<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">Every point on the line has <i class=\"var\">y<\/i>-coordinate equal to 5<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\"><i class=\"var\">y<\/i> = 5<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Remember HOY (Horizontal, 0 slope, y = #) and VUX (Vertical, Undefined slope, x = #)—just check which coordinate repeats!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 3 from Sections 2.1 through 2.3: write the equation of the line through negative 4 comma 5 and 2 comma 5. The student saw 'horizontal' and wrote x equals 5. Discuss: does x stay 5 or does y stay 5?"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Because the x-axis is horizontal, it's tempting to write x equals 5—but x is changing from negative 4 to 2 while y stays fixed at 5!"}, {"reveal": [2], "highlight": [2], "speech": "Computing slope gives 0 over 6 equals 0, confirming a horizontal line."}, {"reveal": [3], "highlight": [3], "speech": "Every point on the line has y-coordinate 5."}, {"reveal": [4], "highlight": [4], "speech": "So the equation is y equals 5!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: HOY means horizontal lines are y equals a constant, and VUX means vertical lines are x equals a constant."}]}, {"menuLabel": "4. Sec. 2.2–2.3 — Incomplete Perpendicular Slope", "badgeShort": "Sec. 2.2–2.3 · Error #4", "refSection": "2.3", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #4 (Sec. 2.2–2.3) &mdash; Incomplete Perpendicular Slope<\/span>\n    <span class=\"ea-ref\">Section 2.3 &middot; Page 80 &middot; Example 7 (and Sec. 2.2, Page 75, Ex. 5) <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.3%20-%20Finding%20the%20Equation%20of%20a%20Line%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Find the slope perpendicular to &nbsp; 4<i class=\"var\">x<\/i> + 3<i class=\"var\">y<\/i> = 12<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\"><span class=\"expr\">3<i class=\"var\">y<\/i> = &minus;4<i class=\"var\">x<\/i> + 12 &rArr; <i class=\"var\">y<\/i> = &minus;<span class=\"frac\"><span class=\"num\">4<\/span><span class=\"den\">3<\/span><\/span><i class=\"var\">x<\/i> + 4<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">Perpendicular slope: <i class=\"var\">m<\/i> = &minus;<span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">4<\/span><\/span><\/span><span class=\"err-pill\">&#10007; Flipped, Forgot Sign Change!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>What two changes must you make to get a perpendicular slope? What should m₁ · m₂ equal?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Students remember to flip the fraction (reciprocal) OR change the sign (opposite), but often forget to do BOTH!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">Given slope: <span class=\"subw\"><i class=\"var\">m<\/i><sub>1<\/sub><\/span> = &minus;<span class=\"frac\"><span class=\"num\">4<\/span><span class=\"den\">3<\/span><\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">Perpendicular = OPPOSITE (+ / &minus;) AND RECIPROCAL (flip)<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\"><i class=\"var\">m<\/i> = +<span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">4<\/span><\/span> &nbsp; (Check: (&minus;<span class=\"frac\"><span class=\"num\">4<\/span><span class=\"den\">3<\/span><\/span>)(<span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">4<\/span><\/span>) = &minus;1 &#10003;)<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Perpendicular slopes require TWO moves: flip the fraction AND change the sign (their product must equal &minus;1)!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 4 from Sections 2.2 and 2.3: find the slope perpendicular to 4 x plus 3 y equals 12. The student solved for y correctly, then wrote negative 3 fourths. Discuss what second change they missed!"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "They flipped 4 thirds to 3 fourths, but forgot to change negative to positive!"}, {"reveal": [2], "highlight": [2], "speech": "The given line has slope negative 4 thirds."}, {"reveal": [3], "highlight": [3], "speech": "Perpendicular requires the opposite sign AND the reciprocal."}, {"reveal": [4], "highlight": [4], "speech": "So the perpendicular slope is positive 3 fourths—and checking negative 4 thirds times positive 3 fourths equals negative 1!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: perpendicular slopes need TWO moves—flip AND switch the sign."}]}, {"menuLabel": "5. Sec. 2.4 — Thinking Repeated y-Values Break a Function", "badgeShort": "Sec. 2.4 · Error #5", "refSection": "2.4", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #5 (Sec. 2.4) &mdash; Thinking Repeated y-Values Break a Function<\/span>\n    <span class=\"ea-ref\">Section 2.4 &middot; Pages 83–84 &middot; Examples 1 & 2 Right <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.4%20Intro%20to%20Functions%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Is the relation &nbsp; {(1, 2), (2, 2), (0, 1), (3, 2)} &nbsp; a function?<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\"><span class=\"expr\">The number 2 repeats three times in the <i class=\"var\">y<\/i>-values<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">&rArr; <span class=\"word-ans\">Not a function<\/span><\/span><span class=\"err-pill\">&#10007; Repeated y-Values Are OK!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Can two different inputs share the same output—like two different students having the same birthday?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Students hear 'no repeats allowed' and apply it to y-values too! A function only forbids one x-input from having two DIFFERENT y-outputs.\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">Check inputs (<i class=\"var\">x<\/i>-values): 1, 2, 0, 3 &mdash; all unique!<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\"><span class=\"word-ans\">Yes, it IS a function<\/span> (repeating <i class=\"var\">y<\/i>-values is allowed!)<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"4\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Check ONLY whether an x-input repeats with different y-outputs. Different inputs ARE allowed to share the same y-output!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 5 from Section 2.4: is the set 1 comma 2, 2 comma 2, 0 comma 1, 3 comma 2 a function? The student said Not a function because 2 repeats. Discuss: can two different students share the same birthday?"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Yes they can! The student checked y-values instead of x-values—repeating outputs does NOT break a function."}, {"reveal": [2], "highlight": [2], "speech": "Look at the x-inputs: 1, 2, 0, and 3 are all completely different."}, {"reveal": [3], "highlight": [3], "speech": "Therefore, Yes, this relation IS a function!"}, {"reveal": [4], "highlight": [4], "speech": "Key Takeaway: only repeating x-values with different y-values fail the function test."}]}, {"menuLabel": "6. Sec. 2.5 — Confusing 'Evaluate f(23)' with 'Solve f(x) = 23'", "badgeShort": "Sec. 2.5 · Error #6", "refSection": "2.5", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #6 (Sec. 2.5) &mdash; Confusing 'Evaluate f(23)' with 'Solve f(x) = 23'<\/span>\n    <span class=\"ea-ref\">Section 2.5 &middot; Page 88 &middot; Examples 3A & 4A <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.5%20Function%20Notation%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Given &nbsp; <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 6<i class=\"var\">x<\/i> + 5, &nbsp; solve &nbsp; <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 23<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><i class=\"var\">f<\/i>(23) = 6(23) + 5<\/span><span class=\"err-pill\">&#10007; Plugged Output Into x!<\/span><\/div><div class=\"student-line\"><span class=\"expr\">= 138 + 5 = 143<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>In 'solve f(x) = 23', is 23 an input (x) or an output (y)? How does the notation tell us?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Because students practice plugging numbers into f(number) first, they automatically plug 23 into x even when 23 is OUTSIDE the parentheses!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">23 is the OUTPUT, so replace <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) with 23: &nbsp; 6<i class=\"var\">x<\/i> + 5 = 23<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">6<i class=\"var\">x<\/i> = 18 &rArr; <i class=\"var\">x<\/i> = <span class=\"frac\"><span class=\"num\"><span class=\"cancel\">2<\/span><span class=\"dot\">&middot;<\/span><span class=\"cancel\">3<\/span><span class=\"dot\">&middot;<\/span>3<\/span><span class=\"den\"><span class=\"cancel\">2<\/span><span class=\"dot\">&middot;<\/span><span class=\"cancel\">3<\/span><\/span><\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\"><i class=\"var\">x<\/i> = 3<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Inside parentheses = INPUT (plug in for x). Outside the '=' sign = OUTPUT (set the formula equal to it and solve)!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 6 from Section 2.5: given f of x equals 6 x plus 5, solve f of x equals 23. The student plugged 23 in for x and got 143! Discuss: is 23 an input or an output?"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "23 is outside the parentheses—it is the OUTPUT y, not the input x!"}, {"reveal": [2], "highlight": [2], "speech": "Replace the entire left side f of x with 23 to write the equation 6 x plus 5 equals 23."}, {"reveal": [3], "highlight": [3], "speech": "Subtract 5 to get 6 x equals 18, and divide by 6 using prime factorization."}, {"reveal": [4], "highlight": [4], "speech": "That gives x equals 3!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: number inside parentheses means plug in for x; number after equals means set the formula equal to it and solve."}]}, {"menuLabel": "7. Sec. 2.5–2.6 — Swapping Domain & Range or Open/Closed Dots", "badgeShort": "Sec. 2.5–2.6 · Error #7", "refSection": "2.6", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #7 (Sec. 2.5–2.6) &mdash; Swapping Domain & Range or Open/Closed Dots<\/span>\n    <span class=\"ea-ref\">Section 2.6 &middot; Page 94 &middot; Example 3 (and Sec. 2.5, Page 89) <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.6%20Linear%20Functions%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Segment from closed (&minus;4, &minus;3) to open (6, 2): find Domain &amp; Range<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">Domain: (&minus;4, 6] &nbsp;|&nbsp; Range: [2, &minus;3)<\/span><span class=\"err-pill\">&#10007; Swapped Brackets & Top-to-Bottom!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Which dot goes with a bracket vs. a parenthesis? And in what direction must we read Range?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Students mix up which endpoint is closed vs. open, and sometimes write Range from top to bottom instead of smallest (bottom) to largest (top)!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">Domain (left &rarr; right, <i class=\"var\">x<\/i>-values): closed &minus;4 to open 6 &rArr; <span class=\"answer-box\">[&minus;4, 6)<\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\">Range (bottom &rarr; top, <i class=\"var\">y<\/i>-values): closed &minus;3 to open 2 &rArr; [&minus;3, 2)<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"4\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Domain reads LEFT &rarr; RIGHT (x); Range reads BOTTOM &rarr; TOP (y). Closed dot &#9679; = [ ], Open dot &#9675; = ( )!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 7 from Sections 2.5 and 2.6: find Domain and Range for a segment from closed negative 4 comma negative 3 to open 6 comma 2. Spot the two mistakes in the student's intervals!"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "The student swapped the bracket and parenthesis on Domain, and wrote Range backwards from 2 down to negative 3!"}, {"reveal": [2], "highlight": [2], "speech": "Read Domain left to right along x: closed negative 4 gets a bracket, open 6 gets a parenthesis—bracket negative 4 to 6 parenthesis."}, {"reveal": [3], "highlight": [3], "speech": "Read Range bottom to top along y: closed negative 3 to open 2—bracket negative 3 to 2 parenthesis!"}, {"reveal": [4], "highlight": [4], "speech": "Key Takeaway: always read left-to-right for Domain and bottom-to-top for Range, with brackets on closed dots and parentheses on open dots."}]}, {"menuLabel": "8. Sec. 2.7 — Swapping Slope & Starting Fee in Word Problems", "badgeShort": "Sec. 2.7 · Error #8", "refSection": "2.7", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #8 (Sec. 2.7) &mdash; Swapping Slope & Starting Fee in Word Problems<\/span>\n    <span class=\"ea-ref\">Section 2.7 &middot; Page 97 &middot; Example 1 <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%202.7%20Applications%20of%20Linear%20Functions%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\"><span class=\"word-ans\">Gym charges $80 joining fee + $45 per month (t months). Write P(t).<\/span><\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><i class=\"var\">p<\/i>(<i class=\"var\">t<\/i>) = 80<i class=\"var\">t<\/i> + 45<\/span><span class=\"err-pill\">&#10007; Swapped m and b!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>If you join for 2 months, how many times do you pay the $80 joining fee vs. the $45 monthly fee?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Because $80 appeared first in the sentence, the student put 80 in front of t—forgetting that 'per month' marks the repeating rate (slope m)!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">One-time fee: <i class=\"var\">b<\/i> = 80 &nbsp;|&nbsp; Repeating rate ('per month'): <i class=\"var\">m<\/i> = 45<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\"><i class=\"var\">p<\/i>(<i class=\"var\">t<\/i>) = 45<i class=\"var\">t<\/i> + 80<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"4\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Ignore sentence order! Attach the variable to the word 'PER' (slope m), and keep the one-time starting value alone as b.\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 8 from Section 2.7: a gym charges an $80 joining fee plus $45 per month. The student wrote P of t equals 80 t plus 45. Discuss: how many times do you pay the joining fee?"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "You only pay the $80 joining fee ONCE! The student put 80 with t just because 80 came first in the sentence."}, {"reveal": [2], "highlight": [2], "speech": "Identify b equals 80 as the one-time fee, and m equals 45 dollars per month as the slope."}, {"reveal": [3], "highlight": [3], "speech": "So the correct linear model is P of t equals 45 t plus 80!"}, {"reveal": [4], "highlight": [4], "speech": "Key Takeaway: always match the variable to the repeating 'per' rate, not whichever number appears first in the sentence."}]}];
+    const state = {
+      slideIdx: 0, stepIdx: -1, isPlaying: false, isThinkingPause: false,
+      thinkRemaining: 0, thinkTimerId: null, stepTimerId: null,
+      rate: 0.98, pauseDuration: 120, muted: false,
+      showSubtitles: false, currentCaption: "",
+      selectedVoiceURI: "", voices: [], runToken: 0
+    };
+
+    const els = {
+      boardBody: document.getElementById("boardBody"),
+      pageBadge: document.getElementById("pageBadge"),
+      voiceIndicator: document.getElementById("voiceIndicator"),
+      voiceStatusText: document.getElementById("voiceStatusText"),
+      pauseBanner: document.getElementById("pauseBanner"),
+      pauseMsg: document.getElementById("pauseMsg"),
+      pauseClock: document.getElementById("pauseClock"),
+      addTimeBtn: document.getElementById("addTimeBtn"),
+      resumeThinkBtn: document.getElementById("resumeThinkBtn"),
+      startOverlay: document.getElementById("startOverlay"),
+      startVideoBtn: document.getElementById("startVideoBtn"),
+      playPauseBtn: document.getElementById("playPauseBtn"),
+      nextStepBtn: document.getElementById("nextStepBtn"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      replayBtn: document.getElementById("replayBtn"),
+      fullscreenBtn: document.getElementById("fullscreenBtn"),
+      progressFill: document.getElementById("progressFill"),
+      slideCounter: document.getElementById("slideCounter"),
+      slideSelect: document.getElementById("slideSelect"),
+      optionsBtn: document.getElementById("optionsBtn"),
+      optionsPanel: document.getElementById("optionsPanel"),
+      speedSelect: document.getElementById("speedSelect"),
+      pauseDurationSelect: document.getElementById("pauseDurationSelect"),
+      voiceSelect: document.getElementById("voiceSelect"),
+      subtitlesToggle: document.getElementById("subtitlesToggle"),
+      subtitlesBtn: document.getElementById("subtitlesBtn"),
+      subtitleBar: document.getElementById("subtitleBar"),
+      muteToggle: document.getElementById("muteToggle"),
+      appShell: document.getElementById("appShell")
+    };
+
+    SLIDES.forEach((sl, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = sl.menuLabel;
+      els.slideSelect.appendChild(opt);
+    });
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      if (!all.length) return;
+      const english = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      state.voices = english.length ? english : all;
+      const prev = state.selectedVoiceURI;
+      els.voiceSelect.innerHTML = "";
+      state.voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = v.name + " (" + v.lang + ")";
+        els.voiceSelect.appendChild(opt);
+      });
+      if (prev && state.voices.some((v) => v.voiceURI === prev)) state.selectedVoiceURI = prev;
+      else {
+        const pref = state.voices.find((v) => /natural|aria|jenny|zira|samantha|google us english/i.test(v.name)) ||
+                     state.voices.find((v) => v.lang.toLowerCase() === "en-us") || state.voices[0];
+        state.selectedVoiceURI = pref ? pref.voiceURI : "";
+      }
+      els.voiceSelect.value = state.selectedVoiceURI;
+    }
+    if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+
+    function clearTimersAndSpeech() {
+      state.runToken++;
+      if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+      if (state.thinkTimerId) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; }
+      state.isThinkingPause = false;
+      els.pauseBanner.classList.remove("visible");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function setVoiceStatus(mode, text) {
+      els.voiceIndicator.classList.remove("speaking", "thinking");
+      if (mode) els.voiceIndicator.classList.add(mode);
+      els.voiceStatusText.textContent = text;
+    }
+
+    function updateSubtitles() {
+      els.subtitlesToggle.checked = state.showSubtitles;
+      els.subtitlesBtn.setAttribute("aria-pressed", String(state.showSubtitles));
+      els.subtitlesBtn.classList.toggle("cc-active", state.showSubtitles);
+      if (state.showSubtitles && state.currentCaption && !state.isThinkingPause) {
+        els.subtitleBar.textContent = state.currentCaption;
+        els.subtitleBar.classList.add("visible");
+      } else {
+        els.subtitleBar.classList.remove("visible");
+      }
+    }
+
+    function updateChrome() {
+      const sl = SLIDES[state.slideIdx];
+      els.pageBadge.textContent = sl.badgeShort;
+      els.slideSelect.value = String(state.slideIdx);
+      els.slideCounter.textContent = "Slide " + (state.slideIdx + 1) + " / " + SLIDES.length;
+      const fracDone = (state.slideIdx + Math.max(0, state.stepIdx + 1) / sl.steps.length) / SLIDES.length;
+      els.progressFill.style.width = Math.min(100, Math.round(fracDone * 100)) + "%";
+      if (state.isThinkingPause) {
+        els.playPauseBtn.textContent = "\u25B6 Resume";
+        els.playPauseBtn.classList.add("pause-active");
+      } else if (state.isPlaying) {
+        els.playPauseBtn.textContent = "\u23F8 PAUSE";
+        els.playPauseBtn.classList.remove("pause-active");
+      } else {
+        els.playPauseBtn.textContent = "\u25B6 Play";
+        els.playPauseBtn.classList.remove("pause-active");
+      }
+    }
+
+    function bindSlideButtons() {
+      const btn = els.boardBody.querySelector(".show-ans-btn");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const gate = els.boardBody.querySelector(".correct-gate");
+          if (gate) gate.classList.remove("visible");
+          clearTimersAndSpeech();
+          state.isPlaying = true;
+          advanceStep();
+        });
+      }
+    }
+
+    function renderSlide(idx) {
+      state.slideIdx = idx;
+      state.stepIdx = -1;
+      els.boardBody.innerHTML = SLIDES[idx].html;
+      els.boardBody.scrollTop = 0;
+      bindSlideButtons();
+      updateChrome();
+    }
+
+    function applyStepVisuals(step) {
+      els.boardBody.querySelectorAll(".reveal").forEach((el) => el.classList.remove("active-highlight"));
+      if (step.reveal) {
+        step.reveal.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("shown"));
+        });
+      }
+      if (step.highlight) {
+        step.highlight.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("active-highlight"));
+        });
+      }
+      if (step.spotError) {
+        els.boardBody.querySelectorAll('[data-errline="1"]').forEach((el) => el.classList.add("error-spotted"));
+      }
+      const gate = els.boardBody.querySelector(".correct-gate");
+      if (gate) {
+        gate.classList.toggle("visible", Boolean(step.waitForAnswer));
+      }
+    }
+
+    function speakText(text, token, onComplete) {
+      const words = text.trim().split(/\s+/).length;
+      const estimatedMs = Math.max(1700, Math.round((words / (2.6 * state.rate)) * 1000) + 500);
+      if (state.muted || !("speechSynthesis" in window)) {
+        setVoiceStatus("speaking", state.muted ? "Live Class (Muted)" : "Narrating");
+        state.stepTimerId = setTimeout(() => { if (token === state.runToken && state.isPlaying) onComplete(); }, estimatedMs);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = state.rate;
+        utter.pitch = 1.0;
+        const chosen = state.voices.find((v) => v.voiceURI === state.selectedVoiceURI);
+        if (chosen) utter.voice = chosen;
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+          if (token === state.runToken && state.isPlaying) {
+            state.stepTimerId = setTimeout(() => { if (token === state.runToken && state.isPlaying) onComplete(); }, 400);
+          }
+        };
+        utter.onstart = () => { if (token === state.runToken) setVoiceStatus("speaking", "Narrating"); };
+        utter.onend = done;
+        utter.onerror = done;
+        state.stepTimerId = setTimeout(done, estimatedMs + 6000);
+        setVoiceStatus("speaking", "Narrating");
+        window.speechSynthesis.speak(utter);
+      } catch (_e) {
+        state.stepTimerId = setTimeout(() => { if (token === state.runToken && state.isPlaying) onComplete(); }, estimatedMs);
+      }
+    }
+
+    function formatClock(sec) { return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }
+
+    function startPauseCountdown(token, isAnswerGate) {
+      if (state.thinkTimerId) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; }
+      state.thinkTimerId = setInterval(() => {
+        if (token !== state.runToken) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; return; }
+        state.thinkRemaining--;
+        els.pauseClock.textContent = formatClock(Math.max(0, state.thinkRemaining));
+        if (state.thinkRemaining <= 0) {
+          clearInterval(state.thinkTimerId); state.thinkTimerId = null;
+          if (isAnswerGate) {
+            /* Keep waiting so correct answer is NEVER revealed until button is clicked */
+            els.pauseClock.textContent = "Ready";
+            setVoiceStatus("thinking", "Click Show Correct Answer");
+          } else {
+            state.isThinkingPause = false;
+            els.pauseBanner.classList.remove("visible");
+            updateChrome();
+            advanceStep();
+          }
+        }
+      }, 1000);
+    }
+
+    function enterThinkPause(token, mode) {
+      state.isThinkingPause = true;
+      state.pauseMode = mode;
+      const isAnswerGate = (mode === "answer");
+      els.pauseMsg.textContent = isAnswerGate
+        ? "Error revealed! Try fixing it yourself—pause as needed."
+        : "Discuss with a partner: Where is the error & why?";
+      els.resumeThinkBtn.textContent = isAnswerGate
+        ? "\u2713 Show Correct Answer \u25B6"
+        : "Reveal Error \u25B6";
+      els.pauseBanner.classList.add("visible");
+      setVoiceStatus("thinking", isAnswerGate ? "PAUSE \u00B7 Click Show Answer" : "CLASS PAUSE");
+
+      if (state.pauseDuration <= 0) {
+        state.thinkRemaining = 0;
+        els.pauseClock.textContent = "Hold";
+        updateChrome();
+        updateSubtitles();
+        return;
+      }
+
+      state.thinkRemaining = state.pauseDuration;
+      els.pauseClock.textContent = formatClock(state.thinkRemaining);
+      updateChrome();
+      updateSubtitles();
+      startPauseCountdown(token, isAnswerGate);
+    }
+
+    function runStep() {
+      const sl = SLIDES[state.slideIdx];
+      const step = sl.steps[state.stepIdx];
+      if (!step) return;
+      const token = ++state.runToken;
+      state.currentCaption = step.speech;
+      applyStepVisuals(step);
+      updateChrome();
+      updateSubtitles();
+      speakText(step.speech, token, () => {
+        if (token !== state.runToken || !state.isPlaying) return;
+        if (step.waitForAnswer) enterThinkPause(token, "answer");
+        else if (step.thinkPause) enterThinkPause(token, "spot");
+        else advanceStep();
+      });
+    }
+
+    function advanceStep() {
+      const sl = SLIDES[state.slideIdx];
+      if (state.stepIdx + 1 < sl.steps.length) {
+        state.stepIdx++;
+        runStep();
+      } else if (state.slideIdx + 1 < SLIDES.length) {
+        renderSlide(state.slideIdx + 1);
+        state.stepIdx = 0;
+        runStep();
+      } else {
+        state.isPlaying = false;
+        setVoiceStatus("", "Discussion Complete");
+        updateChrome();
+      }
+    }
+
+    function manualNextStage() {
+      clearTimersAndSpeech();
+      els.startOverlay.classList.add("hidden");
+      state.isPlaying = false;
+      const sl = SLIDES[state.slideIdx];
+      if (state.stepIdx + 1 < sl.steps.length) {
+        state.stepIdx++;
+        const step = sl.steps[state.stepIdx];
+        state.currentCaption = step.speech;
+        applyStepVisuals(step);
+        setVoiceStatus("", "Stage " + (state.stepIdx + 1) + " / " + sl.steps.length);
+        updateChrome();
+        updateSubtitles();
+      } else if (state.slideIdx + 1 < SLIDES.length) {
+        jumpToSlide(state.slideIdx + 1, false);
+      }
+    }
+
+    function jumpToSlide(idx, autoPlay) {
+      clearTimersAndSpeech();
+      els.startOverlay.classList.add("hidden");
+      renderSlide(idx);
+      if (autoPlay) {
+        state.isPlaying = true;
+        state.stepIdx = 0;
+        runStep();
+      } else {
+        state.isPlaying = false;
+        state.stepIdx = 0;
+        const step = SLIDES[idx].steps[0];
+        state.currentCaption = step.speech;
+        applyStepVisuals(step);
+        setVoiceStatus("", "Ready");
+        updateChrome();
+        updateSubtitles();
+      }
+    }
+
+    function startOrResume() {
+      els.startOverlay.classList.add("hidden");
+      if (state.isThinkingPause) {
+        clearTimersAndSpeech();
+        state.isPlaying = true;
+        advanceStep();
+        return;
+      }
+      if (!state.isPlaying) {
+        state.isPlaying = true;
+        if (state.stepIdx < 0) state.stepIdx = 0;
+        runStep();
+      }
+    }
+
+    function pauseVideo() {
+      clearTimersAndSpeech();
+      state.isPlaying = false;
+      setVoiceStatus("thinking", "Paused");
+      updateChrome();
+    }
+
+    els.startVideoBtn.addEventListener("click", () => jumpToSlide(0, true));
+    els.playPauseBtn.addEventListener("click", () => {
+      if (state.isThinkingPause) startOrResume();
+      else if (state.isPlaying) pauseVideo();
+      else startOrResume();
+    });
+    els.nextStepBtn.addEventListener("click", manualNextStage);
+    els.addTimeBtn.addEventListener("click", () => {
+      if (!state.isThinkingPause) return;
+      state.thinkRemaining = Math.max(0, state.thinkRemaining) + 60;
+      els.pauseClock.textContent = formatClock(state.thinkRemaining);
+      if (!state.thinkTimerId) startPauseCountdown(state.runToken, state.pauseMode === "answer");
+    });
+    els.resumeThinkBtn.addEventListener("click", startOrResume);
+    els.prevBtn.addEventListener("click", () => jumpToSlide(Math.max(0, state.slideIdx - 1), state.isPlaying));
+    els.nextBtn.addEventListener("click", () => jumpToSlide(Math.min(SLIDES.length - 1, state.slideIdx + 1), state.isPlaying));
+    els.replayBtn.addEventListener("click", () => jumpToSlide(state.slideIdx, true));
+    els.slideSelect.addEventListener("change", (e) => jumpToSlide(Number(e.target.value), true));
+    els.optionsBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = els.optionsPanel.classList.toggle("open");
+      els.optionsBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!els.optionsPanel.contains(e.target) && e.target !== els.optionsBtn) {
+        els.optionsPanel.classList.remove("open");
+        els.optionsBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    els.speedSelect.addEventListener("change", (e) => { state.rate = Number(e.target.value); });
+    els.pauseDurationSelect.addEventListener("change", (e) => { state.pauseDuration = Number(e.target.value); });
+    els.voiceSelect.addEventListener("change", (e) => { state.selectedVoiceURI = e.target.value; });
+    els.subtitlesBtn.addEventListener("click", () => { state.showSubtitles = !state.showSubtitles; updateSubtitles(); });
+    els.subtitlesToggle.addEventListener("change", (e) => { state.showSubtitles = e.target.checked; updateSubtitles(); });
+    els.muteToggle.addEventListener("change", (e) => {
+      state.muted = e.target.checked;
+      if (state.muted && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+    els.fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) els.appShell.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+      if (e.code === "Space") { e.preventDefault(); els.playPauseBtn.click(); }
+      else if (e.code === "ArrowRight") els.nextStepBtn.click();
+      else if (e.code === "ArrowLeft") els.prevBtn.click();
+    });
+
+    renderSlide(0);
+    applyStepVisuals(SLIDES[0].steps[0]);
+  </script>
+</body>
+</html>

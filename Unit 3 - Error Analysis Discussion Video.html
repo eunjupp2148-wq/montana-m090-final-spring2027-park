@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M090 Unit 3 Error Analysis Discussion Video</title>
+  <style>
+    :root {
+      --studio-bg: #0f172a;
+      --chrome-bg: #1e293b;
+      --chrome-border: #334155;
+      --board-bg: #fcfcfa;
+      --board-grid: rgba(148, 163, 184, 0.08);
+      --ink-main: #0f172a;
+      --ink-muted: #475569;
+      --ink-step: #1d4ed8;
+      --ink-answer: #0f766e;
+      --ink-cancel: #dc2626;
+      --spotlight: #fef08a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --pause-amber: #d97706;
+      --pause-bg: #fffbeb;
+      --pause-border: #f59e0b;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-math: "Cambria Math", "Cambria", "Times New Roman", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; width: 100%;
+      background: var(--studio-bg);
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .app-shell {
+      display: flex; flex-direction: column;
+      height: 100vh; width: 100vw;
+      padding: 6px 10px 8px; gap: 6px;
+    }
+
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--chrome-bg); border: 1px solid var(--chrome-border);
+      border-radius: 11px; padding: 6px 14px; flex-shrink: 0;
+    }
+    .title-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .err-tag {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: #ffffff; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 999px; flex-shrink: 0;
+    }
+    .video-title {
+      font-size: 0.95rem; font-weight: 700; color: #f8fafc;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .top-menus { display: flex; align-items: center; gap: 8px; flex-shrink: 0; position: relative; }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #0f172a; color: #e2e8f0; text-decoration: none;
+      border: 1px solid var(--chrome-border); border-radius: 8px;
+      padding: 5px 11px; font-size: 0.82rem; font-weight: 600;
+    }
+    .nav-pill:hover { border-color: #60a5fa; color: #ffffff; }
+
+    .menu-select {
+      background: #0f172a; color: #f1f5f9;
+      border: 1px solid var(--chrome-border); border-radius: 8px;
+      padding: 5px 10px; font-size: 0.82rem; font-family: var(--font-sans);
+      cursor: pointer; max-width: 300px;
+    }
+    .menu-select:hover { border-color: #60a5fa; }
+
+    .dropdown-wrap { position: relative; }
+    .dropdown-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #0f172a; color: #f1f5f9;
+      border: 1px solid var(--chrome-border); border-radius: 8px;
+      padding: 5px 11px; font-size: 0.82rem; font-family: var(--font-sans); cursor: pointer;
+    }
+    .dropdown-btn:hover { border-color: #60a5fa; }
+    .dropdown-panel {
+      display: none; position: absolute; right: 0; top: calc(100% + 8px);
+      width: 270px; background: #1e293b; border: 1px solid #475569;
+      border-radius: 10px; padding: 12px 14px;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.45);
+      z-index: 50; flex-direction: column; gap: 10px;
+    }
+    .dropdown-panel.open { display: flex; }
+    .opt-row { display: flex; flex-direction: column; gap: 4px; }
+    .opt-row label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; font-weight: 600; }
+    .opt-row select {
+      width: 100%; background: #0f172a; color: #f8fafc;
+      border: 1px solid #334155; border-radius: 6px; padding: 6px 8px; font-size: 0.82rem;
+    }
+    .opt-toggle { display: flex; align-items: center; justify-content: space-between; font-size: 0.83rem; color: #e2e8f0; cursor: pointer; }
+
+    /* Full-Screen Classroom Whiteboard */
+    .stage-wrapper { flex: 1; min-height: 0; display: flex; align-items: stretch; justify-content: center; }
+    .whiteboard {
+      width: 100%; height: 100%;
+      background-color: var(--board-bg);
+      background-image:
+        linear-gradient(to right, var(--board-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--board-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+      border: 2px solid rgba(255,255,255,0.14);
+      color: var(--ink-main);
+      position: relative;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+
+    .board-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px 30px;
+      border-bottom: 2px solid #e2e8f0;
+      background: rgba(255,255,255,0.92);
+      flex-shrink: 0;
+    }
+    .section-heading { font-size: clamp(1.05rem, 1.85vh, 1.32rem); font-weight: 800; color: #0f172a; }
+    .header-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .page-badge {
+      font-size: 0.84rem; font-weight: 800; color: #991b1b;
+      background: #fef2f2; border: 1.5px solid #fecaca;
+      padding: 3px 12px; border-radius: 999px; white-space: nowrap;
+    }
+    .voice-indicator {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.8rem; font-weight: 700; color: #475569;
+      padding: 3px 11px; border-radius: 999px; background: #f1f5f9; border: 1px solid #e2e8f0;
+    }
+    .voice-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .voice-indicator.speaking .voice-dot { background: #16a34a; box-shadow: 0 0 0 4px rgba(22,163,74,0.22); animation: pulseDot 1.2s ease-in-out infinite; }
+    .voice-indicator.thinking .voice-dot { background: #d97706; box-shadow: 0 0 0 4px rgba(217,119,6,0.25); }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.22); opacity: 0.7; } }
+
+    .board-body {
+      flex: 1; min-height: 0;
+      padding: 14px 36px 20px;
+      display: flex; flex-direction: column; justify-content: flex-start;
+      overflow-y: auto; position: relative;
+    }
+
+    /* Goal Slide */
+    .goal-layout {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      gap: 18px; max-width: 980px; margin: 0 auto; width: 100%;
+    }
+    .goal-kicker { font-size: 0.92rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #dc2626; }
+    .goal-title { font-size: clamp(1.9rem, 3.8vh, 2.7rem); font-weight: 900; color: #0f172a; line-height: 1.18; }
+    .goal-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: clamp(1.08rem, 1.95vh, 1.34rem); color: #1e293b; font-weight: 600; }
+    .goal-list li { display: flex; align-items: baseline; gap: 12px; padding: 9px 16px; background: #f8fafc; border-left: 4px solid #dc2626; border-radius: 7px; }
+    .goal-list .bullet { color: #dc2626; font-weight: 900; }
+    .affirmation-banner {
+      background: #ecfdf5; border: 1.5px solid #a7f3d0; color: #065f46;
+      padding: 11px 18px; border-radius: 10px;
+      font-size: clamp(1.0rem, 1.85vh, 1.2rem); font-weight: 700;
+    }
+
+    /* Classroom Discussion Error Analysis Layout */
+    .ea-layout {
+      flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0;
+    }
+    .ea-top {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; flex-shrink: 0;
+    }
+    .ea-title {
+      font-size: clamp(1.25rem, 2.35vh, 1.72rem);
+      font-weight: 900; color: #0f172a;
+      background: #fef2f2; border-left: 5px solid #dc2626;
+      padding: 6px 16px; border-radius: 8px;
+    }
+    .ea-ref {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.86rem; font-weight: 700; color: #713f12;
+      background: #fefce8; border: 1.5px solid #facc15;
+      padding: 4px 12px; border-radius: 999px;
+    }
+    .ea-ref.wb-only { background: #f1f5f9; border-color: #94a3b8; color: #1e293b; }
+    .ea-ref a {
+      background: #1e40af; color: #ffffff; text-decoration: none;
+      font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    }
+    .ea-ref a:hover { background: #1d4ed8; }
+
+    .prompt-strip {
+      font-size: clamp(1.2rem, 2.25vh, 1.62rem);
+      font-weight: 800; color: #0f172a;
+      background: #eff6ff; border: 1.5px solid #bfdbfe; border-left: 5px solid #2563eb;
+      border-radius: 8px; padding: 8px 16px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .prompt-strip .expr { font-family: var(--font-math); font-size: 1.15em; }
+
+    /* Two-Column Side-by-Side Comparison: Student Work (Left) vs Correct Solution (Right) */
+    .ea-columns {
+      flex: 1; min-height: 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) { .ea-columns { grid-template-columns: 1fr; } }
+
+    .ea-card {
+      border-radius: 12px; padding: 14px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      border: 2px solid #cbd5e1; background: #ffffff;
+    }
+    .ea-card.student-card { border-color: #fca5a5; background: #fffafa; }
+    .ea-card.correct-card { border-color: #86efac; background: #f8fffb; }
+
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 6px; border-bottom: 1.5px solid rgba(148,163,184,0.35);
+    }
+    .card-badge {
+      font-size: 0.82rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 3px 11px; border-radius: 999px; color: #ffffff;
+    }
+    .student-card .card-badge { background: #dc2626; }
+    .correct-card .card-badge { background: #0f766e; }
+    .card-sub { font-size: 0.84rem; font-weight: 700; color: #64748b; }
+
+    .work-stack {
+      display: flex; flex-direction: column; gap: 9px;
+      justify-content: center; flex: 1;
+    }
+
+    .student-line {
+      font-family: var(--font-math);
+      font-size: clamp(1.22rem, 2.35vh, 1.72rem);
+      color: #1e293b; padding: 5px 12px; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      width: fit-content; max-width: 100%;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+      border: 2px solid transparent;
+    }
+    .student-line.error-spotted {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+      font-weight: 700;
+    }
+    .err-pill {
+      display: none;
+      font-family: var(--font-sans); font-size: 0.68em; font-weight: 800;
+      background: #dc2626; color: #ffffff; padding: 2px 8px; border-radius: 999px;
+      letter-spacing: 0.03em; white-space: nowrap;
+    }
+    .student-line.error-spotted .err-pill { display: inline-block; }
+
+    .discuss-box {
+      background: #fffbeb; border: 1.5px solid #f59e0b; border-left: 5px solid #d97706;
+      border-radius: 9px; padding: 9px 14px;
+      font-size: clamp(0.95rem, 1.72vh, 1.16rem); color: #78350f; font-weight: 700;
+      line-height: 1.38;
+    }
+    .discuss-tag {
+      display: inline-block; background: #d97706; color: #ffffff;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 6px; margin-right: 7px;
+    }
+
+    .why-box {
+      background: #fef2f2; border: 1.5px solid #f87171; border-left: 5px solid #dc2626;
+      border-radius: 9px; padding: 9px 14px;
+      font-size: clamp(0.94rem, 1.68vh, 1.14rem); color: #7f1d1d; font-weight: 600;
+      line-height: 1.38;
+    }
+    .why-tag {
+      display: inline-block; background: #dc2626; color: #ffffff;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 6px; margin-right: 7px;
+    }
+
+    /* Prominent Show Correct Answer Gate inside Correct Solution Card */
+    .correct-gate {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      padding: 18px 16px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 2px dashed #10b981;
+      margin: auto 0;
+    }
+    .correct-gate.visible { display: flex; }
+    .correct-gate-note {
+      font-size: clamp(0.95rem, 1.72vh, 1.15rem);
+      font-weight: 700; color: #065f46; line-height: 1.35;
+    }
+    .show-ans-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #0f766e; color: #ffffff; border: none;
+      border-radius: 999px; padding: 12px 26px;
+      font-size: 1.04rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.3);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    .show-ans-btn:hover { background: #115e59; transform: translateY(-1px); }
+    .add-time-btn {
+      background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b;
+      border-radius: 7px; padding: 5px 10px; font-size: 0.82rem; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
+    }
+    .add-time-btn:hover { background: #fde68a; }
+
+    .takeaway-bar {
+      background: #ecfdf5; border: 1.5px solid #34d399; border-left: 5px solid #059669;
+      border-radius: 9px; padding: 9px 16px;
+      font-size: clamp(0.98rem, 1.78vh, 1.2rem); color: #065f46; font-weight: 800;
+      flex-shrink: 0;
+    }
+    .takeaway-tag {
+      display: inline-block; background: #059669; color: #ffffff;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 6px; margin-right: 8px;
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(7px);
+      transition: opacity 0.4s ease, transform 0.4s ease, background-color 0.3s ease;
+      pointer-events: none;
+    }
+    .reveal.shown { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .reveal.active-highlight { background-color: var(--spotlight); border-radius: 8px; }
+
+    .math-line {
+      font-family: var(--font-math);
+      font-size: clamp(1.22rem, 2.35vh, 1.74rem);
+      line-height: 1.28;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 4px 10px; width: fit-content; max-width: 100%;
+      color: var(--ink-step); flex-wrap: wrap;
+    }
+    .math-line.plain { color: var(--ink-step); padding-left: 10px; }
+    .math-line.final-answer { color: var(--ink-answer); font-weight: 800; margin-top: 2px; }
+    .answer-box {
+      border: 3px solid var(--ink-answer); border-radius: 9px; padding: 4px 14px;
+      background: #f0fdfa; color: var(--ink-answer); font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .eq-sign { width: 20px; text-align: center; font-weight: 700; flex-shrink: 0; }
+
+    /* Native Crisp Math Typography */
+    .expr { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .var { font-style: italic; font-family: var(--font-math); }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; line-height: 1.08; }
+    .frac .num { padding: 1px 5px 2px; border-bottom: 1.8px solid currentColor; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+    .frac .den { padding: 2px 5px 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+    .paren-wrap { display: inline-flex; align-items: center; }
+    .paren-tall { font-size: 1.55em; font-weight: 300; line-height: 0.9; transform: scaleY(1.12); display: inline-block; margin: 0 1px; }
+    .sup-tall { font-size: 0.62em; align-self: flex-start; position: relative; top: -0.22em; margin-left: 1px; line-height: 1; }
+    .pow { display: inline; white-space: nowrap; }
+    .pow sup, sup { font-size: 0.62em; line-height: 0; position: relative; top: -0.48em; vertical-align: baseline; margin-left: 1px; }
+    .subw { display: inline; white-space: nowrap; }
+    .subw sub, sub { font-size: 0.62em; line-height: 0; position: relative; bottom: -0.25em; vertical-align: baseline; }
+    .abs-wrap { display: inline-flex; align-items: center; gap: 2px; }
+    .abs-bar { font-weight: 400; transform: scaleY(1.1); display: inline-block; }
+    .rad-wrap { display: inline-flex; align-items: stretch; white-space: nowrap; }
+    .rad-idx { font-size: 0.55em; position: relative; top: -0.25em; margin-right: -2px; }
+    .rad-sym { font-size: 1.12em; line-height: 1.05; display: inline-flex; align-items: center; }
+    .rad-inner { border-top: 1.7px solid currentColor; padding: 1px 4px 0 3px; margin-top: 2px; display: inline-flex; align-items: center; gap: 3px; }
+    .dot { font-weight: 700; padding: 0 2px; }
+    .cancel { position: relative; display: inline-block; padding: 0 2px; }
+    .cancel::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 2.2px; background: var(--ink-cancel); transform: rotate(-32deg); }
+    .word-ans { font-family: var(--font-sans); font-size: 0.86em; font-weight: 800; }
+    .method-tag {
+      font-family: var(--font-sans); font-size: 0.68em; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* Optional Subtitles Strip (OFF by default) */
+    .subtitle-bar {
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+      width: min(920px, 92%); background: rgba(15, 23, 42, 0.92); color: #f8fafc;
+      padding: 9px 18px; border-radius: 10px;
+      font-size: 0.96rem; line-height: 1.4; text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      display: none; z-index: 12; pointer-events: none;
+    }
+    .subtitle-bar.visible { display: block; }
+
+    /* Classroom Discussion PAUSE Banner */
+    .pause-banner {
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+      width: min(680px, 92%);
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--pause-bg); border: 2px solid var(--pause-border);
+      border-radius: 12px; padding: 10px 18px;
+      box-shadow: 0 8px 22px rgba(217,119,6,0.22); z-index: 15;
+    }
+    .pause-banner.visible { display: flex; }
+    .pause-badge { background: var(--pause-amber); color: #ffffff; font-weight: 800; font-size: 0.84rem; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 6px; }
+    .pause-msg { font-size: 0.94rem; font-weight: 800; color: #78350f; }
+    .pause-clock { font-family: "Consolas", monospace; font-size: 1.24rem; font-weight: 800; color: #92400e; min-width: 54px; text-align: center; }
+    .resume-btn { background: var(--accent); color: #ffffff; border: none; border-radius: 8px; padding: 7px 14px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .resume-btn:hover { background: var(--accent-hover); }
+
+    /* Start Overlay */
+    .start-overlay {
+      position: absolute; inset: 0; background: rgba(252, 252, 250, 0.95);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; z-index: 20; text-align: center; padding: 32px;
+    }
+    .start-overlay.hidden { display: none; }
+    .start-sub { font-size: 1rem; font-weight: 800; color: #dc2626; text-transform: uppercase; letter-spacing: 0.08em; }
+    .start-title { font-size: clamp(1.8rem, 3.6vh, 2.55rem); font-weight: 900; color: #0f172a; line-height: 1.22; max-width: 860px; }
+    .start-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #dc2626; color: #ffffff; border: none; border-radius: 999px;
+      padding: 15px 36px; font-size: 1.12rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(220,38,38,0.32);
+    }
+    .start-btn:hover { background: #b91c1c; }
+
+    /* Bottom Controls */
+    .controls-bar {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--chrome-bg); border: 1px solid var(--chrome-border);
+      border-radius: 11px; padding: 6px 14px; flex-shrink: 0;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; }
+    .ctrl-btn {
+      background: #0f172a; color: #f1f5f9; border: 1px solid var(--chrome-border);
+      border-radius: 8px; padding: 6px 11px; font-size: 0.83rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .ctrl-btn:hover { border-color: #60a5fa; background: #172554; }
+    .ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; min-width: 100px; justify-content: center; }
+    .ctrl-btn.primary:hover { background: var(--accent-hover); }
+    .ctrl-btn.step-btn { background: #0f766e; border-color: #0d9488; color: #ffffff; }
+    .ctrl-btn.step-btn:hover { background: #115e59; }
+    .ctrl-btn.pause-active { background: var(--pause-amber); border-color: var(--pause-amber); color: #ffffff; }
+    .ctrl-btn.cc-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .progress-wrap { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 90px; }
+    .progress-track { flex: 1; height: 7px; background: #0f172a; border-radius: 999px; overflow: hidden; border: 1px solid #334155; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #dc2626, #f59e0b, #10b981); border-radius: 999px; transition: width 0.3s ease; }
+    .slide-counter { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="top-bar">
+      <div class="title-group">
+        <span class="err-tag">Error Analysis</span>
+        <span class="video-title">M090 Unit 3 Error Analysis Discussion Video</span>
+      </div>
+      <div class="top-menus">
+        <a class="nav-pill" href="Error%20Analysis%20Videos%20Hub.html">&#9776; All Units</a>
+        <select class="menu-select" id="slideSelect" aria-label="Jump to Error Topic"></select>
+        <div class="dropdown-wrap">
+          <button class="dropdown-btn" id="optionsBtn" type="button" aria-expanded="false">Options &#9662;</button>
+          <div class="dropdown-panel" id="optionsPanel">
+            <div class="opt-row">
+              <label for="speedSelect">Narration Speed</label>
+              <select id="speedSelect">
+                <option value="0.88">0.88x (Slower)</option>
+                <option value="0.98" selected>1.0x (Normal)</option>
+                <option value="1.12">1.15x (Faster)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="pauseDurationSelect">Class Discussion PAUSE</label>
+              <select id="pauseDurationSelect">
+                <option value="60">1 minute (60s)</option>
+                <option value="120" selected>2 minutes (120s)</option>
+                <option value="180">3 minutes (180s)</option>
+                <option value="0">Manual (Hold until clicked)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="voiceSelect">Lecturer Voice (Single Voice)</label>
+              <select id="voiceSelect"><option value="">Default System Voice</option></select>
+            </div>
+            <label class="opt-toggle">
+              <span>Show Subtitles (CC)</span>
+              <input type="checkbox" id="subtitlesToggle" />
+            </label>
+            <label class="opt-toggle">
+              <span>Mute Narration (Live Class)</span>
+              <input type="checkbox" id="muteToggle" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage-wrapper">
+      <section class="whiteboard" id="whiteboard" aria-live="polite">
+        <div class="board-header">
+          <div class="section-heading">Unit 3 Error Analysis — Classroom Discussion (Sections 3.0–3.7)</div>
+          <div class="header-meta">
+            <span class="page-badge" id="pageBadge">Unit 3 · 8 Discussions</span>
+            <span class="voice-indicator" id="voiceIndicator">
+              <span class="voice-dot"></span>
+              <span id="voiceStatusText">Ready</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="board-body" id="boardBody"></div>
+
+        <div class="subtitle-bar" id="subtitleBar"></div>
+
+        <div class="pause-banner" id="pauseBanner">
+          <span class="pause-badge">CLASS PAUSE</span>
+          <span class="pause-msg" id="pauseMsg">Discuss with a partner: Where is the error &amp; why?</span>
+          <span class="pause-clock" id="pauseClock">2:00</span>
+          <button class="add-time-btn" id="addTimeBtn" type="button">+1 min</button>
+          <button class="resume-btn" id="resumeThinkBtn" type="button">Reveal Error &#9654;</button>
+        </div>
+
+        <div class="start-overlay" id="startOverlay">
+          <div class="start-sub">M090 Spring 2027 &middot; Classroom Error Analysis Discussion</div>
+          <div class="start-title">M090 Unit 3 Error Analysis Discussion Video</div>
+          <button class="start-btn" id="startVideoBtn" type="button">&#9654; Start Discussion Video</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls-bar">
+      <div class="ctrl-group">
+        <button class="ctrl-btn primary" id="playPauseBtn" type="button">&#9654; Play</button>
+        <button class="ctrl-btn step-btn" id="nextStepBtn" type="button">Next Stage &#9654;|</button>
+        <button class="ctrl-btn" id="prevBtn" type="button">&#9664; Prev</button>
+        <button class="ctrl-btn" id="nextBtn" type="button">Next &#9654;</button>
+        <button class="ctrl-btn" id="replayBtn" type="button">&#8634; Replay</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 9</span>
+      </div>
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="subtitlesBtn" type="button" aria-pressed="false">CC Subtitles</button>
+        <button class="ctrl-btn" id="fullscreenBtn" type="button">&#9974; Full</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SLIDES = [{"menuLabel": "1. Classroom Discussion Guide", "badgeShort": "Unit 3 · 8 Classic Mistakes (Sections 3.0–3.7)", "html": "\n<div class=\"goal-layout\">\n  <div class=\"goal-kicker reveal\" data-step=\"0\">Classroom Discussion Guide &middot; Unit 3 · 8 Classic Mistakes (Sections 3.0–3.7)<\/div>\n  <h1 class=\"goal-title reveal\" data-step=\"0\">Unit 3 Error Analysis: Classroom Discussion Video<\/h1>\n  <ul class=\"goal-list\"><li class=\"reveal\" data-step=\"1\"><span class=\"bullet\">&#9656;<\/span><span>Stage 1: Inspect the Sample Student Work and discuss with a partner during CLASS PAUSE.<\/span><\/li><li class=\"reveal\" data-step=\"2\"><span class=\"bullet\">&#9656;<\/span><span>Stage 2: Pinpoint the quadratic misconception and understand WHY it happens.<\/span><\/li><li class=\"reveal\" data-step=\"3\"><span class=\"bullet\">&#9656;<\/span><span>Stage 3: Step through the correct solution and lock in the Key Takeaway.<\/span><\/li><li class=\"reveal\" data-step=\"4\"><span class=\"bullet\">&#9656;<\/span><span>Covers Sections 3.0–3.7: Vertex Form, y-Intercepts, Quadratic Formula, Factoring, Dividing by x, Square Root Property & AOS.<\/span><\/li><\/ul>\n  <div class=\"affirmation-banner reveal\" data-step=\"5\">Catching quadratic traps in class keeps them off your exam paper!<\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Hello everyone. Welcome to the Unit 3 Error Analysis Classroom Discussion Video."}, {"reveal": [1], "highlight": [1], "speech": "On each problem, look closely at the sample student work and pause to discuss with your partner where the mistake happened."}, {"reveal": [2], "highlight": [2], "speech": "Next, we will spotlight the exact error and explain why quadratic problems commonly trigger this mistake."}, {"reveal": [3], "highlight": [3], "speech": "Then we will work the correct solution step by step and review our Key Takeaway."}, {"reveal": [4], "highlight": [4], "speech": "This Unit 3 discussion covers 8 classic quadratic errors across Sections 3.0 through 3.7."}, {"reveal": [5], "highlight": [5], "speech": "Remember: catching quadratic traps together in class keeps them off your exam paper. Let's begin!"}]}, {"menuLabel": "1. Sec. 3.0–3.1 — Sign Error in Vertex Form", "badgeShort": "Sec. 3.0–3.1 · Error #1", "refSection": "3.1", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #1 (Sec. 3.0–3.1) &mdash; Sign Error in Vertex Form<\/span>\n    <span class=\"ea-ref\">Section 3.1 &middot; Page 122 &middot; Examples 3 & 5 <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%203.1%20-%20Finding%20the%20Vertex%20and%20y-intercept%20for%20Quadratic%20Functions%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Find the vertex of &nbsp; <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = &minus;5<span class=\"pow\">(<i class=\"var\">x<\/i> + 3)<sup>2<\/sup><\/span> + 180<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\"><span class=\"expr\">Compare with <i class=\"var\">a<\/i>(<i class=\"var\">x<\/i> &minus; <i class=\"var\">h<\/i>)<sup>2<\/sup> + <i class=\"var\">k<\/i><\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">Vertex = (3, 180)<\/span><span class=\"err-pill\">&#10007; Didn't Flip Sign Inside!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>What value of x makes (x + 3) equal to 0? Why does the sign inside parentheses flip while +180 does not?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Vertex form has a built-in MINUS sign: (x - h)². Writing (x + 3) really means (x - (-3)), so h is -3, not +3!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">Rewrite <i class=\"var\">x<\/i> + 3 as <i class=\"var\">x<\/i> &minus; (&minus;3) &rArr; <i class=\"var\">h<\/i> = &minus;3, &nbsp; <i class=\"var\">k<\/i> = 180<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\">Vertex: (&minus;3, 180)<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"4\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>In a(x &minus; h)² + k: FLIP the sign inside parentheses for h, and KEEP the sign outside for k!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 1 from Sections 3.0 and 3.1: find the vertex of f of x equals negative 5 times x plus 3 squared plus 180. The student wrote 3 comma 180. Discuss: what x-value makes x plus 3 equal 0?"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Because vertex form has x minus h built in, x plus 3 is actually x minus negative 3—so the sign inside flips!"}, {"reveal": [2], "highlight": [2], "speech": "Identifying h equals negative 3 and k equals 180 gives the true vertex."}, {"reveal": [3], "highlight": [3], "speech": "The vertex is negative 3 comma 180!"}, {"reveal": [4], "highlight": [4], "speech": "Key Takeaway: flip the sign inside parentheses for h, and keep the sign outside for k."}]}, {"menuLabel": "2. Sec. 3.1 — Assuming k Is the y-Intercept in Vertex Form", "badgeShort": "Sec. 3.1 · Error #2", "refSection": "3.1", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #2 (Sec. 3.1) &mdash; Assuming k Is the y-Intercept in Vertex Form<\/span>\n    <span class=\"ea-ref\">Section 3.1 &middot; Page 122 &middot; Examples 3 & 5 <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%203.1%20-%20Finding%20the%20Vertex%20and%20y-intercept%20for%20Quadratic%20Functions%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Find the <i class=\"var\">y<\/i>-intercept of &nbsp; <i class=\"var\">h<\/i>(<i class=\"var\">x<\/i>) = &minus;<span class=\"pow\">(<i class=\"var\">x<\/i> &minus; 6)<sup>2<\/sup><\/span> + 5<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\"><span class=\"expr\">The constant at the end is +5<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><i class=\"var\">y<\/i>-intercept: (0, 5)<\/span><span class=\"err-pill\">&#10007; k Is NOT the y-Intercept!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>In general form ax² + bx + c, why is (0, c) the y-intercept—and why does that shortcut FAIL in vertex form?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>In general form plugging x = 0 makes ax² and bx become 0, leaving c. In vertex form, plugging x = 0 leaves (0 - 6)² = 36, which does NOT vanish!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">Set <i class=\"var\">x<\/i> = 0: &nbsp; <i class=\"var\">h<\/i>(0) = &minus;<span class=\"pow\">(0 &minus; 6)<sup>2<\/sup><\/span> + 5<\/span><\/div><div class=\"math-line reveal\" data-step=\"3\"><span class=\"eq-sign\">=<\/span><span class=\"expr\">&minus;<span class=\"pow\">(&minus;6)<sup>2<\/sup><\/span> + 5 = &minus;36 + 5 = &minus;31<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\"><i class=\"var\">y<\/i>-intercept: (0, &minus;31)<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>To find ANY y-intercept—especially in vertex form—ALWAYS plug in x = 0 and simplify!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 2 from Section 3.1: find the y-intercept of h of x equals negative x minus 6 squared plus 5. The student grabbed the 5 at the end and wrote 0 comma 5. Discuss why that shortcut fails in vertex form!"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "In vertex form, k is the vertex's y-coordinate, NOT the y-intercept—when you plug in 0, negative 6 squared does not disappear!"}, {"reveal": [2], "highlight": [2], "speech": "Always set x equal to 0: h of 0 equals negative of 0 minus 6 squared plus 5."}, {"reveal": [3], "highlight": [3], "speech": "Square negative 6 first to get 36, apply the outside negative sign for negative 36, and add 5 to get negative 31."}, {"reveal": [4], "highlight": [4], "speech": "So the true y-intercept is 0 comma negative 31!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: always plug x equals 0 into the function to find the y-intercept."}]}, {"menuLabel": "3. Sec. 3.2 — Quadratic Formula Sign & Fraction-Bar Traps", "badgeShort": "Sec. 3.2 · Error #3", "refSection": "3.2", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #3 (Sec. 3.2) &mdash; Quadratic Formula Sign & Fraction-Bar Traps<\/span>\n    <span class=\"ea-ref\">Section 3.2 &middot; Page 127 &middot; Examples 1 & 2 <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%203.2%20-%20Finding%20Intercepts%20of%20Quadratic%20Functions%20%28Quadratic%20Formula%29%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Solve &nbsp; 2<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> &minus; 9<i class=\"var\">x<\/i> + 3 = 0 &nbsp; using the Quadratic Formula<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><i class=\"var\">x<\/i> = &minus;9 &plusmn; <span class=\"frac\"><span class=\"num\"><span class=\"rad-wrap\"><span class=\"rad-sym\">&radic;<\/span><span class=\"rad-inner\">&minus;<span class=\"pow\">9<sup>2<\/sup><\/span> &minus; 4(2)(3)<\/span><\/span><\/span><span class=\"den\">2(2)<\/span><\/span><\/span><span class=\"err-pill\">&#10007; 3 Traps: -(-9), (-9)², Full Bar!<\/span><\/div><div class=\"student-line\"><span class=\"expr\">= &minus;9 &plusmn; <span class=\"frac\"><span class=\"num\"><span class=\"rad-wrap\"><span class=\"rad-sym\">&radic;<\/span><span class=\"rad-inner\">&minus;105<\/span><\/span><\/span><span class=\"den\">4<\/span><\/span> &rArr; No real solution<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Look closely at line 1—there are THREE classic Quadratic Formula traps all in one line! Can your group spot all three?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>1) -b for b = -9 is -(-9) = +9! 2) b² needs parentheses: (-9)² = +81, NOT -81! 3) The fraction bar over 2a goes under the ENTIRE numerator, including -b!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\"><i class=\"var\">x<\/i> = <span class=\"frac\"><span class=\"num\">&minus;(&minus;9) &plusmn; <span class=\"rad-wrap\"><span class=\"rad-sym\">&radic;<\/span><span class=\"rad-inner\"><span class=\"pow\">(&minus;9)<sup>2<\/sup><\/span> &minus; 4(2)(3)<\/span><\/span><\/span><span class=\"den\">2(2)<\/span><\/span><\/span><\/div><div class=\"math-line reveal\" data-step=\"3\"><span class=\"eq-sign\">=<\/span><span class=\"expr\"><span class=\"frac\"><span class=\"num\">9 &plusmn; <span class=\"rad-wrap\"><span class=\"rad-sym\">&radic;<\/span><span class=\"rad-inner\">81 &minus; 24<\/span><\/span><\/span><span class=\"den\">4<\/span><\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\"><i class=\"var\">x<\/i> = <span class=\"frac\"><span class=\"num\">9 + <span class=\"rad-wrap\"><span class=\"rad-sym\">&radic;<\/span><span class=\"rad-inner\">57<\/span><\/span><\/span><span class=\"den\">4<\/span><\/span>, &nbsp; <i class=\"var\">x<\/i> = <span class=\"frac\"><span class=\"num\">9 &minus; <span class=\"rad-wrap\"><span class=\"rad-sym\">&radic;<\/span><span class=\"rad-inner\">57<\/span><\/span><\/span><span class=\"den\">4<\/span><\/span><\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Draw ONE long fraction bar under the entire numerator, and wrap b in parentheses for BOTH &minus;(b) and (b)²!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 3 from Section 3.2: solve 2 x squared minus 9 x plus 3 equals 0 with the quadratic formula. There are THREE mistakes packed into the first line—pause and hunt for all three!"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "First, negative of negative 9 is positive 9. Second, b squared needs parentheses so negative 9 squared is positive 81, not negative 81. Third, the fraction bar must extend under the ENTIRE numerator!"}, {"reveal": [2], "highlight": [2], "speech": "Substitute carefully with parentheses and one full fraction bar: negative of negative 9 plus or minus root of negative 9 squared minus 4 times 2 times 3, all over 2 times 2."}, {"reveal": [3], "highlight": [3], "speech": "Simplify inside the radical: 81 minus 24 equals 57, giving 9 plus or minus root 57, all over 4."}, {"reveal": [4], "highlight": [4], "speech": "Split into our two exact solutions: 9 plus root 57 over 4 and 9 minus root 57 over 4!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: draw one full fraction bar and always wrap b in parentheses."}]}, {"menuLabel": "4. Sec. 3.3 — Solving a Quadratic Without Setting Equal to Zero", "badgeShort": "Sec. 3.3 · Error #4", "refSection": "3.3.1", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #4 (Sec. 3.3) &mdash; Solving a Quadratic Without Setting Equal to Zero<\/span>\n    <span class=\"ea-ref\">Section 3.3 Part 1 &middot; Page 134 &middot; Examples 4B & 4D <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%203.3%20Part%201%20-%20Finding%20Intercepts%20of%20Quadratic%20Functions%20%28Factoring%20Trinomials%29%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Solve by factoring: &nbsp; <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> + 10 = 7<i class=\"var\">x<\/i><\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\"><span class=\"expr\"><span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> &minus; 7<i class=\"var\">x<\/i> = &minus;10 &rArr; <i class=\"var\">x<\/i>(<i class=\"var\">x<\/i> &minus; 7) = &minus;10<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><i class=\"var\">x<\/i> = &minus;10 &nbsp; or &nbsp; <i class=\"var\">x<\/i> &minus; 7 = &minus;10 &rArr; <i class=\"var\">x<\/i> = &minus;3<\/span><span class=\"err-pill\">&#10007; Zero Product Property Needs 0!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>If two numbers multiply to -10, must one of them equal -10? Why does the Zero Product Property ONLY work with 0?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Infinite pairs multiply to -10 (like 2·(-5)), so setting factors equal to -10 is completely invalid! Only 0 guarantees that at least one factor MUST be 0.\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">Set equal to 0 first: &nbsp; <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> &minus; 7<i class=\"var\">x<\/i> + 10 = 0<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">(<i class=\"var\">x<\/i> &minus; 2)(<i class=\"var\">x<\/i> &minus; 5) = 0 &rArr; <i class=\"var\">x<\/i> &minus; 2 = 0, &nbsp; <i class=\"var\">x<\/i> &minus; 5 = 0<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\"><i class=\"var\">x<\/i> = 2, &nbsp; <i class=\"var\">x<\/i> = 5<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>It's called the ZERO Product Property for a reason—ALWAYS get 0 on one side BEFORE factoring!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 4 from Section 3.3: solve x squared plus 10 equals 7 x by factoring. The student factored the left side while negative 10 sat on the right, then set each factor equal to negative 10! Discuss why that doesn't work."}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Two numbers that multiply to negative 10 don't have to be negative 10—for example 2 times negative 5! Only zero forces one of the factors to be zero."}, {"reveal": [2], "highlight": [2], "speech": "First subtract 7 x from both sides so the equation equals 0: x squared minus 7 x plus 10 equals 0."}, {"reveal": [3], "highlight": [3], "speech": "Now factor as x minus 2 times x minus 5 equals 0 and set each factor to 0."}, {"reveal": [4], "highlight": [4], "speech": "That gives x equals 2 and x equals 5!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: always move every term to one side so the equation equals 0 before factoring."}]}, {"menuLabel": "5. Sec. 3.3 — Sign-Pair Mix-Up When Factoring Trinomials", "badgeShort": "Sec. 3.3 · Error #5", "refSection": "3.3.1", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #5 (Sec. 3.3) &mdash; Sign-Pair Mix-Up When Factoring Trinomials<\/span>\n    <span class=\"ea-ref\">Section 3.3 Part 1 &middot; Page 133 &middot; Examples 2A & 2B <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%203.3%20Part%201%20-%20Finding%20Intercepts%20of%20Quadratic%20Functions%20%28Factoring%20Trinomials%29%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Factor completely: &nbsp; <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> + 5<i class=\"var\">x<\/i> + 6<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">Need sum = 5, product = 6 &rArr; (&minus;1) + 6 = 5<\/span><span class=\"err-pill\">&#10007; Product Is -6, Not +6!<\/span><\/div><div class=\"student-line\"><span class=\"expr\">= (<i class=\"var\">x<\/i> &minus; 1)(<i class=\"var\">x<\/i> + 6)<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Multiply (x - 1)(x + 6) back out! Why do 1 & 6 fail here while 2 & 3 work?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>1 and 6 can make 5 by subtracting, so students grab them fast without checking that (-1)(+6) = -6, NOT +6! A positive product means BOTH numbers must have the SAME sign.\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">Product = +6 (same signs: +, +) and sum = +5<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">2 <span class=\"dot\">&middot;<\/span> 3 = +6 &#10003; &nbsp; and &nbsp; 2 + 3 = +5 &#10003;<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\">(<i class=\"var\">x<\/i> + 2)(<i class=\"var\">x<\/i> + 3)<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Check BOTH signs: positive product c &gt; 0 means SAME signs (+,+ or &minus;,&minus;); negative product c &lt; 0 means OPPOSITE signs (+,&minus;)!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 5 from Section 3.3: factor x squared plus 5 x plus 6. The student picked negative 1 and positive 6 because they add to 5! Discuss what happens if you FOIL x minus 1 times x plus 6."}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Multiplying negative 1 times positive 6 gives negative 6—not positive 6! A positive constant term means both numbers must share the same sign."}, {"reveal": [2], "highlight": [2], "speech": "We need two positive numbers whose product is positive 6 and sum is positive 5."}, {"reveal": [3], "highlight": [3], "speech": "2 times 3 is positive 6 and 2 plus 3 is positive 5!"}, {"reveal": [4], "highlight": [4], "speech": "So the correct factorization is x plus 2 times x plus 3!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: check BOTH the product sign and the sum—and FOIL mentally to verify."}]}, {"menuLabel": "6. Sec. 3.4 — Dividing by x and Losing the Solution x = 0", "badgeShort": "Sec. 3.4 · Error #6", "refSection": "3.4", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #6 (Sec. 3.4) &mdash; Dividing by x and Losing the Solution x = 0<\/span>\n    <span class=\"ea-ref\">Section 3.4 &middot; Page 143 &middot; Examples 2 & 3 <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%203.4%20-%20Finding%20Intercepts%20of%20Quadratic%20Functions%20%28Greatest%20Common%20Factor%29%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Solve &nbsp; 3<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> &minus; 12<i class=\"var\">x<\/i> = 0<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\"><span class=\"expr\">3<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> = 12<i class=\"var\">x<\/i><\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><span class=\"frac\"><span class=\"num\">3<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span><\/span><span class=\"den\">3<i class=\"var\">x<\/i><\/span><\/span> = <span class=\"frac\"><span class=\"num\">12<i class=\"var\">x<\/i><\/span><span class=\"den\">3<i class=\"var\">x<\/i><\/span><\/span> &rArr; <i class=\"var\">x<\/i> = 4<\/span><span class=\"err-pill\">&#10007; Divided by x — Lost x = 0!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Plug x = 0 into 3x² - 12x = 0! Does x = 0 work? Why did dividing by 3x make that solution vanish?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>You can NEVER divide both sides of an equation by a variable that could equal 0—dividing by x secretly divides by 0 and erases the solution x = 0!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">Factor out GCF = 3<i class=\"var\">x<\/i>: &nbsp; 3<i class=\"var\">x<\/i>(<i class=\"var\">x<\/i> &minus; 4) = 0<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">3<i class=\"var\">x<\/i> = 0 &nbsp; or &nbsp; <i class=\"var\">x<\/i> &minus; 4 = 0<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\"><i class=\"var\">x<\/i> = 0, &nbsp; <i class=\"var\">x<\/i> = 4<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>NEVER divide an equation by a variable! Always factor out the GCF so you keep EVERY solution.\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 6 from Section 3.4: solve 3 x squared minus 12 x equals 0. The student moved 12 x over and divided both sides by 3 x to get only x equals 4. Discuss: does x equals 0 also solve the equation?"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Yes! Dividing both sides by x secretly divides by zero and erases the root x equals 0!"}, {"reveal": [2], "highlight": [2], "speech": "Instead, keep 0 on the right and factor out the GCF 3 x: 3 x times x minus 4 equals 0."}, {"reveal": [3], "highlight": [3], "speech": "Set BOTH factors equal to zero: 3 x equals 0 and x minus 4 equals 0."}, {"reveal": [4], "highlight": [4], "speech": "That preserves both solutions: x equals 0 and x equals 4!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: factor out the GCF instead of dividing by a variable so you never lose x equals 0."}]}, {"menuLabel": "7. Sec. 3.5 — Dropping ± & Square Root of a Negative", "badgeShort": "Sec. 3.5 · Error #7", "refSection": "3.5", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #7 (Sec. 3.5) &mdash; Dropping ± & Square Root of a Negative<\/span>\n    <span class=\"ea-ref\">Section 3.5 &middot; Pages 149 & 151 &middot; Examples 1 & 6 <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%203.5%20-%20Finding%20Intercepts%20of%20Quadratic%20Functions%20%28Square%20Root%20Property%29%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Solve &nbsp; <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> = 36 &nbsp; and &nbsp; <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> + 25 = 0<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> = 36 &rArr; <i class=\"var\">x<\/i> = <span class=\"rad-wrap\"><span class=\"rad-sym\">&radic;<\/span><span class=\"rad-inner\">36<\/span><\/span> = 6<\/span><span class=\"err-pill\">&#10007; Forgot ± (Missed -6)!<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> = &minus;25 &rArr; <i class=\"var\">x<\/i> = <span class=\"rad-wrap\"><span class=\"rad-sym\">&radic;<\/span><span class=\"rad-inner\">&minus;25<\/span><\/span> = &minus;5<\/span><span class=\"err-pill\">&#10007; (-5)² = +25, Not -25!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>What is (-6)²? And is there ANY real number whose square equals -25?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>1) Squaring both +6 and -6 produces +36, so taking a square root to solve an equation ALWAYS needs &plusmn;. 2) Every real number squared is &ge; 0, so x² = -25 has NO real solutions!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\"><span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> = 36 &rArr; <i class=\"var\">x<\/i> = &plusmn;<span class=\"rad-wrap\"><span class=\"rad-sym\">&radic;<\/span><span class=\"rad-inner\">36<\/span><\/span> &rArr; <span class=\"answer-box\"><i class=\"var\">x<\/i> = 6, <i class=\"var\">x<\/i> = &minus;6<\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\"><span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> = &minus;25 &rArr; <span class=\"word-ans\">No real solutions (No x-intercepts)<\/span><\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"4\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Square Root Property: ALWAYS include &plusmn; when taking the root of a positive number, and stop with 'No real solutions' for a negative number!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 7 from Section 3.5: solve x squared equals 36 and x squared plus 25 equals 0. The student wrote only x equals 6 for the first, and negative 5 for the second! Discuss both errors."}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "First, negative 6 squared is also 36, so dropping plus or minus loses half the answer! Second, negative 5 squared is positive 25—no real number squares to negative 25!"}, {"reveal": [2], "highlight": [2], "speech": "For x squared equals 36, apply plus or minus the square root to get x equals 6 and x equals negative 6."}, {"reveal": [3], "highlight": [3], "speech": "For x squared equals negative 25, there are No real solutions!"}, {"reveal": [4], "highlight": [4], "speech": "Key Takeaway: always write plus or minus with the Square Root Property, and remember a real square can never be negative."}]}, {"menuLabel": "8. Sec. 3.0 & 3.7 — Axis of Symmetry Equation & Min/Max Value", "badgeShort": "Sec. 3.0 & 3.7 · Error #8", "refSection": "3.0", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #8 (Sec. 3.0 & 3.7) &mdash; Axis of Symmetry Equation & Min/Max Value<\/span>\n    <span class=\"ea-ref\">Section 3.0 &middot; Page 116 &middot; Examples 5 & 6 <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%203.0%20-%20Intro%20to%20Quadratic%20Functions%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Upward parabola with vertex (3, &minus;4): find Axis of Symmetry, Minimum value &amp; where it occurs<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">Axis of Symmetry: 3<\/span><span class=\"err-pill\">&#10007; Must Be an Equation x = 3!<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">Minimum value: 3, &nbsp; occurs at <i class=\"var\">x<\/i> = &minus;4<\/span><span class=\"err-pill\">&#10007; Swapped x and y!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Why is '3' not a line—and which coordinate (x or y) represents the VALUE (height) of the function?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>An axis of symmetry is a vertical LINE, so it must be written as x = 3. And a function's minimum/maximum VALUE is always its y-output (-4), occurring AT the x-input (3)!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">Axis of Symmetry (vertical line through vertex): <span class=\"answer-box\"><i class=\"var\">x<\/i> = 3<\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\">Minimum value = &minus;4 (the <i class=\"var\">y<\/i>-value), &nbsp; occurs at <i class=\"var\">x<\/i> = 3<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"4\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Axis of Symmetry is ALWAYS an equation 'x = h'. Min/Max VALUE = k (y-coordinate); WHERE it occurs = h (x-coordinate)!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 8 from Sections 3.0 and 3.7: for an upward parabola with vertex 3 comma negative 4, the student wrote Axis of Symmetry 3, and Minimum value 3 at x equals negative 4. Discuss both mix-ups!"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "First, an axis of symmetry is a vertical line, not a bare number—it must say x equals 3. Second, the student swapped the x- and y-coordinates for the minimum!"}, {"reveal": [2], "highlight": [2], "speech": "Write the Axis of Symmetry as the line equation x equals 3."}, {"reveal": [3], "highlight": [3], "speech": "The minimum value is the lowest height, y equals negative 4, and it occurs at x equals 3!"}, {"reveal": [4], "highlight": [4], "speech": "Key Takeaway: Axis of Symmetry is x equals h; Minimum or Maximum VALUE is y equals k, occurring at x equals h."}]}];
+    const state = {
+      slideIdx: 0, stepIdx: -1, isPlaying: false, isThinkingPause: false,
+      thinkRemaining: 0, thinkTimerId: null, stepTimerId: null,
+      rate: 0.98, pauseDuration: 120, muted: false,
+      showSubtitles: false, currentCaption: "",
+      selectedVoiceURI: "", voices: [], runToken: 0
+    };
+
+    const els = {
+      boardBody: document.getElementById("boardBody"),
+      pageBadge: document.getElementById("pageBadge"),
+      voiceIndicator: document.getElementById("voiceIndicator"),
+      voiceStatusText: document.getElementById("voiceStatusText"),
+      pauseBanner: document.getElementById("pauseBanner"),
+      pauseMsg: document.getElementById("pauseMsg"),
+      pauseClock: document.getElementById("pauseClock"),
+      addTimeBtn: document.getElementById("addTimeBtn"),
+      resumeThinkBtn: document.getElementById("resumeThinkBtn"),
+      startOverlay: document.getElementById("startOverlay"),
+      startVideoBtn: document.getElementById("startVideoBtn"),
+      playPauseBtn: document.getElementById("playPauseBtn"),
+      nextStepBtn: document.getElementById("nextStepBtn"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      replayBtn: document.getElementById("replayBtn"),
+      fullscreenBtn: document.getElementById("fullscreenBtn"),
+      progressFill: document.getElementById("progressFill"),
+      slideCounter: document.getElementById("slideCounter"),
+      slideSelect: document.getElementById("slideSelect"),
+      optionsBtn: document.getElementById("optionsBtn"),
+      optionsPanel: document.getElementById("optionsPanel"),
+      speedSelect: document.getElementById("speedSelect"),
+      pauseDurationSelect: document.getElementById("pauseDurationSelect"),
+      voiceSelect: document.getElementById("voiceSelect"),
+      subtitlesToggle: document.getElementById("subtitlesToggle"),
+      subtitlesBtn: document.getElementById("subtitlesBtn"),
+      subtitleBar: document.getElementById("subtitleBar"),
+      muteToggle: document.getElementById("muteToggle"),
+      appShell: document.getElementById("appShell")
+    };
+
+    SLIDES.forEach((sl, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = sl.menuLabel;
+      els.slideSelect.appendChild(opt);
+    });
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      if (!all.length) return;
+      const english = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      state.voices = english.length ? english : all;
+      const prev = state.selectedVoiceURI;
+      els.voiceSelect.innerHTML = "";
+      state.voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = v.name + " (" + v.lang + ")";
+        els.voiceSelect.appendChild(opt);
+      });
+      if (prev && state.voices.some((v) => v.voiceURI === prev)) state.selectedVoiceURI = prev;
+      else {
+        const pref = state.voices.find((v) => /natural|aria|jenny|zira|samantha|google us english/i.test(v.name)) ||
+                     state.voices.find((v) => v.lang.toLowerCase() === "en-us") || state.voices[0];
+        state.selectedVoiceURI = pref ? pref.voiceURI : "";
+      }
+      els.voiceSelect.value = state.selectedVoiceURI;
+    }
+    if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+
+    function clearTimersAndSpeech() {
+      state.runToken++;
+      if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+      if (state.thinkTimerId) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; }
+      state.isThinkingPause = false;
+      els.pauseBanner.classList.remove("visible");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function setVoiceStatus(mode, text) {
+      els.voiceIndicator.classList.remove("speaking", "thinking");
+      if (mode) els.voiceIndicator.classList.add(mode);
+      els.voiceStatusText.textContent = text;
+    }
+
+    function updateSubtitles() {
+      els.subtitlesToggle.checked = state.showSubtitles;
+      els.subtitlesBtn.setAttribute("aria-pressed", String(state.showSubtitles));
+      els.subtitlesBtn.classList.toggle("cc-active", state.showSubtitles);
+      if (state.showSubtitles && state.currentCaption && !state.isThinkingPause) {
+        els.subtitleBar.textContent = state.currentCaption;
+        els.subtitleBar.classList.add("visible");
+      } else {
+        els.subtitleBar.classList.remove("visible");
+      }
+    }
+
+    function updateChrome() {
+      const sl = SLIDES[state.slideIdx];
+      els.pageBadge.textContent = sl.badgeShort;
+      els.slideSelect.value = String(state.slideIdx);
+      els.slideCounter.textContent = "Slide " + (state.slideIdx + 1) + " / " + SLIDES.length;
+      const fracDone = (state.slideIdx + Math.max(0, state.stepIdx + 1) / sl.steps.length) / SLIDES.length;
+      els.progressFill.style.width = Math.min(100, Math.round(fracDone * 100)) + "%";
+      if (state.isThinkingPause) {
+        els.playPauseBtn.textContent = "\u25B6 Resume";
+        els.playPauseBtn.classList.add("pause-active");
+      } else if (state.isPlaying) {
+        els.playPauseBtn.textContent = "\u23F8 PAUSE";
+        els.playPauseBtn.classList.remove("pause-active");
+      } else {
+        els.playPauseBtn.textContent = "\u25B6 Play";
+        els.playPauseBtn.classList.remove("pause-active");
+      }
+    }
+
+    function bindSlideButtons() {
+      const btn = els.boardBody.querySelector(".show-ans-btn");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const gate = els.boardBody.querySelector(".correct-gate");
+          if (gate) gate.classList.remove("visible");
+          clearTimersAndSpeech();
+          state.isPlaying = true;
+          advanceStep();
+        });
+      }
+    }
+
+    function renderSlide(idx) {
+      state.slideIdx = idx;
+      state.stepIdx = -1;
+      els.boardBody.innerHTML = SLIDES[idx].html;
+      els.boardBody.scrollTop = 0;
+      bindSlideButtons();
+      updateChrome();
+    }
+
+    function applyStepVisuals(step) {
+      els.boardBody.querySelectorAll(".reveal").forEach((el) => el.classList.remove("active-highlight"));
+      if (step.reveal) {
+        step.reveal.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("shown"));
+        });
+      }
+      if (step.highlight) {
+        step.highlight.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("active-highlight"));
+        });
+      }
+      if (step.spotError) {
+        els.boardBody.querySelectorAll('[data-errline="1"]').forEach((el) => el.classList.add("error-spotted"));
+      }
+      const gate = els.boardBody.querySelector(".correct-gate");
+      if (gate) {
+        gate.classList.toggle("visible", Boolean(step.waitForAnswer));
+      }
+    }
+
+    function speakText(text, token, onComplete) {
+      const words = text.trim().split(/\s+/).length;
+      const estimatedMs = Math.max(1700, Math.round((words / (2.6 * state.rate)) * 1000) + 500);
+      if (state.muted || !("speechSynthesis" in window)) {
+        setVoiceStatus("speaking", state.muted ? "Live Class (Muted)" : "Narrating");
+        state.stepTimerId = setTimeout(() => { if (token === state.runToken && state.isPlaying) onComplete(); }, estimatedMs);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = state.rate;
+        utter.pitch = 1.0;
+        const chosen = state.voices.find((v) => v.voiceURI === state.selectedVoiceURI);
+        if (chosen) utter.voice = chosen;
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+          if (token === state.runToken && state.isPlaying) {
+            state.stepTimerId = setTimeout(() => { if (token === state.runToken && state.isPlaying) onComplete(); }, 400);
+          }
+        };
+        utter.onstart = () => { if (token === state.runToken) setVoiceStatus("speaking", "Narrating"); };
+        utter.onend = done;
+        utter.onerror = done;
+        state.stepTimerId = setTimeout(done, estimatedMs + 6000);
+        setVoiceStatus("speaking", "Narrating");
+        window.speechSynthesis.speak(utter);
+      } catch (_e) {
+        state.stepTimerId = setTimeout(() => { if (token === state.runToken && state.isPlaying) onComplete(); }, estimatedMs);
+      }
+    }
+
+    function formatClock(sec) { return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }
+
+    function startPauseCountdown(token, isAnswerGate) {
+      if (state.thinkTimerId) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; }
+      state.thinkTimerId = setInterval(() => {
+        if (token !== state.runToken) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; return; }
+        state.thinkRemaining--;
+        els.pauseClock.textContent = formatClock(Math.max(0, state.thinkRemaining));
+        if (state.thinkRemaining <= 0) {
+          clearInterval(state.thinkTimerId); state.thinkTimerId = null;
+          if (isAnswerGate) {
+            /* Keep waiting so correct answer is NEVER revealed until button is clicked */
+            els.pauseClock.textContent = "Ready";
+            setVoiceStatus("thinking", "Click Show Correct Answer");
+          } else {
+            state.isThinkingPause = false;
+            els.pauseBanner.classList.remove("visible");
+            updateChrome();
+            advanceStep();
+          }
+        }
+      }, 1000);
+    }
+
+    function enterThinkPause(token, mode) {
+      state.isThinkingPause = true;
+      state.pauseMode = mode;
+      const isAnswerGate = (mode === "answer");
+      els.pauseMsg.textContent = isAnswerGate
+        ? "Error revealed! Try fixing it yourself—pause as needed."
+        : "Discuss with a partner: Where is the error & why?";
+      els.resumeThinkBtn.textContent = isAnswerGate
+        ? "\u2713 Show Correct Answer \u25B6"
+        : "Reveal Error \u25B6";
+      els.pauseBanner.classList.add("visible");
+      setVoiceStatus("thinking", isAnswerGate ? "PAUSE \u00B7 Click Show Answer" : "CLASS PAUSE");
+
+      if (state.pauseDuration <= 0) {
+        state.thinkRemaining = 0;
+        els.pauseClock.textContent = "Hold";
+        updateChrome();
+        updateSubtitles();
+        return;
+      }
+
+      state.thinkRemaining = state.pauseDuration;
+      els.pauseClock.textContent = formatClock(state.thinkRemaining);
+      updateChrome();
+      updateSubtitles();
+      startPauseCountdown(token, isAnswerGate);
+    }
+
+    function runStep() {
+      const sl = SLIDES[state.slideIdx];
+      const step = sl.steps[state.stepIdx];
+      if (!step) return;
+      const token = ++state.runToken;
+      state.currentCaption = step.speech;
+      applyStepVisuals(step);
+      updateChrome();
+      updateSubtitles();
+      speakText(step.speech, token, () => {
+        if (token !== state.runToken || !state.isPlaying) return;
+        if (step.waitForAnswer) enterThinkPause(token, "answer");
+        else if (step.thinkPause) enterThinkPause(token, "spot");
+        else advanceStep();
+      });
+    }
+
+    function advanceStep() {
+      const sl = SLIDES[state.slideIdx];
+      if (state.stepIdx + 1 < sl.steps.length) {
+        state.stepIdx++;
+        runStep();
+      } else if (state.slideIdx + 1 < SLIDES.length) {
+        renderSlide(state.slideIdx + 1);
+        state.stepIdx = 0;
+        runStep();
+      } else {
+        state.isPlaying = false;
+        setVoiceStatus("", "Discussion Complete");
+        updateChrome();
+      }
+    }
+
+    function manualNextStage() {
+      clearTimersAndSpeech();
+      els.startOverlay.classList.add("hidden");
+      state.isPlaying = false;
+      const sl = SLIDES[state.slideIdx];
+      if (state.stepIdx + 1 < sl.steps.length) {
+        state.stepIdx++;
+        const step = sl.steps[state.stepIdx];
+        state.currentCaption = step.speech;
+        applyStepVisuals(step);
+        setVoiceStatus("", "Stage " + (state.stepIdx + 1) + " / " + sl.steps.length);
+        updateChrome();
+        updateSubtitles();
+      } else if (state.slideIdx + 1 < SLIDES.length) {
+        jumpToSlide(state.slideIdx + 1, false);
+      }
+    }
+
+    function jumpToSlide(idx, autoPlay) {
+      clearTimersAndSpeech();
+      els.startOverlay.classList.add("hidden");
+      renderSlide(idx);
+      if (autoPlay) {
+        state.isPlaying = true;
+        state.stepIdx = 0;
+        runStep();
+      } else {
+        state.isPlaying = false;
+        state.stepIdx = 0;
+        const step = SLIDES[idx].steps[0];
+        state.currentCaption = step.speech;
+        applyStepVisuals(step);
+        setVoiceStatus("", "Ready");
+        updateChrome();
+        updateSubtitles();
+      }
+    }
+
+    function startOrResume() {
+      els.startOverlay.classList.add("hidden");
+      if (state.isThinkingPause) {
+        clearTimersAndSpeech();
+        state.isPlaying = true;
+        advanceStep();
+        return;
+      }
+      if (!state.isPlaying) {
+        state.isPlaying = true;
+        if (state.stepIdx < 0) state.stepIdx = 0;
+        runStep();
+      }
+    }
+
+    function pauseVideo() {
+      clearTimersAndSpeech();
+      state.isPlaying = false;
+      setVoiceStatus("thinking", "Paused");
+      updateChrome();
+    }
+
+    els.startVideoBtn.addEventListener("click", () => jumpToSlide(0, true));
+    els.playPauseBtn.addEventListener("click", () => {
+      if (state.isThinkingPause) startOrResume();
+      else if (state.isPlaying) pauseVideo();
+      else startOrResume();
+    });
+    els.nextStepBtn.addEventListener("click", manualNextStage);
+    els.addTimeBtn.addEventListener("click", () => {
+      if (!state.isThinkingPause) return;
+      state.thinkRemaining = Math.max(0, state.thinkRemaining) + 60;
+      els.pauseClock.textContent = formatClock(state.thinkRemaining);
+      if (!state.thinkTimerId) startPauseCountdown(state.runToken, state.pauseMode === "answer");
+    });
+    els.resumeThinkBtn.addEventListener("click", startOrResume);
+    els.prevBtn.addEventListener("click", () => jumpToSlide(Math.max(0, state.slideIdx - 1), state.isPlaying));
+    els.nextBtn.addEventListener("click", () => jumpToSlide(Math.min(SLIDES.length - 1, state.slideIdx + 1), state.isPlaying));
+    els.replayBtn.addEventListener("click", () => jumpToSlide(state.slideIdx, true));
+    els.slideSelect.addEventListener("change", (e) => jumpToSlide(Number(e.target.value), true));
+    els.optionsBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = els.optionsPanel.classList.toggle("open");
+      els.optionsBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!els.optionsPanel.contains(e.target) && e.target !== els.optionsBtn) {
+        els.optionsPanel.classList.remove("open");
+        els.optionsBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    els.speedSelect.addEventListener("change", (e) => { state.rate = Number(e.target.value); });
+    els.pauseDurationSelect.addEventListener("change", (e) => { state.pauseDuration = Number(e.target.value); });
+    els.voiceSelect.addEventListener("change", (e) => { state.selectedVoiceURI = e.target.value; });
+    els.subtitlesBtn.addEventListener("click", () => { state.showSubtitles = !state.showSubtitles; updateSubtitles(); });
+    els.subtitlesToggle.addEventListener("change", (e) => { state.showSubtitles = e.target.checked; updateSubtitles(); });
+    els.muteToggle.addEventListener("change", (e) => {
+      state.muted = e.target.checked;
+      if (state.muted && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+    els.fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) els.appShell.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+      if (e.code === "Space") { e.preventDefault(); els.playPauseBtn.click(); }
+      else if (e.code === "ArrowRight") els.nextStepBtn.click();
+      else if (e.code === "ArrowLeft") els.prevBtn.click();
+    });
+
+    renderSlide(0);
+    applyStepVisuals(SLIDES[0].steps[0]);
+  </script>
+</body>
+</html>

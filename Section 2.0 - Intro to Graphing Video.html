@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section 2.0: Intro to Graphing Video</title>
+  <style>
+    :root {
+      --studio-bg: #0f172a;
+      --chrome-bg: #1e293b;
+      --chrome-border: #334155;
+      --board-bg: #fcfcfa;
+      --board-grid: rgba(148, 163, 184, 0.08);
+      --ink-main: #111827;
+      --ink-muted: #475569;
+      --ink-step: #1d4ed8;
+      --ink-answer: #0f766e;
+      --ink-cancel: #dc2626;
+      --spotlight: #fef08a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --pause-amber: #d97706;
+      --pause-bg: #fffbeb;
+      --pause-border: #f59e0b;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-math: "Cambria Math", "Cambria", "Times New Roman", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--studio-bg);
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      padding: 12px 18px 14px;
+      gap: 10px;
+    }
+
+    /* Compact Top Bar with Simple Dropdown Menus */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--chrome-bg);
+      border: 1px solid var(--chrome-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      flex-shrink: 0;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .video-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #bfdbfe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .top-menus {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .menu-select {
+      appearance: none;
+      background: #0f172a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 10px center;
+      color: #f1f5f9;
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 6px 30px 6px 11px;
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      max-width: 290px;
+    }
+
+    .menu-select:hover, .menu-select:focus { border-color: #60a5fa; outline: none; }
+
+    .dropdown-wrap { position: relative; }
+
+    .dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+
+    .dropdown-btn:hover { border-color: #60a5fa; }
+
+    .dropdown-panel {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 265px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      z-index: 50;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .dropdown-panel.open { display: flex; }
+
+    .opt-row { display: flex; flex-direction: column; gap: 4px; }
+    .opt-row label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .opt-row select {
+      width: 100%;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.83rem;
+    }
+    .opt-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      cursor: pointer;
+      padding-top: 2px;
+    }
+
+    /* One Continuous 16:9 Widescreen Stage */
+    .stage-wrapper {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .whiteboard {
+      width: 100%;
+      height: 100%;
+      max-width: calc((100vh - 134px) * 16 / 9);
+      max-height: calc((100vw - 36px) * 9 / 16);
+      aspect-ratio: 16 / 9;
+      background-color: var(--board-bg);
+      background-image:
+        linear-gradient(to right, var(--board-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--board-grid) 1px, transparent 1px);
+      background-size: 36px 36px;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--ink-main);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 30px 11px;
+      border-bottom: 2px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.78);
+      flex-shrink: 0;
+    }
+
+    .board-section-label {
+      font-size: clamp(0.92rem, 1.3vw, 1.16rem);
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .board-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .board-page-tag {
+      font-size: clamp(0.78rem, 1.0vw, 0.92rem);
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .voice-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
+    .voice-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .voice-indicator.speaking .voice-dot {
+      background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.22);
+      animation: pulseDot 1.2s ease-in-out infinite;
+    }
+    .voice-indicator.thinking .voice-dot {
+      background: #d97706;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.25);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.7; }
+    }
+
+    .board-body {
+      flex: 1;
+      min-height: 0;
+      padding: 18px 40px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Gradual Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.42s ease, transform 0.42s ease, background-color 0.32s ease;
+      pointer-events: none;
+    }
+    .reveal.shown { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .reveal.active-highlight { background-color: var(--spotlight); border-radius: 8px; }
+    svg .reveal { transform: none; transition: opacity 0.42s ease; }
+
+    /* Goal Slide */
+    .goal-layout { margin: auto 0; display: flex; flex-direction: column; gap: 18px; max-width: 90%; }
+    .goal-heading { font-size: clamp(1.5rem, 2.55vw, 2.2rem); font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .goal-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-left: 6px solid #2563eb;
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .goal-card-title {
+      font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1d4ed8;
+    }
+    .goal-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: clamp(1rem, 1.48vw, 1.28rem); color: #1e293b; }
+    .goal-list li { padding: 4px 8px; display: flex; align-items: baseline; gap: 10px; }
+    .goal-bullet { color: #2563eb; font-weight: 800; }
+    .affirmation-strip {
+      align-self: flex-start;
+      padding: 10px 18px;
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 10px;
+      color: #065f46;
+      font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+      font-weight: 600;
+    }
+
+    /* Concept / Rule Box Slide */
+    .concept-layout { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .terms-title { font-size: clamp(1.12rem, 1.55vw, 1.38rem); font-weight: 800; color: #0f172a; }
+    .concept-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .concept-row {
+      padding: 5px 10px;
+      font-size: clamp(0.9rem, 1.28vw, 1.12rem);
+      line-height: 1.4;
+      color: #1e293b;
+      border-left: 3px solid transparent;
+    }
+    .concept-row.active-highlight { border-left-color: #2563eb; }
+    .term-name { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; color: #0f172a; }
+
+    /* One Problem = One Slide */
+    .problem-layout { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; min-height: 0; }
+    .problem-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+    .problem-badge { font-size: clamp(0.94rem, 1.28vw, 1.14rem); font-weight: 800; color: #1e293b; }
+    .problem-concept { font-size: clamp(0.82rem, 1.02vw, 0.94rem); font-weight: 600; color: #475569; white-space: nowrap; }
+    .problem-prompt {
+      font-size: clamp(0.92rem, 1.22vw, 1.08rem);
+      color: #1e293b;
+      line-height: 1.4;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      padding: 7px 14px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .split-work {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .math-work-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: clamp(20px, 5vw, 72px);
+      gap: clamp(8px, 1.5vh, 16px);
+      min-width: 0;
+    }
+
+    .math-work-area.side-left {
+      padding-left: clamp(10px, 2vw, 28px);
+    }
+
+    .math-work-area.compact-steps {
+      gap: clamp(4px, 0.85vh, 10px);
+    }
+
+    .math-line {
+      font-family: var(--font-math);
+      font-size: clamp(1.38rem, 2.3vw, 2.08rem);
+      line-height: 1.25;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 3px 12px;
+      width: fit-content;
+      max-width: 100%;
+      color: var(--ink-step);
+    }
+
+    .math-work-area.compact-steps .math-line {
+      font-size: clamp(1.08rem, 1.78vw, 1.62rem);
+      padding: 2px 10px;
+    }
+
+    .math-line.given { color: var(--ink-main); padding-left: 40px; }
+    .math-line.final-answer { color: var(--ink-answer); font-weight: 700; }
+    .math-line.final-answer .answer-box {
+      border: 2.5px solid var(--ink-answer);
+      border-radius: 8px;
+      padding: 3px 12px;
+      background: #f0fdfa;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .eq-sign { width: 22px; text-align: center; font-weight: 600; flex-shrink: 0; }
+    .side-visual {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-width: 44%;
+    }
+    .math-svg { max-width: 100%; height: auto; display: block; }
+
+    /* Tables */
+    .math-table {
+      border-collapse: collapse;
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: clamp(0.84rem, 1.12vw, 1.0rem);
+      border: 1.5px solid #94a3b8;
+    }
+    .math-table th, .math-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      text-align: left;
+      color: #0f172a;
+    }
+    .math-table th { background: #eff6ff; font-weight: 700; }
+    .math-table td.math-cell { font-family: var(--font-math); font-size: 1.12em; color: var(--ink-step); }
+
+    /* Native Crisp Math Typography (100% Offline, Proper Exponents & Radicals) */
+    .expr { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+    .var { font-style: italic; font-family: var(--font-math); }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+    }
+    .frac .num {
+      padding: 2px 6px 2px;
+      border-bottom: 2px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .frac .den {
+      padding: 2px 6px 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .frac.complex > .num { padding-bottom: 5px; border-bottom-width: 2.5px; }
+    .frac.complex > .den { padding-top: 5px; }
+    .frac.complex .frac { font-size: 0.78em; }
+
+    .paren-wrap { display: inline-flex; align-items: center; }
+    .paren-tall {
+      font-size: 1.62em;
+      font-weight: 300;
+      line-height: 0.9;
+      transform: scaleY(1.14);
+      display: inline-block;
+      margin: 0 1px;
+    }
+    .sup-tall {
+      font-size: 0.62em;
+      align-self: flex-start;
+      position: relative;
+      top: -0.22em;
+      margin-left: 2px;
+      line-height: 1;
+    }
+
+    .pow { display: inline; white-space: nowrap; }
+    .pow sup, sup {
+      font-size: 0.62em;
+      line-height: 0;
+      position: relative;
+      top: -0.48em;
+      vertical-align: baseline;
+      margin-left: 1px;
+    }
+    .subw { display: inline; white-space: nowrap; }
+    .subw sub, sub {
+      font-size: 0.62em;
+      line-height: 0;
+      position: relative;
+      bottom: -0.25em;
+      vertical-align: baseline;
+    }
+
+    .abs-wrap { display: inline-flex; align-items: center; gap: 2px; }
+    .abs-bar { font-weight: 400; transform: scaleY(1.12); display: inline-block; padding: 0 1px; }
+
+    .rad-wrap { display: inline-flex; align-items: stretch; white-space: nowrap; }
+    .rad-idx { font-size: 0.55em; position: relative; top: -0.25em; margin-right: -3px; }
+    .rad-sym { font-size: 1.12em; line-height: 1.05; display: inline-flex; align-items: center; }
+    .rad-inner {
+      border-top: 1.8px solid currentColor;
+      padding: 1px 4px 0 3px;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .dot { font-weight: 700; padding: 0 2px; }
+    .cancel { position: relative; display: inline-block; padding: 0 2px; }
+    .cancel::after {
+      content: "";
+      position: absolute;
+      left: -2px; right: -2px; top: 50%;
+      height: 2.4px;
+      background: var(--ink-cancel);
+      transform: rotate(-32deg);
+    }
+
+    .u1 { border-bottom: 2.5px solid #2563eb; padding-bottom: 1px; }
+    .u2 { border-bottom: 3px double #ea580c; padding-bottom: 1px; }
+    .u3 { text-decoration: underline wavy #0f766e; text-underline-offset: 4px; }
+
+    .word-ans { font-family: var(--font-sans); font-size: 0.85em; font-weight: 700; letter-spacing: 0.01em; }
+
+    /* Optional Closed Captions / Subtitles Strip (OFF by default) */
+    .subtitle-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      max-width: 78%;
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: clamp(0.84rem, 1.12vw, 1.0rem);
+      line-height: 1.38;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      display: none;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .subtitle-bar.visible { display: block; }
+    .ctrl-btn.cc-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    /* Inline Continuous-Screen PAUSE Banner */
+    .pause-banner {
+      position: absolute;
+      right: 26px;
+      bottom: 18px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: var(--pause-bg);
+      border: 2px solid var(--pause-border);
+      border-radius: 12px;
+      padding: 9px 15px;
+      box-shadow: 0 8px 22px rgba(217, 119, 6, 0.16);
+      z-index: 15;
+    }
+    .pause-banner.visible { display: flex; }
+    .pause-badge {
+      background: var(--pause-amber);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .pause-clock {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #92400e;
+      min-width: 50px;
+      text-align: center;
+    }
+    .resume-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .resume-btn:hover { background: var(--accent-hover); }
+
+    /* Start Overlay inside the same continuous whiteboard */
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(252, 252, 250, 0.93);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 20;
+      text-align: center;
+      padding: 32px;
+    }
+    .start-overlay.hidden { display: none; }
+    .start-title { font-size: clamp(1.3rem, 2.2vw, 1.95rem); font-weight: 800; color: #0f172a; max-width: 780px; }
+    .start-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 32px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .start-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    /* Bottom Playback Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--chrome-bg);
+      border: 1px solid var(--chrome-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      flex-shrink: 0;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; }
+    .ctrl-btn {
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { border-color: #60a5fa; background: #172554; }
+    .ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; min-width: 104px; justify-content: center; }
+    .ctrl-btn.primary:hover { background: var(--accent-hover); }
+    .ctrl-btn.pause-active { background: var(--pause-amber); border-color: var(--pause-amber); color: #ffffff; }
+
+    .progress-wrap { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 120px; }
+    .progress-track {
+      flex: 1; height: 8px; background: #0f172a; border-radius: 999px;
+      overflow: hidden; cursor: pointer; border: 1px solid #334155;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #14b8a6);
+      border-radius: 999px; transition: width 0.3s ease;
+    }
+    .slide-counter { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; white-space: nowrap; min-width: 82px; text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="top-bar">
+      <div class="title-group">
+        <span class="video-title">Section 2.0: Intro to Graphing Video</span>
+        <span class="page-pill" id="topPagePill">Pages 59–62</span>
+      </div>
+
+      <div class="top-menus">
+        <select class="menu-select" id="slideSelect" aria-label="Jump to topic or problem"></select>
+
+        <div class="dropdown-wrap">
+          <button class="dropdown-btn" id="optionsBtn" type="button" aria-expanded="false">Options &#9662;</button>
+          <div class="dropdown-panel" id="optionsPanel">
+            <div class="opt-row">
+              <label for="speedSelect">Narration Speed</label>
+              <select id="speedSelect">
+                <option value="0.85">0.85x (Slower)</option>
+                <option value="0.96" selected>1.0x (Normal)</option>
+                <option value="1.12">1.15x (Faster)</option>
+                <option value="1.25">1.25x (Quick)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="pauseDurationSelect">Think-Time PAUSE</label>
+              <select id="pauseDurationSelect">
+                <option value="60" selected>1 minute (60s)</option>
+                <option value="120">2 minutes (120s)</option>
+                <option value="0">Off (No auto-pause)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="voiceSelect">Lecturer Voice (Single Voice)</label>
+              <select id="voiceSelect"><option value="">Default System Voice</option></select>
+            </div>
+            <label class="opt-toggle">
+              <span>Show Subtitles (CC)</span>
+              <input type="checkbox" id="subtitlesToggle" />
+            </label>
+            <label class="opt-toggle">
+              <span>Mute Narration</span>
+              <input type="checkbox" id="muteToggle" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage-wrapper">
+      <section class="whiteboard" id="whiteboard" aria-live="polite">
+        <div class="board-header">
+          <div class="board-section-label">Section 2.0: Intro to Graphing</div>
+          <div class="board-meta">
+            <span class="board-page-tag" id="boardPageTag">Course Packet &middot; Pages 59–62</span>
+            <span class="voice-indicator" id="voiceIndicator">
+              <span class="voice-dot"></span>
+              <span id="voiceStatusText">Ready</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="board-body" id="boardBody"></div>
+
+        <div class="subtitle-bar" id="subtitleBar"></div>
+
+        <div class="pause-banner" id="pauseBanner">
+          <span class="pause-badge">PAUSE</span>
+          <span style="font-size:0.86rem;font-weight:600;color:#78350f;">Try it yourself</span>
+          <span class="pause-clock" id="pauseClock">1:00</span>
+          <button class="resume-btn" id="resumeThinkBtn" type="button">Resume Solution &#9654;</button>
+        </div>
+
+        <div class="start-overlay" id="startOverlay">
+          <div class="start-title">Section 2.0: Intro to Graphing Video</div>
+          <button class="start-btn" id="startVideoBtn" type="button">&#9654; Play Lecture Video</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls-bar">
+      <div class="ctrl-group">
+        <button class="ctrl-btn primary" id="playPauseBtn" type="button">&#9654; Play</button>
+        <button class="ctrl-btn" id="prevSlideBtn" type="button" title="Previous Slide">&#9198; Prev</button>
+        <button class="ctrl-btn" id="nextSlideBtn" type="button" title="Next Slide">Next &#9197;</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track" id="progressTrack" title="Click to jump across slides">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 8</span>
+      </div>
+
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="subtitlesBtn" type="button" aria-pressed="false" title="Toggle Subtitles (CC)">CC Subtitles</button>
+        <button class="ctrl-btn" id="replaySlideBtn" type="button" title="Replay Current Slide">&#8634; Replay</button>
+        <button class="ctrl-btn" id="fullscreenBtn" type="button" title="Toggle Fullscreen">&#9974; Full Screen</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SLIDES = [{"menuLabel": "1. Topic Goal (Pages 59–62)", "pageLabel": "Course Packet · Pages 59–62", "pageShort": "Pages 59–62", "html": "\n      <div class=\"goal-layout\">\n        <div class=\"goal-heading reveal\" data-step=\"0\">Section 2.0: Intro to Graphing<\/div>\n        <div class=\"goal-card reveal\" data-step=\"1\">\n          <div class=\"goal-card-title\">Topic Goal<\/div>\n          <ul class=\"goal-list\"><li class=\"reveal\" data-step=\"1\"><span class=\"goal-bullet\">&bull;<\/span><span>Plot and label ordered pairs in the rectangular coordinate plane (Page 59)<\/span><\/li><li class=\"reveal\" data-step=\"2\"><span class=\"goal-bullet\">&bull;<\/span><span>Identify basic equation graphs, tables, domain, and range (Pages 60–61)<\/span><\/li><li class=\"reveal\" data-step=\"3\"><span class=\"goal-bullet\">&bull;<\/span><span>Complete a table of values and sketch the graph of a linear equation (Page 62)<\/span><\/li><\/ul>\n        <\/div>\n        <div class=\"affirmation-strip reveal\" data-step=\"4\">Seeing math visually can turn an unfamiliar idea into something clear.<\/div>\n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Hello everyone. Welcome to Section 2.0: Intro to Graphing."}, {"reveal": [1], "highlight": [1], "speech": "Please open your course packet to page 59. First, we will plot ordered pairs in the Cartesian coordinate plane."}, {"reveal": [2], "highlight": [2], "speech": "Second, on pages 60 and 61, we will explore graphs of basic equations along with their domain and range."}, {"reveal": [3], "highlight": [3], "speech": "Then on page 62, we will complete a table of values and sketch a linear equation."}, {"reveal": [4], "speech": "Remember, seeing math visually can turn an unfamiliar idea into something clear."}]}, {"menuLabel": "2. Coordinate Plane & Basic Graphing Strategy (Page 59)", "pageLabel": "Course Packet · Page 59", "pageShort": "Page 59", "html": "\n      <div class=\"concept-layout\">\n        <div class=\"terms-title reveal\" data-step=\"0\">Coordinate Plane & Basic Graphing Strategy<\/div>\n        <div class=\"concept-card reveal\" data-step=\"0\">\n          <div class=\"concept-row reveal\" data-step=\"1\"><span class=\"term-name\">Ordered Pair<\/span>: (<i class=\"var\">x<\/i>, <i class=\"var\">y<\/i>): <i class=\"var\">x<\/i> moves left/right (input), <i class=\"var\">y<\/i> moves down/up (output).<\/div><div class=\"concept-row reveal\" data-step=\"2\"><span class=\"term-name\">Solution<\/span>: An ordered pair (<i class=\"var\">x<\/i>, <i class=\"var\">y<\/i>) is a solution if substituting <i class=\"var\">x<\/i> and <i class=\"var\">y<\/i> makes the equation true.<\/div><div class=\"concept-row reveal\" data-step=\"3\"><span class=\"term-name\">Basic Graphing Strategy<\/span>: Choose <i class=\"var\">x<\/i>-values, compute corresponding <i class=\"var\">y<\/i>-values, and plot enough points to see the shape.<\/div>\n        <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "On page 59, let's review the key graphing definitions."}, {"reveal": [1], "highlight": [1], "speech": "An ordered pair x comma y gives the horizontal input first and the vertical output second."}, {"reveal": [2], "highlight": [2], "speech": "An ordered pair is a solution to an equation in x and y if substituting both values makes a true statement."}, {"reveal": [3], "highlight": [3], "speech": "To graph an equation, pick x-values, calculate y-values, plot the points, and draw the curve or line."}]}, {"menuLabel": "3. Example 1A–B (Page 59)", "pageLabel": "Course Packet · Page 59", "pageShort": "Page 59", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 1A &amp; 1B &mdash; Plot and label ordered pairs<\/span>\n          <span class=\"problem-concept\">Plotting Ordered Pairs (1 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"split-work\">\n            <div class=\"math-work-area side-left\">\n              <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\">A. (4, 0) &nbsp;&nbsp;&nbsp; B. (&minus;1, 3)<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\">A. (4, 0): right 4, up 0 (on x-axis)<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"2\" style=\"padding-left:44px;\"><span class=\"answer-box\">B. (&minus;1, 3): left 1, up 3 (Quadrant II)<\/span><\/div>\n            <\/div>\n            <div class=\"side-visual reveal\" data-step=\"0\">\n              <svg class=\"math-svg\" viewBox=\"0 0 300 280\" width=\"300\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp170769\"><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"49.2\" y1=\"24\" x2=\"49.2\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"74.4\" y1=\"24\" x2=\"74.4\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"99.6\" y1=\"24\" x2=\"99.6\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"124.8\" y1=\"24\" x2=\"124.8\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"150.0\" y1=\"24\" x2=\"150.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"175.2\" y1=\"24\" x2=\"175.2\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"200.4\" y1=\"24\" x2=\"200.4\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"225.6\" y1=\"24\" x2=\"225.6\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"250.8\" y1=\"24\" x2=\"250.8\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"276.0\" y1=\"24\" x2=\"276.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"256.0\" x2=\"276\" y2=\"256.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"232.8\" x2=\"276\" y2=\"232.8\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"209.6\" x2=\"276\" y2=\"209.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"186.4\" x2=\"276\" y2=\"186.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"163.2\" x2=\"276\" y2=\"163.2\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"140.0\" x2=\"276\" y2=\"140.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"116.8\" x2=\"276\" y2=\"116.8\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"93.6\" x2=\"276\" y2=\"93.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"70.4\" x2=\"276\" y2=\"70.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"47.2\" x2=\"276\" y2=\"47.2\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"276\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"140.0\" x2=\"282\" y2=\"140.0\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"286,140.0 279,136.0 279,144.0\" fill=\"#1e293b\"/><polygon points=\"14,140.0 21,136.0 21,144.0\" fill=\"#1e293b\"/><text x=\"289\" y=\"144.0\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"150.0\" y1=\"18\" x2=\"150.0\" y2=\"262\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"150.0,14 146.0,21 154.0,21\" fill=\"#1e293b\"/><polygon points=\"150.0,266 146.0,259 154.0,259\" fill=\"#1e293b\"/><text x=\"156.0\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;5<\/text><text x=\"49.2\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"74.4\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;3<\/text><text x=\"99.6\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"124.8\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;1<\/text><text x=\"175.2\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">1<\/text><text x=\"200.4\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"225.6\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">3<\/text><text x=\"250.8\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"276.0\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">5<\/text><text x=\"144.0\" y=\"259.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;5<\/text><text x=\"144.0\" y=\"235.8\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"144.0\" y=\"212.6\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;3<\/text><text x=\"144.0\" y=\"189.4\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"144.0\" y=\"166.2\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;1<\/text><text x=\"144.0\" y=\"119.8\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">1<\/text><text x=\"144.0\" y=\"96.6\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"144.0\" y=\"73.4\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">3<\/text><text x=\"144.0\" y=\"50.2\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"144.0\" y=\"27.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">5<\/text><g clip-path=\"url(#cp170769)\"><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"250.8\" cy=\"140.0\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><text x=\"222.8\" y=\"130.0\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">A(4,0)<\/text><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"124.8\" cy=\"70.4\" r=\"4.6\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"132.8\" y=\"64.4\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">B(-1,3)<\/text><\/g><\/svg>\n            <\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Look at Example 1 on page 59: let's plot points A, 4 comma 0, and B, negative 1 comma 3. Let's think about it. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "For point A, 4 comma 0, start at the origin, move 4 units right along the x-axis, and stay at y equals 0.", "highlight": [1]}, {"reveal": [2], "speech": "For point B, negative 1 comma 3, move 1 unit left and 3 units up into Quadrant II.", "highlight": [2]}]}, {"menuLabel": "4. Example 1C–D (Page 59)", "pageLabel": "Course Packet · Page 59", "pageShort": "Page 59", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 1C &amp; 1D &mdash; Plot and label ordered pairs<\/span>\n          <span class=\"problem-concept\">Plotting Ordered Pairs (2 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"split-work\">\n            <div class=\"math-work-area side-left\">\n              <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\">C. (0, 5) &nbsp;&nbsp;&nbsp; D. (&minus;3, &minus;4)<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\">C. (0, 5): right 0, up 5 (on y-axis)<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"2\" style=\"padding-left:44px;\"><span class=\"answer-box\">D. (&minus;3, &minus;4): left 3, down 4 (Quadrant III)<\/span><\/div>\n            <\/div>\n            <div class=\"side-visual reveal\" data-step=\"0\">\n              <svg class=\"math-svg\" viewBox=\"0 0 300 280\" width=\"300\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp170769\"><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"49.2\" y1=\"24\" x2=\"49.2\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"74.4\" y1=\"24\" x2=\"74.4\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"99.6\" y1=\"24\" x2=\"99.6\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"124.8\" y1=\"24\" x2=\"124.8\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"150.0\" y1=\"24\" x2=\"150.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"175.2\" y1=\"24\" x2=\"175.2\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"200.4\" y1=\"24\" x2=\"200.4\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"225.6\" y1=\"24\" x2=\"225.6\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"250.8\" y1=\"24\" x2=\"250.8\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"276.0\" y1=\"24\" x2=\"276.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"256.0\" x2=\"276\" y2=\"256.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"232.8\" x2=\"276\" y2=\"232.8\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"209.6\" x2=\"276\" y2=\"209.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"186.4\" x2=\"276\" y2=\"186.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"163.2\" x2=\"276\" y2=\"163.2\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"140.0\" x2=\"276\" y2=\"140.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"116.8\" x2=\"276\" y2=\"116.8\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"93.6\" x2=\"276\" y2=\"93.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"70.4\" x2=\"276\" y2=\"70.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"47.2\" x2=\"276\" y2=\"47.2\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"276\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"140.0\" x2=\"282\" y2=\"140.0\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"286,140.0 279,136.0 279,144.0\" fill=\"#1e293b\"/><polygon points=\"14,140.0 21,136.0 21,144.0\" fill=\"#1e293b\"/><text x=\"289\" y=\"144.0\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"150.0\" y1=\"18\" x2=\"150.0\" y2=\"262\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"150.0,14 146.0,21 154.0,21\" fill=\"#1e293b\"/><polygon points=\"150.0,266 146.0,259 154.0,259\" fill=\"#1e293b\"/><text x=\"156.0\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;5<\/text><text x=\"49.2\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"74.4\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;3<\/text><text x=\"99.6\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"124.8\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;1<\/text><text x=\"175.2\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">1<\/text><text x=\"200.4\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"225.6\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">3<\/text><text x=\"250.8\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"276.0\" y=\"153.0\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">5<\/text><text x=\"144.0\" y=\"259.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;5<\/text><text x=\"144.0\" y=\"235.8\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"144.0\" y=\"212.6\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;3<\/text><text x=\"144.0\" y=\"189.4\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"144.0\" y=\"166.2\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;1<\/text><text x=\"144.0\" y=\"119.8\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">1<\/text><text x=\"144.0\" y=\"96.6\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"144.0\" y=\"73.4\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">3<\/text><text x=\"144.0\" y=\"50.2\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"144.0\" y=\"27.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">5<\/text><g clip-path=\"url(#cp170769)\"><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"150.0\" cy=\"24.0\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><text x=\"158.0\" y=\"36.0\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">C(0,5)<\/text><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"74.4\" cy=\"232.8\" r=\"4.6\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"82.4\" y=\"236.8\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">D(-3,-4)<\/text><\/g><\/svg>\n            <\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Still on Example 1, page 59, let's plot C, 0 comma 5, and D, negative 3 comma negative 4. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "For point C, 0 comma 5, stay at x equals 0 and move 5 units up on the y-axis.", "highlight": [1]}, {"reveal": [2], "speech": "For point D, negative 3 comma negative 4, move 3 units left and 4 units down into Quadrant III.", "highlight": [2]}]}, {"menuLabel": "5. Basic Graph C: y = x² (Page 60)", "pageLabel": "Course Packet · Page 60", "pageShort": "Page 60", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Basic Equation C &mdash; <i class=\"var\">y<\/i> = <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> (Quadratic)<\/span>\n          <span class=\"problem-concept\">Graphs of Basic Equations (1 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"split-work\">\n            <div class=\"math-work-area compact-steps side-left\">\n              <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">y<\/i> = <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span><\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\"><table class=\"math-table\"><thead><tr><th><i class=\"var\">x<\/i><\/th><th><i class=\"var\">y<\/i><\/th><\/tr><\/thead><tbody><tr><td>&minus;2<\/td><td>4<\/td><\/tr><tr><td>&minus;1<\/td><td>1<\/td><\/tr><tr><td>0<\/td><td>0<\/td><\/tr><tr><td>1<\/td><td>1<\/td><\/tr><tr><td>2<\/td><td>4<\/td><\/tr><\/tbody><\/table><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"2\" style=\"padding-left:44px;\"><span class=\"answer-box\">Domain: (&minus;&infin;, &infin;) &nbsp;|&nbsp; Range: [0, &infin;)<\/span><\/div>\n            <\/div>\n            <div class=\"side-visual reveal\" data-step=\"0\">\n              <svg class=\"math-svg\" viewBox=\"0 0 300 280\" width=\"300\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp832602\"><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"55.5\" y1=\"24\" x2=\"55.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"87.0\" y1=\"24\" x2=\"87.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"118.5\" y1=\"24\" x2=\"118.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"150.0\" y1=\"24\" x2=\"150.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"181.5\" y1=\"24\" x2=\"181.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"213.0\" y1=\"24\" x2=\"213.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"244.5\" y1=\"24\" x2=\"244.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"276.0\" y1=\"24\" x2=\"276.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"256.0\" x2=\"276\" y2=\"256.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"222.9\" x2=\"276\" y2=\"222.9\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"189.7\" x2=\"276\" y2=\"189.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"156.6\" x2=\"276\" y2=\"156.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"123.4\" x2=\"276\" y2=\"123.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"90.3\" x2=\"276\" y2=\"90.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"57.1\" x2=\"276\" y2=\"57.1\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"276\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"189.7\" x2=\"282\" y2=\"189.7\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"286,189.7 279,185.7 279,193.7\" fill=\"#1e293b\"/><polygon points=\"14,189.7 21,185.7 21,193.7\" fill=\"#1e293b\"/><text x=\"289\" y=\"193.7\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"150.0\" y1=\"18\" x2=\"150.0\" y2=\"262\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"150.0,14 146.0,21 154.0,21\" fill=\"#1e293b\"/><polygon points=\"150.0,266 146.0,259 154.0,259\" fill=\"#1e293b\"/><text x=\"156.0\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"55.5\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;3<\/text><text x=\"87.0\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"118.5\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;1<\/text><text x=\"181.5\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">1<\/text><text x=\"213.0\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"244.5\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">3<\/text><text x=\"276.0\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"144.0\" y=\"259.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"144.0\" y=\"225.9\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;1<\/text><text x=\"144.0\" y=\"159.6\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">1<\/text><text x=\"144.0\" y=\"126.4\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"144.0\" y=\"93.3\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">3<\/text><text x=\"144.0\" y=\"60.1\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"144.0\" y=\"27.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">5<\/text><g clip-path=\"url(#cp832602)\"><polyline fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.6\" points=\"24.0,-340.6 27.2,-314.4 30.3,-288.9 33.4,-264.0 36.6,-239.8 39.8,-216.3 42.9,-193.4 46.1,-171.2 49.2,-149.7 52.3,-128.8 55.5,-108.6 58.7,-89.0 61.8,-70.1 64.9,-51.9 68.1,-34.3 71.2,-17.4 74.4,-1.2 77.6,14.4 80.7,29.3 83.8,43.6 87.0,57.1 90.2,70.1 93.3,82.3 96.4,93.9 99.6,104.9 102.8,115.1 105.9,124.8 109.1,133.7 112.2,142.0 115.3,149.6 118.5,156.6 121.7,162.9 124.8,168.5 127.9,173.5 131.1,177.8 134.2,181.4 137.4,184.4 140.6,186.7 143.7,188.4 146.8,189.4 150.0,189.7 153.1,189.4 156.3,188.4 159.4,186.7 162.6,184.4 165.8,181.4 168.9,177.8 172.1,173.5 175.2,168.5 178.4,162.9 181.5,156.6 184.6,149.6 187.8,142.0 190.9,133.7 194.1,124.8 197.2,115.1 200.4,104.9 203.6,93.9 206.7,82.3 209.9,70.1 213.0,57.1 216.1,43.6 219.3,29.3 222.4,14.4 225.6,-1.2 228.8,-17.4 231.9,-34.3 235.1,-51.9 238.2,-70.1 241.4,-89.0 244.5,-108.6 247.6,-128.8 250.8,-149.7 253.9,-171.2 257.1,-193.4 260.2,-216.3 263.4,-239.8 266.6,-264.0 269.7,-288.9 272.9,-314.4 276.0,-340.6\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"87.0\" cy=\"57.1\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"118.5\" cy=\"156.6\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"150.0\" cy=\"189.7\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"181.5\" cy=\"156.6\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"213.0\" cy=\"57.1\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><\/svg>\n            <\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Turn to page 60 for Graphs of Basic Equations, part C: y equals x squared. Let's think about it. You can pause this video and try completing the table, domain, and range.", "thinkPause": true}, {"reveal": [1], "speech": "Squaring x values negative 2, negative 1, 0, 1, and 2 gives y values 4, 1, 0, 1, and 4, forming a U-shaped parabola.", "highlight": [1]}, {"reveal": [2], "speech": "The graph extends forever left and right, so the domain is negative infinity to infinity. Its lowest y-value is 0 and it rises forever, so the range is bracket 0 to infinity parenthesis.", "highlight": [2]}]}, {"menuLabel": "6. Basic Graph D: y = √x (Page 60)", "pageLabel": "Course Packet · Page 60", "pageShort": "Page 60", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Basic Equation D &mdash; <i class=\"var\">y<\/i> = <span class=\"rad-wrap\"><span class=\"rad-sym\">&radic;<\/span><span class=\"rad-inner\"><i class=\"var\">x<\/i><\/span><\/span> (Square Root)<\/span>\n          <span class=\"problem-concept\">Graphs of Basic Equations (2 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"split-work\">\n            <div class=\"math-work-area compact-steps side-left\">\n              <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">y<\/i> = <span class=\"rad-wrap\"><span class=\"rad-sym\">&radic;<\/span><span class=\"rad-inner\"><i class=\"var\">x<\/i><\/span><\/span><\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\"><table class=\"math-table\"><thead><tr><th><i class=\"var\">x<\/i><\/th><th><i class=\"var\">y<\/i><\/th><\/tr><\/thead><tbody><tr><td>0<\/td><td>0<\/td><\/tr><tr><td>1<\/td><td>1<\/td><\/tr><tr><td>4<\/td><td>2<\/td><\/tr><tr><td>9<\/td><td>3<\/td><\/tr><\/tbody><\/table><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"2\" style=\"padding-left:44px;\"><span class=\"answer-box\">Domain: [0, &infin;) &nbsp;|&nbsp; Range: [0, &infin;)<\/span><\/div>\n            <\/div>\n            <div class=\"side-visual reveal\" data-step=\"0\">\n              <svg class=\"math-svg\" viewBox=\"0 0 300 280\" width=\"300\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp316379\"><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"46.9\" y1=\"24\" x2=\"46.9\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"69.8\" y1=\"24\" x2=\"69.8\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"92.7\" y1=\"24\" x2=\"92.7\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"115.6\" y1=\"24\" x2=\"115.6\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"138.5\" y1=\"24\" x2=\"138.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"161.5\" y1=\"24\" x2=\"161.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"184.4\" y1=\"24\" x2=\"184.4\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"207.3\" y1=\"24\" x2=\"207.3\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"230.2\" y1=\"24\" x2=\"230.2\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"253.1\" y1=\"24\" x2=\"253.1\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"276.0\" y1=\"24\" x2=\"276.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"256.0\" x2=\"276\" y2=\"256.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"217.3\" x2=\"276\" y2=\"217.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"178.7\" x2=\"276\" y2=\"178.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"140.0\" x2=\"276\" y2=\"140.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"101.3\" x2=\"276\" y2=\"101.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"62.7\" x2=\"276\" y2=\"62.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"276\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"178.7\" x2=\"282\" y2=\"178.7\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"286,178.7 279,174.7 279,182.7\" fill=\"#1e293b\"/><polygon points=\"14,178.7 21,174.7 21,182.7\" fill=\"#1e293b\"/><text x=\"289\" y=\"182.7\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"69.8\" y1=\"18\" x2=\"69.8\" y2=\"262\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"69.8,14 65.8,21 73.8,21\" fill=\"#1e293b\"/><polygon points=\"69.8,266 65.8,259 73.8,259\" fill=\"#1e293b\"/><text x=\"75.8\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"191.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"115.6\" y=\"191.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"161.5\" y=\"191.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"207.3\" y=\"191.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">6<\/text><text x=\"253.1\" y=\"191.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">8<\/text><text x=\"63.8\" y=\"259.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"63.8\" y=\"104.3\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"63.8\" y=\"27.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">4<\/text><g clip-path=\"url(#cp316379)\"><polyline fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.6\" points=\"71.9,167.1 74.4,161.4 76.9,157.1 79.4,153.6 82.0,150.5 84.5,147.7 87.0,145.2 89.5,142.8 92.0,140.6 94.6,138.5 97.1,136.5 99.6,134.6 102.1,132.8 104.6,131.0 107.2,129.3 109.7,127.7 112.2,126.1 114.7,124.5 117.2,123.0 119.8,121.6 122.3,120.2 124.8,118.8 127.3,117.4 129.8,116.1 132.4,114.8 134.9,113.5 137.4,112.3 139.9,111.0 142.4,109.8 145.0,108.6 147.5,107.5 150.0,106.3 152.5,105.2 155.0,104.1 157.6,103.0 160.1,101.9 162.6,100.9 165.1,99.8 167.6,98.8 170.2,97.7 172.7,96.7 175.2,95.7 177.7,94.8 180.2,93.8 182.8,92.8 185.3,91.9 187.8,90.9 190.3,90.0 192.8,89.1 195.4,88.2 197.9,87.2 200.4,86.4 202.9,85.5 205.4,84.6 208.0,83.7 210.5,82.9 213.0,82.0 215.5,81.2 218.0,80.3 220.6,79.5 223.1,78.7 225.6,77.8 228.1,77.0 230.6,76.2 233.2,75.4 235.7,74.6 238.2,73.8 240.7,73.1 243.2,72.3 245.8,71.5 248.3,70.7 250.8,70.0 253.3,69.2 255.8,68.5 258.4,67.7 260.9,67.0 263.4,66.3 265.9,65.5 268.4,64.8 271.0,64.1 273.5,63.4 276.0,62.7\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"69.8\" cy=\"178.7\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"92.7\" cy=\"140.0\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"161.5\" cy=\"101.3\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"276.0\" cy=\"62.7\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><\/svg>\n            <\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Look at part D on page 60: y equals the square root of x. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Choosing perfect square inputs 0, 1, 4, and 9 gives y values 0, 1, 2, and 3.", "highlight": [1]}, {"reveal": [2], "speech": "Because we cannot take the real square root of a negative number, the domain starts at 0: bracket 0 to infinity. The range is also bracket 0 to infinity.", "highlight": [2]}]}, {"menuLabel": "7. Basic Graph E: y = |x| (Page 61)", "pageLabel": "Course Packet · Page 61", "pageShort": "Page 61", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Basic Equation E &mdash; <i class=\"var\">y<\/i> = <span class=\"abs-wrap\"><span class=\"abs-bar\">|<\/span><i class=\"var\">x<\/i><span class=\"abs-bar\">|<\/span><\/span> (Absolute Value)<\/span>\n          <span class=\"problem-concept\">More Basic Graphs & Tables (1 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"split-work\">\n            <div class=\"math-work-area compact-steps side-left\">\n              <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">y<\/i> = <span class=\"abs-wrap\"><span class=\"abs-bar\">|<\/span><i class=\"var\">x<\/i><span class=\"abs-bar\">|<\/span><\/span><\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\"><table class=\"math-table\"><thead><tr><th><i class=\"var\">x<\/i><\/th><th><i class=\"var\">y<\/i><\/th><\/tr><\/thead><tbody><tr><td>&minus;2<\/td><td>2<\/td><\/tr><tr><td>&minus;1<\/td><td>1<\/td><\/tr><tr><td>0<\/td><td>0<\/td><\/tr><tr><td>1<\/td><td>1<\/td><\/tr><tr><td>2<\/td><td>2<\/td><\/tr><\/tbody><\/table><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"2\" style=\"padding-left:44px;\"><span class=\"answer-box\">Domain: (&minus;&infin;, &infin;) &nbsp;|&nbsp; Range: [0, &infin;)<\/span><\/div>\n            <\/div>\n            <div class=\"side-visual reveal\" data-step=\"0\">\n              <svg class=\"math-svg\" viewBox=\"0 0 300 280\" width=\"300\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp832602\"><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"55.5\" y1=\"24\" x2=\"55.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"87.0\" y1=\"24\" x2=\"87.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"118.5\" y1=\"24\" x2=\"118.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"150.0\" y1=\"24\" x2=\"150.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"181.5\" y1=\"24\" x2=\"181.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"213.0\" y1=\"24\" x2=\"213.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"244.5\" y1=\"24\" x2=\"244.5\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"276.0\" y1=\"24\" x2=\"276.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"256.0\" x2=\"276\" y2=\"256.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"222.9\" x2=\"276\" y2=\"222.9\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"189.7\" x2=\"276\" y2=\"189.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"156.6\" x2=\"276\" y2=\"156.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"123.4\" x2=\"276\" y2=\"123.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"90.3\" x2=\"276\" y2=\"90.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"57.1\" x2=\"276\" y2=\"57.1\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"276\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"189.7\" x2=\"282\" y2=\"189.7\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"286,189.7 279,185.7 279,193.7\" fill=\"#1e293b\"/><polygon points=\"14,189.7 21,185.7 21,193.7\" fill=\"#1e293b\"/><text x=\"289\" y=\"193.7\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"150.0\" y1=\"18\" x2=\"150.0\" y2=\"262\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"150.0,14 146.0,21 154.0,21\" fill=\"#1e293b\"/><polygon points=\"150.0,266 146.0,259 154.0,259\" fill=\"#1e293b\"/><text x=\"156.0\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"55.5\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;3<\/text><text x=\"87.0\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"118.5\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;1<\/text><text x=\"181.5\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">1<\/text><text x=\"213.0\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"244.5\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">3<\/text><text x=\"276.0\" y=\"202.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"144.0\" y=\"259.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"144.0\" y=\"225.9\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;1<\/text><text x=\"144.0\" y=\"159.6\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">1<\/text><text x=\"144.0\" y=\"126.4\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"144.0\" y=\"93.3\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">3<\/text><text x=\"144.0\" y=\"60.1\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"144.0\" y=\"27.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">5<\/text><g clip-path=\"url(#cp832602)\"><polyline fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.6\" points=\"24.0,57.1 26.5,59.8 29.0,62.4 31.6,65.1 34.1,67.7 36.6,70.4 39.1,73.1 41.6,75.7 44.2,78.4 46.7,81.0 49.2,83.7 51.7,86.3 54.2,89.0 56.8,91.6 59.3,94.3 61.8,96.9 64.3,99.6 66.8,102.2 69.4,104.9 71.9,107.5 74.4,110.2 76.9,112.8 79.4,115.5 82.0,118.1 84.5,120.8 87.0,123.4 89.5,126.1 92.0,128.7 94.6,131.4 97.1,134.0 99.6,136.7 102.1,139.3 104.6,142.0 107.2,144.6 109.7,147.3 112.2,149.9 114.7,152.6 117.2,155.2 119.8,157.9 122.3,160.5 124.8,163.2 127.3,165.9 129.8,168.5 132.4,171.2 134.9,173.8 137.4,176.5 139.9,179.1 142.4,181.8 145.0,184.4 147.5,187.1 150.0,189.7 152.5,187.1 155.0,184.4 157.6,181.8 160.1,179.1 162.6,176.5 165.1,173.8 167.6,171.2 170.2,168.5 172.7,165.9 175.2,163.2 177.7,160.5 180.2,157.9 182.8,155.2 185.3,152.6 187.8,149.9 190.3,147.3 192.8,144.6 195.4,142.0 197.9,139.3 200.4,136.7 202.9,134.0 205.4,131.4 208.0,128.7 210.5,126.1 213.0,123.4 215.5,120.8 218.0,118.1 220.6,115.5 223.1,112.8 225.6,110.2 228.1,107.5 230.6,104.9 233.2,102.2 235.7,99.6 238.2,96.9 240.7,94.3 243.2,91.6 245.8,89.0 248.3,86.3 250.8,83.7 253.3,81.0 255.8,78.4 258.4,75.7 260.9,73.1 263.4,70.4 265.9,67.7 268.4,65.1 271.0,62.4 273.5,59.8 276.0,57.1\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"87.0\" cy=\"123.4\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"150.0\" cy=\"189.7\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"213.0\" cy=\"123.4\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><\/svg>\n            <\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Turn to page 61 for part E: y equals the absolute value of x. Let's think about it. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Absolute value makes negative inputs positive, so x values negative 2 through 2 produce y values 2, 1, 0, 1, 2 in a V-shape.", "highlight": [1]}, {"reveal": [2], "speech": "The domain is negative infinity to infinity, and the range is bracket 0 to infinity.", "highlight": [2]}]}, {"menuLabel": "8. Example 2: Graph y = -2x + 3 (Page 62)", "pageLabel": "Course Packet · Page 62", "pageShort": "Page 62", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 2 &mdash; Complete the table and sketch <i class=\"var\">y<\/i> = &minus;2<i class=\"var\">x<\/i> + 3<\/span>\n          <span class=\"problem-concept\">More Basic Graphs & Tables (2 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"split-work\">\n            <div class=\"math-work-area compact-steps side-left\">\n              <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">y<\/i> = &minus;2<i class=\"var\">x<\/i> + 3<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\"><table class=\"math-table\"><thead><tr><th><i class=\"var\">x<\/i><\/th><th><i class=\"var\">y<\/i><\/th><\/tr><\/thead><tbody><tr><td>&minus;2<\/td><td>7<\/td><\/tr><tr><td>&minus;1<\/td><td>5<\/td><\/tr><tr><td>0<\/td><td>3<\/td><\/tr><tr><td>1<\/td><td>1<\/td><\/tr><tr><td>2<\/td><td>&minus;1<\/td><\/tr><\/tbody><\/table><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"2\" style=\"padding-left:44px;\"><span class=\"answer-box\"><span class=\"word-ans\">Plot all 5 points and connect with a straight line<\/span><\/span><\/div>\n            <\/div>\n            <div class=\"side-visual reveal\" data-step=\"0\">\n              <svg class=\"math-svg\" viewBox=\"0 0 300 280\" width=\"300\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp297115\"><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"45.0\" y1=\"24\" x2=\"45.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"66.0\" y1=\"24\" x2=\"66.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"87.0\" y1=\"24\" x2=\"87.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"108.0\" y1=\"24\" x2=\"108.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"129.0\" y1=\"24\" x2=\"129.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"150.0\" y1=\"24\" x2=\"150.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"171.0\" y1=\"24\" x2=\"171.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"192.0\" y1=\"24\" x2=\"192.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"213.0\" y1=\"24\" x2=\"213.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"234.0\" y1=\"24\" x2=\"234.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"255.0\" y1=\"24\" x2=\"255.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"276.0\" y1=\"24\" x2=\"276.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"256.0\" x2=\"276\" y2=\"256.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"236.7\" x2=\"276\" y2=\"236.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"217.3\" x2=\"276\" y2=\"217.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"198.0\" x2=\"276\" y2=\"198.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"178.7\" x2=\"276\" y2=\"178.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"159.3\" x2=\"276\" y2=\"159.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"140.0\" x2=\"276\" y2=\"140.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"120.7\" x2=\"276\" y2=\"120.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"101.3\" x2=\"276\" y2=\"101.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"82.0\" x2=\"276\" y2=\"82.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"62.7\" x2=\"276\" y2=\"62.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"43.3\" x2=\"276\" y2=\"43.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"276\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"178.7\" x2=\"282\" y2=\"178.7\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"286,178.7 279,174.7 279,182.7\" fill=\"#1e293b\"/><polygon points=\"14,178.7 21,174.7 21,182.7\" fill=\"#1e293b\"/><text x=\"289\" y=\"182.7\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"150.0\" y1=\"18\" x2=\"150.0\" y2=\"262\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"150.0,14 146.0,21 154.0,21\" fill=\"#1e293b\"/><polygon points=\"150.0,266 146.0,259 154.0,259\" fill=\"#1e293b\"/><text x=\"156.0\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"191.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;6<\/text><text x=\"66.0\" y=\"191.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"108.0\" y=\"191.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"192.0\" y=\"191.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"234.0\" y=\"191.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"276.0\" y=\"191.7\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">6<\/text><text x=\"144.0\" y=\"259.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"144.0\" y=\"220.3\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"144.0\" y=\"143.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"144.0\" y=\"104.3\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"144.0\" y=\"65.7\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">6<\/text><text x=\"144.0\" y=\"27.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">8<\/text><g clip-path=\"url(#cp297115)\"><line class=\"reveal\" data-step=\"2\" x1=\"-18.0\" y1=\"-188.7\" x2=\"318.0\" y2=\"430.0\" stroke=\"#1d4ed8\" stroke-width=\"2.6\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"108.0\" cy=\"43.3\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"129.0\" cy=\"82.0\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"150.0\" cy=\"120.7\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"171.0\" cy=\"159.3\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"192.0\" cy=\"198.0\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><\/svg>\n            <\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Turn to page 62 for Example 2: complete the table and sketch the graph for y equals negative 2 x plus 3. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Substituting x equals negative 2, negative 1, 0, 1, and 2 into negative 2 x plus 3 gives y values 7, 5, 3, 1, and negative 1.", "highlight": [1]}, {"reveal": [2], "speech": "Plot those five ordered pairs and connect them into a straight line extending infinitely in both directions. Great job—seeing math visually makes ideas much clearer!", "highlight": [2]}]}];
+
+    const state = {
+      slideIdx: 0,
+      stepIdx: -1,
+      isPlaying: false,
+      isThinkingPause: false,
+      thinkRemaining: 0,
+      thinkTimerId: null,
+      stepTimerId: null,
+      rate: 0.96,
+      pauseDuration: 60,
+      muted: false,
+      showSubtitles: false,
+      currentCaption: "",
+      selectedVoiceURI: "",
+      voices: [],
+      runToken: 0
+    };
+
+    const els = {
+      slideSelect: document.getElementById("slideSelect"),
+      topPagePill: document.getElementById("topPagePill"),
+      boardPageTag: document.getElementById("boardPageTag"),
+      boardBody: document.getElementById("boardBody"),
+      voiceIndicator: document.getElementById("voiceIndicator"),
+      voiceStatusText: document.getElementById("voiceStatusText"),
+      pauseBanner: document.getElementById("pauseBanner"),
+      pauseClock: document.getElementById("pauseClock"),
+      resumeThinkBtn: document.getElementById("resumeThinkBtn"),
+      startOverlay: document.getElementById("startOverlay"),
+      startVideoBtn: document.getElementById("startVideoBtn"),
+      playPauseBtn: document.getElementById("playPauseBtn"),
+      prevSlideBtn: document.getElementById("prevSlideBtn"),
+      nextSlideBtn: document.getElementById("nextSlideBtn"),
+      replaySlideBtn: document.getElementById("replaySlideBtn"),
+      fullscreenBtn: document.getElementById("fullscreenBtn"),
+      progressTrack: document.getElementById("progressTrack"),
+      progressFill: document.getElementById("progressFill"),
+      slideCounter: document.getElementById("slideCounter"),
+      optionsBtn: document.getElementById("optionsBtn"),
+      optionsPanel: document.getElementById("optionsPanel"),
+      speedSelect: document.getElementById("speedSelect"),
+      pauseDurationSelect: document.getElementById("pauseDurationSelect"),
+      voiceSelect: document.getElementById("voiceSelect"),
+      subtitlesToggle: document.getElementById("subtitlesToggle"),
+      subtitlesBtn: document.getElementById("subtitlesBtn"),
+      subtitleBar: document.getElementById("subtitleBar"),
+      muteToggle: document.getElementById("muteToggle"),
+      appShell: document.getElementById("appShell")
+    };
+
+    SLIDES.forEach((s, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = s.menuLabel;
+      els.slideSelect.appendChild(opt);
+    });
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      if (!all.length) return;
+      const english = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      state.voices = english.length ? english : all;
+
+      const prev = state.selectedVoiceURI;
+      els.voiceSelect.innerHTML = "";
+      state.voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = v.name + " (" + v.lang + ")";
+        els.voiceSelect.appendChild(opt);
+      });
+
+      if (prev && state.voices.some((v) => v.voiceURI === prev)) {
+        state.selectedVoiceURI = prev;
+      } else {
+        const preferred =
+          state.voices.find((v) => /natural|aria|jenny|zira|samantha|google us english/i.test(v.name)) ||
+          state.voices.find((v) => v.lang.toLowerCase() === "en-us") ||
+          state.voices[0];
+        state.selectedVoiceURI = preferred ? preferred.voiceURI : "";
+      }
+      els.voiceSelect.value = state.selectedVoiceURI;
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function clearTimersAndSpeech() {
+      state.runToken++;
+      if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+      if (state.thinkTimerId) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; }
+      state.isThinkingPause = false;
+      els.pauseBanner.classList.remove("visible");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function setVoiceStatus(mode, text) {
+      els.voiceIndicator.classList.remove("speaking", "thinking");
+      if (mode) els.voiceIndicator.classList.add(mode);
+      els.voiceStatusText.textContent = text;
+    }
+
+    function updateSubtitlesDisplay() {
+      els.subtitlesToggle.checked = state.showSubtitles;
+      els.subtitlesBtn.setAttribute("aria-pressed", String(state.showSubtitles));
+      els.subtitlesBtn.classList.toggle("cc-active", state.showSubtitles);
+      if (state.showSubtitles && state.currentCaption && !state.isThinkingPause) {
+        els.subtitleBar.textContent = state.currentCaption;
+        els.subtitleBar.classList.add("visible");
+      } else {
+        els.subtitleBar.classList.remove("visible");
+      }
+    }
+
+    function updateChrome() {
+      const slide = SLIDES[state.slideIdx];
+      els.topPagePill.textContent = slide.pageShort;
+      els.boardPageTag.textContent = slide.pageLabel;
+      els.slideSelect.value = String(state.slideIdx);
+      els.slideCounter.textContent = "Slide " + (state.slideIdx + 1) + " / " + SLIDES.length;
+
+      const totalSteps = Math.max(1, slide.steps.length);
+      const fracSlide = (state.slideIdx + Math.max(0, state.stepIdx + 1) / totalSteps) / SLIDES.length;
+      els.progressFill.style.width = Math.min(100, Math.round(fracSlide * 100)) + "%";
+
+      if (state.isThinkingPause) {
+        els.playPauseBtn.textContent = "\u25B6 Resume";
+        els.playPauseBtn.classList.add("pause-active");
+      } else if (state.isPlaying) {
+        els.playPauseBtn.textContent = "\u23F8 PAUSE";
+        els.playPauseBtn.classList.remove("pause-active");
+      } else {
+        els.playPauseBtn.textContent = "\u25B6 Play";
+        els.playPauseBtn.classList.remove("pause-active");
+      }
+    }
+
+    function renderSlide(idx) {
+      state.slideIdx = idx;
+      state.stepIdx = -1;
+      els.boardBody.innerHTML = SLIDES[idx].html;
+      updateChrome();
+    }
+
+    function applyStepVisuals(step) {
+      els.boardBody.querySelectorAll(".reveal").forEach((el) => el.classList.remove("active-highlight"));
+      if (step.reveal) {
+        step.reveal.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("shown"));
+        });
+      }
+      if (step.highlight) {
+        step.highlight.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("active-highlight"));
+        });
+      }
+    }
+
+    function speakText(text, token, onComplete) {
+      const words = text.trim().split(/\s+/).length;
+      const estimatedMs = Math.max(1800, Math.round((words / (2.55 * state.rate)) * 1000) + 550);
+
+      if (state.muted || !("speechSynthesis" in window)) {
+        setVoiceStatus("speaking", state.muted ? "Muted" : "Narrating");
+        state.stepTimerId = setTimeout(() => {
+          if (token === state.runToken && state.isPlaying) onComplete();
+        }, estimatedMs);
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = state.rate;
+        utter.pitch = 1.0;
+        const chosen = state.voices.find((v) => v.voiceURI === state.selectedVoiceURI);
+        if (chosen) utter.voice = chosen;
+
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+          if (token === state.runToken && state.isPlaying) {
+            state.stepTimerId = setTimeout(() => {
+              if (token === state.runToken && state.isPlaying) onComplete();
+            }, 420);
+          }
+        };
+
+        utter.onstart = () => { if (token === state.runToken) setVoiceStatus("speaking", "Narrating"); };
+        utter.onend = done;
+        utter.onerror = done;
+
+        state.stepTimerId = setTimeout(done, estimatedMs + 6500);
+        setVoiceStatus("speaking", "Narrating");
+        window.speechSynthesis.speak(utter);
+      } catch (_err) {
+        state.stepTimerId = setTimeout(() => {
+          if (token === state.runToken && state.isPlaying) onComplete();
+        }, estimatedMs);
+      }
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m + ":" + String(s).padStart(2, "0");
+    }
+
+    function enterThinkPause(token) {
+      if (state.pauseDuration <= 0) { advanceStep(); return; }
+      state.isThinkingPause = true;
+      state.thinkRemaining = state.pauseDuration;
+      els.pauseClock.textContent = formatClock(state.thinkRemaining);
+      els.pauseBanner.classList.add("visible");
+      setVoiceStatus("thinking", "PAUSE \u00B7 Your Turn");
+      updateChrome();
+      updateSubtitlesDisplay();
+
+      state.thinkTimerId = setInterval(() => {
+        if (token !== state.runToken) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; return; }
+        state.thinkRemaining--;
+        els.pauseClock.textContent = formatClock(Math.max(0, state.thinkRemaining));
+        if (state.thinkRemaining <= 0) {
+          clearInterval(state.thinkTimerId);
+          state.thinkTimerId = null;
+          state.isThinkingPause = false;
+          els.pauseBanner.classList.remove("visible");
+          updateChrome();
+          advanceStep();
+        }
+      }, 1000);
+    }
+
+    function runCurrentStep() {
+      const slide = SLIDES[state.slideIdx];
+      const step = slide.steps[state.stepIdx];
+      if (!step) return;
+      const token = ++state.runToken;
+      state.currentCaption = step.speech;
+      applyStepVisuals(step);
+      updateChrome();
+      updateSubtitlesDisplay();
+      speakText(step.speech, token, () => {
+        if (token !== state.runToken || !state.isPlaying) return;
+        if (step.thinkPause && state.pauseDuration > 0) enterThinkPause(token);
+        else advanceStep();
+      });
+    }
+
+    function advanceStep() {
+      const slide = SLIDES[state.slideIdx];
+      if (state.stepIdx + 1 < slide.steps.length) {
+        state.stepIdx++;
+        runCurrentStep();
+      } else if (state.slideIdx + 1 < SLIDES.length) {
+        const token = state.runToken;
+        state.stepTimerId = setTimeout(() => {
+          if (token !== state.runToken || !state.isPlaying) return;
+          renderSlide(state.slideIdx + 1);
+          state.stepIdx = 0;
+          runCurrentStep();
+        }, 700);
+      } else {
+        state.isPlaying = false;
+        setVoiceStatus("", "Lesson Complete");
+        updateChrome();
+      }
+    }
+
+    function startOrResume() {
+      els.startOverlay.classList.add("hidden");
+      if (state.isThinkingPause) {
+        clearTimersAndSpeech();
+        state.isPlaying = true;
+        advanceStep();
+        return;
+      }
+      if (!state.isPlaying) {
+        state.isPlaying = true;
+        if (state.stepIdx < 0) {
+          state.stepIdx = 0;
+          runCurrentStep();
+        } else if (state.slideIdx === SLIDES.length - 1 && state.stepIdx >= SLIDES[state.slideIdx].steps.length - 1) {
+          renderSlide(0);
+          state.stepIdx = 0;
+          runCurrentStep();
+        } else {
+          runCurrentStep();
+        }
+        updateChrome();
+      }
+    }
+
+    function pauseLecture() {
+      clearTimersAndSpeech();
+      state.isPlaying = false;
+      setVoiceStatus("thinking", "Paused");
+      updateChrome();
+    }
+
+    function jumpToSlide(idx, autoPlay) {
+      const clamped = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      clearTimersAndSpeech();
+      els.startOverlay.classList.add("hidden");
+      renderSlide(clamped);
+      if (autoPlay) {
+        state.isPlaying = true;
+        state.stepIdx = 0;
+        runCurrentStep();
+      } else {
+        state.isPlaying = false;
+        state.stepIdx = 0;
+        applyStepVisuals(SLIDES[clamped].steps[0]);
+        setVoiceStatus("", "Paused");
+        updateChrome();
+      }
+    }
+
+    els.startVideoBtn.addEventListener("click", () => { els.startOverlay.classList.add("hidden"); jumpToSlide(0, true); });
+    els.playPauseBtn.addEventListener("click", () => {
+      if (state.isThinkingPause) startOrResume();
+      else if (state.isPlaying) pauseLecture();
+      else startOrResume();
+    });
+    els.resumeThinkBtn.addEventListener("click", () => startOrResume());
+    els.prevSlideBtn.addEventListener("click", () => jumpToSlide(state.slideIdx - 1, state.isPlaying));
+    els.nextSlideBtn.addEventListener("click", () => jumpToSlide(state.slideIdx + 1, state.isPlaying));
+    els.replaySlideBtn.addEventListener("click", () => jumpToSlide(state.slideIdx, true));
+    els.slideSelect.addEventListener("change", (e) => jumpToSlide(Number(e.target.value), true));
+    els.progressTrack.addEventListener("click", (e) => {
+      const rect = els.progressTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
+      jumpToSlide(Math.floor(ratio * SLIDES.length), true);
+    });
+
+    els.optionsBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = els.optionsPanel.classList.toggle("open");
+      els.optionsBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!els.optionsPanel.contains(e.target) && e.target !== els.optionsBtn) {
+        els.optionsPanel.classList.remove("open");
+        els.optionsBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    els.speedSelect.addEventListener("change", (e) => { state.rate = Number(e.target.value); });
+    els.pauseDurationSelect.addEventListener("change", (e) => { state.pauseDuration = Number(e.target.value); });
+    els.voiceSelect.addEventListener("change", (e) => { state.selectedVoiceURI = e.target.value; });
+    els.subtitlesBtn.addEventListener("click", () => {
+      state.showSubtitles = !state.showSubtitles;
+      updateSubtitlesDisplay();
+    });
+    els.subtitlesToggle.addEventListener("change", (e) => {
+      state.showSubtitles = e.target.checked;
+      updateSubtitlesDisplay();
+    });
+    els.muteToggle.addEventListener("change", (e) => {
+      state.muted = e.target.checked;
+      if (state.muted && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+    els.fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) els.appShell.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+      if (e.code === "Space") { e.preventDefault(); els.playPauseBtn.click(); }
+      else if (e.code === "ArrowRight") { e.preventDefault(); els.nextSlideBtn.click(); }
+      else if (e.code === "ArrowLeft") { e.preventDefault(); els.prevSlideBtn.click(); }
+    });
+
+    renderSlide(0);
+    applyStepVisuals(SLIDES[0].steps[0]);
+  </script>
+</body>
+</html>

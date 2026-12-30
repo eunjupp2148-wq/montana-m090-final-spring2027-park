@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section 1.0: The Language of Algebra and Arithmetic Review Video</title>
+  <style>
+    :root {
+      --studio-bg: #0f172a;
+      --chrome-bg: #1e293b;
+      --chrome-border: #334155;
+      --board-bg: #fcfcfa;
+      --board-grid: rgba(148, 163, 184, 0.08);
+      --ink-main: #111827;
+      --ink-muted: #475569;
+      --ink-step: #1d4ed8;
+      --ink-answer: #0f766e;
+      --ink-cancel: #dc2626;
+      --spotlight: #fef08a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --pause-amber: #d97706;
+      --pause-bg: #fffbeb;
+      --pause-border: #f59e0b;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-math: "Cambria Math", "Cambria", "Times New Roman", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--studio-bg);
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      padding: 12px 18px 14px;
+      gap: 10px;
+    }
+
+    /* Compact Top Bar with Simple Dropdown Menus */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--chrome-bg);
+      border: 1px solid var(--chrome-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      flex-shrink: 0;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .video-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #bfdbfe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .top-menus {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .menu-select {
+      appearance: none;
+      background: #0f172a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 10px center;
+      color: #f1f5f9;
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 6px 30px 6px 11px;
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      max-width: 280px;
+    }
+
+    .menu-select:hover, .menu-select:focus {
+      border-color: #60a5fa;
+      outline: none;
+    }
+
+    .dropdown-wrap {
+      position: relative;
+    }
+
+    .dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+
+    .dropdown-btn:hover {
+      border-color: #60a5fa;
+    }
+
+    .dropdown-panel {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 265px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      z-index: 50;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .dropdown-panel.open {
+      display: flex;
+    }
+
+    .opt-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .opt-row label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .opt-row select {
+      width: 100%;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.83rem;
+    }
+
+    .opt-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      cursor: pointer;
+      padding-top: 2px;
+    }
+
+    /* One Continuous 16:9 Widescreen Stage */
+    .stage-wrapper {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .whiteboard {
+      width: 100%;
+      height: 100%;
+      max-width: calc((100vh - 134px) * 16 / 9);
+      max-height: calc((100vw - 36px) * 9 / 16);
+      aspect-ratio: 16 / 9;
+      background-color: var(--board-bg);
+      background-image:
+        linear-gradient(to right, var(--board-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--board-grid) 1px, transparent 1px);
+      background-size: 36px 36px;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--ink-main);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Subtle Persistent Whiteboard Header */
+    .board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px 12px;
+      border-bottom: 2px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.72);
+      flex-shrink: 0;
+    }
+
+    .board-section-label {
+      font-size: clamp(0.95rem, 1.35vw, 1.2rem);
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .board-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .board-page-tag {
+      font-size: clamp(0.8rem, 1.05vw, 0.94rem);
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .voice-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
+    .voice-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .voice-indicator.speaking .voice-dot {
+      background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.22);
+      animation: pulseDot 1.2s ease-in-out infinite;
+    }
+
+    .voice-indicator.thinking .voice-dot {
+      background: #d97706;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.25);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.7; }
+    }
+
+    /* Main Continuous Board Canvas */
+    .board-body {
+      flex: 1;
+      min-height: 0;
+      padding: 22px 44px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Gradual Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.45s ease, transform 0.45s ease, background-color 0.35s ease;
+      pointer-events: none;
+    }
+
+    .reveal.shown {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .reveal.active-highlight {
+      background-color: var(--spotlight);
+      border-radius: 8px;
+    }
+
+    /* Slide Type 1: Goal Slide */
+    .goal-layout {
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 88%;
+    }
+
+    .goal-heading {
+      font-size: clamp(1.6rem, 2.7vw, 2.35rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .goal-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-left: 6px solid #2563eb;
+      border-radius: 12px;
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .goal-card-title {
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1d4ed8;
+    }
+
+    .goal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(1.05rem, 1.55vw, 1.35rem);
+      color: #1e293b;
+    }
+
+    .goal-list li {
+      padding: 4px 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .goal-bullet {
+      color: #2563eb;
+      font-weight: 800;
+    }
+
+    .affirmation-strip {
+      align-self: flex-start;
+      padding: 10px 18px;
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 10px;
+      color: #065f46;
+      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+      font-weight: 600;
+    }
+
+    /* Slide Type 2: Key Terms (Page 3) */
+    .terms-title {
+      font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .terms-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+
+    .term-row {
+      padding: 5px 10px;
+      font-size: clamp(0.88rem, 1.2vw, 1.06rem);
+      line-height: 1.35;
+      color: #1e293b;
+      border-left: 3px solid transparent;
+    }
+
+    .term-row.active-highlight {
+      border-left-color: #2563eb;
+    }
+
+    .term-name {
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: #0f172a;
+    }
+
+    /* Slide Type 3: Real Numbers Diagram (Page 3) */
+    .rn-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .rn-outer-title {
+      text-align: center;
+      font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .rn-box {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      border: 2.5px solid #1e293b;
+      background: #ffffff;
+      border-radius: 6px;
+      min-height: 310px;
+      flex: 1;
+      max-height: 390px;
+    }
+
+    .rn-rational {
+      border-right: 2.5px solid #1e293b;
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rn-irrational {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .rn-box-label {
+      text-align: center;
+      font-weight: 700;
+      font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+      color: #0f172a;
+    }
+
+    .rn-examples {
+      font-family: var(--font-math);
+      font-size: clamp(0.95rem, 1.28vw, 1.15rem);
+      color: var(--ink-step);
+      text-align: center;
+      padding: 2px 8px;
+    }
+
+    .rn-inner {
+      border: 2px solid #334155;
+      border-radius: 4px;
+      padding: 8px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    /* Slide Type 4: One Problem = One Slide (Page 4 Board Work) */
+    .problem-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .problem-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .problem-badge {
+      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .problem-concept {
+      font-size: clamp(0.84rem, 1.05vw, 0.96rem);
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .math-work-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: clamp(28px, 6vw, 90px);
+      gap: clamp(10px, 1.8vh, 18px);
+    }
+
+    .math-work-area.compact-steps {
+      gap: clamp(5px, 0.95vh, 11px);
+    }
+
+    .math-work-area.compact-steps .math-line {
+      font-size: clamp(1.18rem, 2.0vw, 1.78rem);
+      padding: 2px 12px;
+    }
+
+    .math-line {
+      font-family: var(--font-math);
+      font-size: clamp(1.55rem, 2.65vw, 2.35rem);
+      line-height: 1.25;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 14px;
+      width: fit-content;
+      color: var(--ink-step);
+    }
+
+    .math-line.given {
+      color: var(--ink-main);
+      padding-left: 44px;
+    }
+
+    .math-line.final-answer {
+      color: var(--ink-answer);
+      font-weight: 700;
+    }
+
+    .math-line.final-answer .answer-box {
+      border: 2.5px solid var(--ink-answer);
+      border-radius: 8px;
+      padding: 3px 12px;
+      background: #f0fdfa;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .eq-sign {
+      width: 24px;
+      text-align: center;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Native Crisp Math Typography (100% Offline, No × Symbol) */
+    .expr {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+    }
+
+    .frac .num {
+      padding: 0 6px 2px;
+      border-bottom: 2px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .frac .den {
+      padding: 2px 6px 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .frac.complex > .num {
+      padding-bottom: 6px;
+      border-bottom-width: 2.5px;
+    }
+
+    .frac.complex > .den {
+      padding-top: 6px;
+    }
+
+    .frac.complex .frac {
+      font-size: 0.78em;
+    }
+
+    .paren-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .paren-tall {
+      font-size: 1.65em;
+      font-weight: 300;
+      line-height: 0.9;
+      transform: scaleY(1.15);
+      display: inline-block;
+      margin: 0 1px;
+    }
+
+    .sup-tall {
+      font-size: 0.62em;
+      align-self: flex-start;
+      position: relative;
+      top: -0.22em;
+      margin-left: 2px;
+      line-height: 1;
+    }
+
+    .pow {
+      display: inline;
+      white-space: nowrap;
+    }
+
+    .pow sup, sup {
+      font-size: 0.62em;
+      line-height: 0;
+      position: relative;
+      top: -0.48em;
+      vertical-align: baseline;
+      margin-left: 1px;
+    }
+
+    .dot {
+      font-weight: 700;
+      padding: 0 2px;
+    }
+
+    .cancel {
+      position: relative;
+      display: inline-block;
+      padding: 0 2px;
+    }
+
+    .cancel::after {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 50%;
+      height: 2.4px;
+      background: var(--ink-cancel);
+      transform: rotate(-32deg);
+    }
+
+    .word-ans {
+      font-family: var(--font-sans);
+      font-size: 0.88em;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    /* Optional Closed Captions / Subtitles Strip (OFF by default) */
+    .subtitle-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      max-width: 78%;
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: clamp(0.86rem, 1.15vw, 1.02rem);
+      line-height: 1.38;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      display: none;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .subtitle-bar.visible {
+      display: block;
+    }
+
+    .ctrl-btn.cc-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Inline Continuous-Screen PAUSE Banner (Never Leaves Whiteboard) */
+    .pause-banner {
+      position: absolute;
+      right: 28px;
+      bottom: 20px;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      background: var(--pause-bg);
+      border: 2px solid var(--pause-border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      box-shadow: 0 8px 22px rgba(217, 119, 6, 0.16);
+      z-index: 15;
+    }
+
+    .pause-banner.visible {
+      display: flex;
+    }
+
+    .pause-badge {
+      background: var(--pause-amber);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .pause-clock {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #92400e;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .resume-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .resume-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Start Overlay inside the same continuous whiteboard */
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(252, 252, 250, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 20;
+      text-align: center;
+      padding: 32px;
+    }
+
+    .start-overlay.hidden {
+      display: none;
+    }
+
+    .start-title {
+      font-size: clamp(1.35rem, 2.3vw, 2rem);
+      font-weight: 800;
+      color: #0f172a;
+      max-width: 760px;
+    }
+
+    .start-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 32px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .start-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Bottom Video Control Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--chrome-bg);
+      border: 1px solid var(--chrome-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover {
+      border-color: #60a5fa;
+      background: #172554;
+    }
+
+    .ctrl-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      min-width: 104px;
+      justify-content: center;
+    }
+
+    .ctrl-btn.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .ctrl-btn.pause-active {
+      background: var(--pause-amber);
+      border-color: var(--pause-amber);
+      color: #ffffff;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 120px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid #334155;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #14b8a6);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .slide-counter {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      white-space: nowrap;
+      min-width: 78px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Top Bar with Simple Dropdown Menus -->
+    <header class="top-bar">
+      <div class="title-group">
+        <span class="video-title">Section 1.0: The Language of Algebra and Arithmetic Review Video</span>
+        <span class="page-pill" id="topPagePill">Pages 3–4</span>
+      </div>
+
+      <div class="top-menus">
+        <select class="menu-select" id="slideSelect" aria-label="Jump to topic or problem"></select>
+
+        <div class="dropdown-wrap">
+          <button class="dropdown-btn" id="optionsBtn" type="button" aria-expanded="false">
+            Options ▾
+          </button>
+          <div class="dropdown-panel" id="optionsPanel">
+            <div class="opt-row">
+              <label for="speedSelect">Narration Speed</label>
+              <select id="speedSelect">
+                <option value="0.85">0.85× (Slower)</option>
+                <option value="0.96" selected>1.0× (Normal)</option>
+                <option value="1.12">1.15× (Faster)</option>
+                <option value="1.25">1.25× (Quick)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="pauseDurationSelect">Think-Time PAUSE</label>
+              <select id="pauseDurationSelect">
+                <option value="60" selected>1 minute (60s)</option>
+                <option value="120">2 minutes (120s)</option>
+                <option value="0">Off (No auto-pause)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="voiceSelect">Lecturer Voice (Single Voice)</label>
+              <select id="voiceSelect">
+                <option value="">Default System Voice</option>
+              </select>
+            </div>
+            <label class="opt-toggle">
+              <span>Show Subtitles (CC)</span>
+              <input type="checkbox" id="subtitlesToggle" />
+            </label>
+            <label class="opt-toggle">
+              <span>Mute Narration</span>
+              <input type="checkbox" id="muteToggle" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- One Continuous 16:9 Widescreen Stage -->
+    <main class="stage-wrapper">
+      <section class="whiteboard" id="whiteboard" aria-live="polite">
+        <div class="board-header">
+          <div class="board-section-label" id="boardHeading">Section 1.0: The Language of Algebra and Arithmetic Review</div>
+          <div class="board-meta">
+            <span class="board-page-tag" id="boardPageTag">Course Packet · Page 3</span>
+            <span class="voice-indicator" id="voiceIndicator">
+              <span class="voice-dot"></span>
+              <span id="voiceStatusText">Ready</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="board-body" id="boardBody"></div>
+
+        <!-- Optional Subtitles Bar (OFF by default) -->
+        <div class="subtitle-bar" id="subtitleBar"></div>
+
+        <!-- Inline PAUSE Countdown Banner on the Same Screen -->
+        <div class="pause-banner" id="pauseBanner">
+          <span class="pause-badge">PAUSE</span>
+          <span style="font-size:0.86rem;font-weight:600;color:#78350f;">Try it yourself</span>
+          <span class="pause-clock" id="pauseClock">1:00</span>
+          <button class="resume-btn" id="resumeThinkBtn" type="button">Resume Solution ▶</button>
+        </div>
+
+        <!-- Clean Start Overlay on the Same Continuous Screen -->
+        <div class="start-overlay" id="startOverlay">
+          <div class="start-title">Section 1.0: The Language of Algebra and Arithmetic Review Video</div>
+          <button class="start-btn" id="startVideoBtn" type="button">▶ Play Lecture Video</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Playback Bar -->
+    <footer class="controls-bar">
+      <div class="ctrl-group">
+        <button class="ctrl-btn primary" id="playPauseBtn" type="button">▶ Play</button>
+        <button class="ctrl-btn" id="prevSlideBtn" type="button" title="Previous Slide">⏮ Prev</button>
+        <button class="ctrl-btn" id="nextSlideBtn" type="button" title="Next Slide">Next ⏭</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track" id="progressTrack" title="Click to jump across slides">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 15</span>
+      </div>
+
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="subtitlesBtn" type="button" aria-pressed="false" title="Toggle Subtitles (CC)">CC Subtitles</button>
+        <button class="ctrl-btn" id="replaySlideBtn" type="button" title="Replay Current Slide">↺ Replay</button>
+        <button class="ctrl-btn" id="fullscreenBtn" type="button" title="Toggle Fullscreen">⛶ Full Screen</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+       MATH RENDERING HELPERS (Crisp Offline HTML/CSS — No 'x' Multiplication)
+       ========================================================================= */
+    const frac = (n, d, complex = false) =>
+      `<span class="frac${complex ? " complex" : ""}"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+
+    const paren = (inner, tall = false, sup = "") =>
+      tall
+        ? `<span class="paren-wrap"><span class="paren-tall">(</span>${inner}<span class="paren-tall">)</span>${sup ? `<span class="sup-tall">${sup}</span>` : ""}</span>`
+        : `(${inner})${sup ? `<sup>${sup}</sup>` : ""}`;
+
+    const dot = `<span class="dot">&middot;</span>`;
+    const cancel = (t) => `<span class="cancel">${t}</span>`;
+    const pow = (base, exp) => `<span class="pow">${base}<sup>${exp}</sup></span>`;
+
+    /* =========================================================================
+       SECTION 1.0 SLIDES — Aligned to M090_CoursePacket_202730_Full_Park (pp. 3–4)
+       & Filled in Notes F26 (2 problems per concept, 1 slide = 1 problem)
+       ========================================================================= */
+    const SLIDES = [
+      /* 1. GOAL ONLY */
+      {
+        menuLabel: "1. Topic Goal (Pages 3–4)",
+        pageLabel: "Course Packet · Pages 3–4",
+        pageShort: "Pages 3–4",
+        type: "goal",
+        render() {
+          return `
+            <div class="goal-layout">
+              <div class="goal-heading reveal" data-step="0">
+                Section 1.0: The Language of Algebra and Arithmetic Review
+              </div>
+              <div class="goal-card reveal" data-step="1">
+                <div class="goal-card-title">Topic Goal</div>
+                <ul class="goal-list">
+                  <li class="reveal" data-step="1"><span class="goal-bullet">&bull;</span><span>Understand the key terms of algebra (Page 3)</span></li>
+                  <li class="reveal" data-step="2"><span class="goal-bullet">&bull;</span><span>Classify real numbers using the Real Numbers diagram (Page 3)</span></li>
+                  <li class="reveal" data-step="3"><span class="goal-bullet">&bull;</span><span>Simplify arithmetic and fraction expressions using order of operations (Page 4)</span></li>
+                </ul>
+              </div>
+              <div class="affirmation-strip reveal" data-step="4">
+                Making mistakes is a learning process.
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          {
+            reveal: [0],
+            speech: "Hello everyone. Welcome to Section 1.0: The Language of Algebra and Arithmetic Review."
+          },
+          {
+            reveal: [1],
+            highlight: [1],
+            speech: "Please open your student workbook to pages 3 and 4. Our goal in this section is first to review the key terms of algebra on page 3."
+          },
+          {
+            reveal: [2],
+            highlight: [2],
+            speech: "Next, we will organize the different types of numbers in the Real Numbers diagram on page 3."
+          },
+          {
+            reveal: [3],
+            highlight: [3],
+            speech: "Then we will turn to page 4 to practice simplifying fraction expressions and applying the order of operations."
+          },
+          {
+            reveal: [4],
+            speech: "Before we begin, if math ever makes you feel nervous, take a deep breath. Making mistakes is a learning process, and every step you try helps build your confidence."
+          }
+        ]
+      },
+
+      /* 2. PAGE 3 — KEY TERMS */
+      {
+        menuLabel: "2. Key Terms (Page 3)",
+        pageLabel: "Course Packet · Page 3",
+        pageShort: "Page 3",
+        type: "terms",
+        render() {
+          const terms = [
+            ["Algebra", "The branch of mathematics that uses variables (letters) to represent numbers in expressions, equations and formulas. Example: <i>D</i> = <i>rt</i>."],
+            ["Variable", "A letter that represents a number whose value may change (vary)."],
+            ["Constant", "A number whose value always stays the same (constant)."],
+            ["Expression", "A number, a variable, or a combination of those."],
+            ["Term/s", "A constant, or the product (multiplication) of a constant and one or more variables. More than one term is separated by addition or subtraction."],
+            ["Factors", "The multipliers in a term."],
+            ["Coefficient", "The numerical quantity multiplied by the variable in an algebraic expression."],
+            ["Equation", "Two expressions connected by an equal sign (=)."],
+            ["Inequality", "Shows one expression is less than or greater than another expression (&lt;, &gt;, &le;, &ge;)."]
+          ];
+          return `
+            <div class="terms-title reveal" data-step="0">Key Terms</div>
+            <div class="terms-grid">
+              ${terms.map(([name, def], i) => `
+                <div class="term-row reveal" data-step="${i + 1}">
+                  <span class="term-name">${name}</span>: ${def}
+                </div>
+              `).join("")}
+            </div>
+          `;
+        },
+        steps: [
+          { reveal: [0], speech: "Let's look at page 3 of your course packet, starting with the Key Terms." },
+          { reveal: [1], highlight: [1], speech: "Algebra is the branch of mathematics that uses letters, called variables, to represent numbers in expressions, equations, and formulas, such as distance equals rate times time." },
+          { reveal: [2], highlight: [2], speech: "A variable is a letter that represents a number whose value may change or vary." },
+          { reveal: [3], highlight: [3], speech: "A constant is a number whose value always stays the same." },
+          { reveal: [4], highlight: [4], speech: "An expression is a number, a variable, or a combination of those, with no equal sign." },
+          { reveal: [5], highlight: [5], speech: "Terms are constants or products of a constant and one or more variables. When there is more than one term, they are separated by addition or subtraction." },
+          { reveal: [6], highlight: [6], speech: "Factors are the multipliers inside a term." },
+          { reveal: [7], highlight: [7], speech: "A coefficient is the numerical quantity multiplied by the variable." },
+          { reveal: [8], highlight: [8], speech: "An equation connects two expressions with an equal sign." },
+          { reveal: [9], highlight: [9], speech: "And an inequality compares two expressions using less than, greater than, less than or equal to, or greater than or equal to." }
+        ]
+      },
+
+      /* 3. PAGE 3 — REAL NUMBERS DIAGRAM */
+      {
+        menuLabel: "3. Real Numbers Diagram (Page 3)",
+        pageLabel: "Course Packet · Page 3",
+        pageShort: "Page 3",
+        type: "real-numbers",
+        render() {
+          return `
+            <div class="rn-wrapper">
+              <div class="rn-outer-title reveal" data-step="0">Real Numbers</div>
+              <div class="rn-box reveal" data-step="0">
+                <div class="rn-rational">
+                  <div class="rn-box-label">Rational Numbers</div>
+                  <div class="rn-examples reveal" data-step="4">
+                    ${frac("1", "2")}, &nbsp; &minus;${frac("3", "4")}, &nbsp; 0.75, &nbsp; 0.333&hellip;
+                  </div>
+                  <div class="rn-inner">
+                    <div class="rn-box-label">Integers</div>
+                    <div class="rn-examples reveal" data-step="3">&hellip;, &minus;3, &minus;2, &minus;1, 0, 1, 2, 3, &hellip;</div>
+                    <div class="rn-inner">
+                      <div class="rn-box-label">Whole Numbers</div>
+                      <div class="rn-examples reveal" data-step="2">0, 1, 2, 3, &hellip;</div>
+                      <div class="rn-inner">
+                        <div class="rn-box-label">Natural (Counting) Numbers</div>
+                        <div class="rn-examples reveal" data-step="1">1, 2, 3, 4, &hellip;</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="rn-irrational">
+                  <div class="rn-box-label">Irrational Numbers</div>
+                  <div class="rn-examples reveal" data-step="5" style="margin-top: 28px; display:flex; flex-direction:column; gap:18px; font-size:1.35rem;">
+                    <span>&pi; &approx; 3.14159&hellip;</span>
+                    <span>&radic;2, &nbsp; &radic;5</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          { reveal: [0], speech: "At the bottom of page 3, we have the Real Numbers diagram. Let's fill it in from the innermost box outward." },
+          { reveal: [1], highlight: [1], speech: "Natural, or counting, numbers start at 1: 1, 2, 3, 4, and so on." },
+          { reveal: [2], highlight: [2], speech: "Whole numbers include zero along with all natural numbers: 0, 1, 2, 3, and so on." },
+          { reveal: [3], highlight: [3], speech: "Integers include the whole numbers and their opposites, the negative whole numbers: negative 3, negative 2, negative 1, 0, 1, 2, 3." },
+          { reveal: [4], highlight: [4], speech: "Rational numbers are numbers that can be written as a fraction of two integers, such as one half, negative three fourths, terminating decimals like 0.75, or repeating decimals like 0.333 repeating." },
+          { reveal: [5], highlight: [5], speech: "On the right side are Irrational Numbers, such as pi, the square root of 2, or the square root of 5. Their decimals go on forever without repeating. Together, rational and irrational numbers make up the Real Numbers." }
+        ]
+      },
+
+      /* =======================================================================
+         PAGE 4 BOARD WORK — 2 PROBLEMS PER CONCEPT, 1 SLIDE = 1 PROBLEM
+         Every line is an equivalent expression; dot or () for multiplication.
+         ======================================================================= */
+
+      /* Concept 1 (Adding & Subtracting Fractions) — Problem 1 of 2: #1 */
+      {
+        menuLabel: "4. Board Work #1 (Page 4)",
+        pageLabel: "Course Packet · Page 4",
+        pageShort: "Page 4",
+        type: "problem",
+        render() {
+          return `
+            <div class="problem-layout">
+              <div class="problem-top reveal" data-step="0">
+                <span class="problem-badge">Board Work #1 &mdash; Simplify into a single fraction or integer value</span>
+                <span class="problem-concept">Adding &amp; Subtracting Fractions (1 of 2)</span>
+              </div>
+              <div class="math-work-area compact-steps">
+                <div class="math-line given reveal" data-step="0">
+                  <span class="expr">${frac("1", "8")} + ${frac("1", "6")}</span>
+                </div>
+                <div class="math-line given reveal" data-step="1" style="color: var(--ink-step); font-weight: 500;">
+                  <span class="expr">Find LCD: 8 = <span class="pow">2<sup>3</sup></span>, &nbsp; 6 = 2 ${dot} 3 &rArr; LCD = <span class="pow">2<sup>3</sup></span> ${dot} 3 = 24</span>
+                </div>
+                <div class="math-line reveal" data-step="2">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac("1", "8")} ${dot} ${frac("3", "3")} + ${frac("1", "6")} ${dot} ${frac("4", "4")}</span>
+                </div>
+                <div class="math-line reveal" data-step="3">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac("3", "24")} + ${frac("4", "24")}</span>
+                </div>
+                <div class="math-line final-answer reveal" data-step="4">
+                  <span class="eq-sign">=</span>
+                  <span class="answer-box">${frac("7", "24")}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          {
+            reveal: [0],
+            thinkPause: true,
+            speech: "Now let's turn to page 4 for our Board Work. Let's look at problem 1: simplify one eighth plus one sixth. Let's think about it. You can pause this video and try it by yourself."
+          },
+          {
+            reveal: [1],
+            highlight: [1],
+            speech: "To add fractions, first find the LCD by prime factoring each denominator: 8 equals 2 cubed, and 6 equals 2 times 3. Take the highest power of each prime: 2 cubed times 3 equals 24."
+          },
+          {
+            reveal: [2],
+            highlight: [2],
+            speech: "Keeping the entire expression together on each line, multiply one eighth by three over three, plus one sixth times four over four."
+          },
+          {
+            reveal: [3],
+            highlight: [3],
+            speech: "That gives us three twenty-fourths plus four twenty-fourths."
+          },
+          {
+            reveal: [4],
+            highlight: [4],
+            speech: "Now that the denominators match, we add the numerators and keep the denominator, giving seven twenty-fourths."
+          }
+        ]
+      },
+
+      /* Concept 1 (Adding & Subtracting Fractions) — Problem 2 of 2: #4 */
+      {
+        menuLabel: "5. Board Work #4 (Page 4)",
+        pageLabel: "Course Packet · Page 4",
+        pageShort: "Page 4",
+        type: "problem",
+        render() {
+          return `
+            <div class="problem-layout">
+              <div class="problem-top reveal" data-step="0">
+                <span class="problem-badge">Board Work #4 &mdash; Simplify into a single fraction or integer value</span>
+                <span class="problem-concept">Adding &amp; Subtracting Fractions (2 of 2)</span>
+              </div>
+              <div class="math-work-area compact-steps">
+                <div class="math-line given reveal" data-step="0">
+                  <span class="expr">${paren(`${frac("4", "7")} &minus; ${frac("2", "3")}`, true, "2")}</span>
+                </div>
+                <div class="math-line given reveal" data-step="1" style="color: var(--ink-step); font-weight: 500;">
+                  <span class="expr">Find LCD: 7 and 3 are both prime &rArr; LCD = 7 ${dot} 3 = 21</span>
+                </div>
+                <div class="math-line reveal" data-step="2">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${paren(`${frac("4", "7")} ${dot} ${frac("3", "3")} &minus; ${frac("2", "3")} ${dot} ${frac("7", "7")}`, true, "2")}</span>
+                </div>
+                <div class="math-line reveal" data-step="3">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${paren(`${frac("12", "21")} &minus; ${frac("14", "21")}`, true, "2")}</span>
+                </div>
+                <div class="math-line reveal" data-step="4">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${paren(`&minus;${frac("2", "21")}`, true, "2")}</span>
+                </div>
+                <div class="math-line reveal" data-step="5">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${paren(`&minus;${frac("2", "21")}`, true)}${paren(`&minus;${frac("2", "21")}`, true)}</span>
+                </div>
+                <div class="math-line final-answer reveal" data-step="6">
+                  <span class="eq-sign">=</span>
+                  <span class="answer-box">${frac("4", "441")}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          {
+            reveal: [0],
+            thinkPause: true,
+            speech: "Still on page 4, let's try problem 4: four sevenths minus two thirds, all squared. Let's think about it. You can pause this video and try it by yourself."
+          },
+          {
+            reveal: [1],
+            highlight: [1],
+            speech: "First find the LCD for the fractions inside the parentheses: since 7 and 3 are both prime, multiply them together to get 7 times 3 equals 21."
+          },
+          {
+            reveal: [2],
+            highlight: [2],
+            speech: "Keeping the exponent of 2 written on every line, we write four sevenths times three over three, minus two thirds times seven over seven, all squared."
+          },
+          {
+            reveal: [3],
+            highlight: [3],
+            speech: "This equals twelve twenty-firsts minus fourteen twenty-firsts, squared."
+          },
+          {
+            reveal: [4],
+            highlight: [4],
+            speech: "Subtracting the numerators gives negative two twenty-firsts, squared."
+          },
+          {
+            reveal: [5],
+            highlight: [5],
+            speech: "Squaring means multiplying negative two twenty-firsts by itself."
+          },
+          {
+            reveal: [6],
+            highlight: [6],
+            speech: "A negative times a negative is positive, 2 times 2 is 4, and 21 times 21 is 441. Our answer is 4 over 441."
+          }
+        ]
+      },
+
+      /* Concept 2 (Multiplying Fractions) — Problem 1 of 2: #5 */
+      {
+        menuLabel: "6. Board Work #5 (Page 4)",
+        pageLabel: "Course Packet · Page 4",
+        pageShort: "Page 4",
+        type: "problem",
+        render() {
+          return `
+            <div class="problem-layout">
+              <div class="problem-top reveal" data-step="0">
+                <span class="problem-badge">Board Work #5 &mdash; Simplify into a single fraction or integer value</span>
+                <span class="problem-concept">Multiplying Fractions (1 of 2)</span>
+              </div>
+              <div class="math-work-area">
+                <div class="math-line given reveal" data-step="0">
+                  <span class="expr">${frac("1", "9")} ${dot} ${frac("1", "6")}</span>
+                </div>
+                <div class="math-line reveal" data-step="1">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac(`1 ${dot} 1`, `9 ${dot} 6`)}</span>
+                </div>
+                <div class="math-line final-answer reveal" data-step="2">
+                  <span class="eq-sign">=</span>
+                  <span class="answer-box">${frac("1", "54")}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          {
+            reveal: [0],
+            thinkPause: true,
+            speech: "Next on page 4, let's look at multiplying fractions with problem 5: one ninth times one sixth. You can pause this video and try it by yourself."
+          },
+          {
+            reveal: [1],
+            highlight: [1],
+            speech: "When multiplying fractions, we do not need a common denominator. We multiply straight across: 1 times 1 in the numerator, over 9 times 6 in the denominator."
+          },
+          {
+            reveal: [2],
+            highlight: [2],
+            speech: "That simplifies to 1 over 54."
+          }
+        ]
+      },
+
+      /* Concept 2 (Multiplying Fractions) — Problem 2 of 2: #6 */
+      {
+        menuLabel: "7. Board Work #6 (Page 4)",
+        pageLabel: "Course Packet · Page 4",
+        pageShort: "Page 4",
+        type: "problem",
+        render() {
+          return `
+            <div class="problem-layout">
+              <div class="problem-top reveal" data-step="0">
+                <span class="problem-badge">Board Work #6 &mdash; Simplify into a single fraction or integer value</span>
+                <span class="problem-concept">Multiplying Fractions (2 of 2)</span>
+              </div>
+              <div class="math-work-area">
+                <div class="math-line given reveal" data-step="0">
+                  <span class="expr">${paren("4")}${paren(frac("6", "7"), true)}</span>
+                </div>
+                <div class="math-line reveal" data-step="1">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${paren(frac("4", "1"), true)}${paren(frac("6", "7"), true)}</span>
+                </div>
+                <div class="math-line reveal" data-step="2">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac(`4 ${dot} 6`, `1 ${dot} 7`)}</span>
+                </div>
+                <div class="math-line final-answer reveal" data-step="3">
+                  <span class="eq-sign">=</span>
+                  <span class="answer-box">${frac("24", "7")}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          {
+            reveal: [0],
+            thinkPause: true,
+            speech: "Let's look at problem 6 on page 4: 4 times six sevenths. Let's think about it. You can pause this video and try it by yourself."
+          },
+          {
+            reveal: [1],
+            highlight: [1],
+            speech: "We can write any whole number as a fraction over 1, so this equals four over one times six sevenths."
+          },
+          {
+            reveal: [2],
+            highlight: [2],
+            speech: "Now multiply the numerators and denominators straight across: 4 times 6 over 1 times 7."
+          },
+          {
+            reveal: [3],
+            highlight: [3],
+            speech: "This equals 24 over 7, which is already in simplest fraction form."
+          }
+        ]
+      },
+
+      /* Concept 3 (Dividing Fractions & Complex Fractions) — Problem 1 of 2: #7 */
+      {
+        menuLabel: "8. Board Work #7 (Page 4)",
+        pageLabel: "Course Packet · Page 4",
+        pageShort: "Page 4",
+        type: "problem",
+        render() {
+          return `
+            <div class="problem-layout">
+              <div class="problem-top reveal" data-step="0">
+                <span class="problem-badge">Board Work #7 &mdash; Simplify into a single fraction or integer value</span>
+                <span class="problem-concept">Dividing Fractions (1 of 2)</span>
+              </div>
+              <div class="math-work-area compact-steps">
+                <div class="math-line given reveal" data-step="0">
+                  <span class="expr">${frac("3", "8")} &divide; ${frac("1", "16")}</span>
+                </div>
+                <div class="math-line reveal" data-step="1">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac("3", "8")} ${dot} ${frac("16", "1")}</span>
+                </div>
+                <div class="math-line reveal" data-step="2">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac(`3 ${dot} 2 ${dot} 2 ${dot} 2 ${dot} 2`, `2 ${dot} 2 ${dot} 2 ${dot} 1`)}</span>
+                </div>
+                <div class="math-line reveal" data-step="3">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac(`3 ${dot} ${cancel("2")} ${dot} ${cancel("2")} ${dot} ${cancel("2")} ${dot} 2`, `${cancel("2")} ${dot} ${cancel("2")} ${dot} ${cancel("2")} ${dot} 1`)}</span>
+                </div>
+                <div class="math-line final-answer reveal" data-step="4">
+                  <span class="eq-sign">=</span>
+                  <span class="answer-box">6</span>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          {
+            reveal: [0],
+            thinkPause: true,
+            speech: "Moving to problem 7 on page 4: three eighths divided by one sixteenth. Let's think about it. You can pause this video and try it by yourself."
+          },
+          {
+            reveal: [1],
+            highlight: [1],
+            speech: "Dividing by a fraction is the same as multiplying by its reciprocal. So this equals three eighths times sixteen over one."
+          },
+          {
+            reveal: [2],
+            highlight: [2],
+            speech: "Before canceling, let's write the prime factorization of 16 and 8. Sixteen is 2 times 2 times 2 times 2, and 8 is 2 times 2 times 2."
+          },
+          {
+            reveal: [3],
+            highlight: [3],
+            speech: "Now we can cancel three common factors of 2 from the numerator and denominator."
+          },
+          {
+            reveal: [4],
+            highlight: [4],
+            speech: "We are left with 3 times 2 over 1, which equals 6."
+          }
+        ]
+      },
+
+      /* Concept 3 (Dividing Fractions & Complex Fractions) — Problem 2 of 2: #8 */
+      {
+        menuLabel: "9. Board Work #8 (Page 4)",
+        pageLabel: "Course Packet · Page 4",
+        pageShort: "Page 4",
+        type: "problem",
+        render() {
+          return `
+            <div class="problem-layout">
+              <div class="problem-top reveal" data-step="0">
+                <span class="problem-badge">Board Work #8 &mdash; Simplify into a single fraction or integer value</span>
+                <span class="problem-concept">Dividing Fractions (2 of 2)</span>
+              </div>
+              <div class="math-work-area compact-steps">
+                <div class="math-line given reveal" data-step="0">
+                  <span class="expr">${frac(frac("5", "8"), frac("3", "4"), true)}</span>
+                </div>
+                <div class="math-line reveal" data-step="1">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac("5", "8")} &divide; ${frac("3", "4")}</span>
+                </div>
+                <div class="math-line reveal" data-step="2">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac("5", "8")} ${dot} ${frac("4", "3")}</span>
+                </div>
+                <div class="math-line reveal" data-step="3">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac(`5 ${dot} 2 ${dot} 2`, `2 ${dot} 2 ${dot} 2 ${dot} 3`)}</span>
+                </div>
+                <div class="math-line reveal" data-step="4">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac(`5 ${dot} ${cancel("2")} ${dot} ${cancel("2")}`, `${cancel("2")} ${dot} ${cancel("2")} ${dot} 2 ${dot} 3`)}</span>
+                </div>
+                <div class="math-line final-answer reveal" data-step="5">
+                  <span class="eq-sign">=</span>
+                  <span class="answer-box">${frac("5", "6")}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          {
+            reveal: [0],
+            thinkPause: true,
+            speech: "Now look at problem 8 on page 4: five eighths over three fourths. Let's think about it. You can pause this video and try it by yourself."
+          },
+          {
+            reveal: [1],
+            highlight: [1],
+            speech: "A main fraction bar means division. So we can rewrite this as five eighths divided by three fourths."
+          },
+          {
+            reveal: [2],
+            highlight: [2],
+            speech: "Multiply by the reciprocal of the second fraction: five eighths times four thirds."
+          },
+          {
+            reveal: [3],
+            highlight: [3],
+            speech: "Before canceling, let's use prime factorization: 4 is 2 times 2, and 8 is 2 times 2 times 2."
+          },
+          {
+            reveal: [4],
+            highlight: [4],
+            speech: "Now cancel two common prime factors of 2 from the numerator and denominator."
+          },
+          {
+            reveal: [5],
+            highlight: [5],
+            speech: "We are left with 5 over 2 times 3, which equals five sixths."
+          }
+        ]
+      },
+
+      /* Concept 4 (Simplifying Fraction Expressions) — Problem 1 of 2: #9 */
+      {
+        menuLabel: "10. Board Work #9 (Page 4)",
+        pageLabel: "Course Packet · Page 4",
+        pageShort: "Page 4",
+        type: "problem",
+        render() {
+          return `
+            <div class="problem-layout">
+              <div class="problem-top reveal" data-step="0">
+                <span class="problem-badge">Board Work #9 &mdash; Simplify into a single fraction or integer value</span>
+                <span class="problem-concept">Simplifying Fraction Expressions (1 of 2)</span>
+              </div>
+              <div class="math-work-area">
+                <div class="math-line given reveal" data-step="0">
+                  <span class="expr">${frac(`${pow("4", "2")} &minus; 3`, "4 &minus; (&minus;9)")}</span>
+                </div>
+                <div class="math-line reveal" data-step="1">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac("16 &minus; 3", "4 + 9")}</span>
+                </div>
+                <div class="math-line reveal" data-step="2">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac("13", "13")}</span>
+                </div>
+                <div class="math-line final-answer reveal" data-step="3">
+                  <span class="eq-sign">=</span>
+                  <span class="answer-box">1</span>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          {
+            reveal: [0],
+            thinkPause: true,
+            speech: "Let's try problem 9 on page 4: 4 squared minus 3, all over 4 minus negative 9. Let's think about it. You can pause this video and try it by yourself."
+          },
+          {
+            reveal: [1],
+            highlight: [1],
+            speech: "Keep the entire fraction together on every line. In the numerator, 4 squared is 16, giving 16 minus 3. In the denominator, subtracting negative 9 becomes 4 plus 9."
+          },
+          {
+            reveal: [2],
+            highlight: [2],
+            speech: "Now simplify the numerator and denominator: 16 minus 3 is 13, and 4 plus 9 is 13, giving 13 over 13."
+          },
+          {
+            reveal: [3],
+            highlight: [3],
+            speech: "Any nonzero number divided by itself equals 1."
+          }
+        ]
+      },
+
+      /* Concept 4 (Simplifying Fraction Expressions) — Problem 2 of 2: #10 */
+      {
+        menuLabel: "11. Board Work #10 (Page 4)",
+        pageLabel: "Course Packet · Page 4",
+        pageShort: "Page 4",
+        type: "problem",
+        render() {
+          return `
+            <div class="problem-layout">
+              <div class="problem-top reveal" data-step="0">
+                <span class="problem-badge">Board Work #10 &mdash; Simplify into a single fraction or integer value</span>
+                <span class="problem-concept">Simplifying Fraction Expressions (2 of 2)</span>
+              </div>
+              <div class="math-work-area">
+                <div class="math-line given reveal" data-step="0">
+                  <span class="expr">${frac("(16)(3)", "(9)(4)")}</span>
+                </div>
+                <div class="math-line reveal" data-step="1">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac(`(2 ${dot} 2 ${dot} 2 ${dot} 2)(3)`, `(3 ${dot} 3)(2 ${dot} 2)`)}</span>
+                </div>
+                <div class="math-line reveal" data-step="2">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">${frac(`(2 ${dot} 2 ${dot} ${cancel("2")} ${dot} ${cancel("2")})(${cancel("3")})`, `(3 ${dot} ${cancel("3")})(${cancel("2")} ${dot} ${cancel("2")})`)}</span>
+                </div>
+                <div class="math-line final-answer reveal" data-step="3">
+                  <span class="eq-sign">=</span>
+                  <span class="answer-box">${frac("4", "3")}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          {
+            reveal: [0],
+            thinkPause: true,
+            speech: "Let's look at problem 10 on page 4: 16 times 3, over 9 times 4. Let's think about it. You can pause this video and try it by yourself."
+          },
+          {
+            reveal: [1],
+            highlight: [1],
+            speech: "Before canceling, let's write the prime factorization of each composite number. Sixteen is 2 times 2 times 2 times 2, nine is 3 times 3, and four is 2 times 2."
+          },
+          {
+            reveal: [2],
+            highlight: [2],
+            speech: "Now we can cancel two common factors of 2 and one common factor of 3 from the numerator and denominator."
+          },
+          {
+            reveal: [3],
+            highlight: [3],
+            speech: "In the numerator we are left with 2 times 2, which is 4, over 3 in the denominator, giving four thirds."
+          }
+        ]
+      },
+
+      /* Concept 5 (Fractions with Zero) — Problem 1 of 2: #11 */
+      {
+        menuLabel: "12. Board Work #11 (Page 4)",
+        pageLabel: "Course Packet · Page 4",
+        pageShort: "Page 4",
+        type: "problem",
+        render() {
+          return `
+            <div class="problem-layout">
+              <div class="problem-top reveal" data-step="0">
+                <span class="problem-badge">Board Work #11 &mdash; Simplify into a single fraction or integer value</span>
+                <span class="problem-concept">Fractions Involving Zero (1 of 2)</span>
+              </div>
+              <div class="math-work-area">
+                <div class="math-line given reveal" data-step="0">
+                  <span class="expr">${frac("16", "0")}</span>
+                </div>
+                <div class="math-line final-answer reveal" data-step="1" style="padding-left: 44px;">
+                  <span class="answer-box"><span class="word-ans">undefined</span></span>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          {
+            reveal: [0],
+            thinkPause: true,
+            speech: "Now let's look closely at problem 11 on page 4: 16 divided by 0. Let's think about it. You can pause this video and try it by yourself."
+          },
+          {
+            reveal: [1],
+            highlight: [1],
+            speech: "Remember, we can never divide by zero. Whenever zero is in the denominator, the expression is undefined. Notice we do not write an equal sign before undefined, because undefined is not a number."
+          }
+        ]
+      },
+
+      /* Concept 5 (Fractions with Zero) — Problem 2 of 2: #12 */
+      {
+        menuLabel: "13. Board Work #12 (Page 4)",
+        pageLabel: "Course Packet · Page 4",
+        pageShort: "Page 4",
+        type: "problem",
+        render() {
+          return `
+            <div class="problem-layout">
+              <div class="problem-top reveal" data-step="0">
+                <span class="problem-badge">Board Work #12 &mdash; Simplify into a single fraction or integer value</span>
+                <span class="problem-concept">Fractions Involving Zero (2 of 2)</span>
+              </div>
+              <div class="math-work-area">
+                <div class="math-line given reveal" data-step="0">
+                  <span class="expr">${frac("0", "16")}</span>
+                </div>
+                <div class="math-line final-answer reveal" data-step="1">
+                  <span class="eq-sign">=</span>
+                  <span class="answer-box">0</span>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          {
+            reveal: [0],
+            thinkPause: true,
+            speech: "Compare that with problem 12 on page 4: 0 divided by 16. Let's think about it. You can pause this video and try it by yourself."
+          },
+          {
+            reveal: [1],
+            highlight: [1],
+            speech: "Here, zero is in the numerator, and 16 is in the denominator. Zero divided by any nonzero number equals 0."
+          }
+        ]
+      },
+
+      /* Concept 6 (Order of Operations Left to Right) — Problem 1 of 2: #13 */
+      {
+        menuLabel: "14. Board Work #13 (Page 4)",
+        pageLabel: "Course Packet · Page 4",
+        pageShort: "Page 4",
+        type: "problem",
+        render() {
+          return `
+            <div class="problem-layout">
+              <div class="problem-top reveal" data-step="0">
+                <span class="problem-badge">Board Work #13 &mdash; Simplify into a single fraction or integer value</span>
+                <span class="problem-concept">Order of Operations (1 of 2)</span>
+              </div>
+              <div class="math-work-area">
+                <div class="math-line given reveal" data-step="0">
+                  <span class="expr">24 &divide; 4 ${dot} 2</span>
+                </div>
+                <div class="math-line reveal" data-step="1">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">6 ${dot} 2</span>
+                </div>
+                <div class="math-line final-answer reveal" data-step="2">
+                  <span class="eq-sign">=</span>
+                  <span class="answer-box">12</span>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          {
+            reveal: [0],
+            thinkPause: true,
+            speech: "Next on page 4, let's look at problem 13: 24 divided by 4 times 2. Let's think about it carefully. You can pause this video and try it by yourself."
+          },
+          {
+            reveal: [1],
+            highlight: [1],
+            speech: "Division and multiplication have the same priority, so we always work from left to right. First, 24 divided by 4 is 6, leaving 6 times 2."
+          },
+          {
+            reveal: [2],
+            highlight: [2],
+            speech: "And 6 times 2 equals 12."
+          }
+        ]
+      },
+
+      /* Concept 6 (Order of Operations Left to Right) — Problem 2 of 2: #14 */
+      {
+        menuLabel: "15. Board Work #14 (Page 4)",
+        pageLabel: "Course Packet · Page 4",
+        pageShort: "Page 4",
+        type: "problem",
+        render() {
+          return `
+            <div class="problem-layout">
+              <div class="problem-top reveal" data-step="0">
+                <span class="problem-badge">Board Work #14 &mdash; Simplify into a single fraction or integer value</span>
+                <span class="problem-concept">Order of Operations (2 of 2)</span>
+              </div>
+              <div class="math-work-area">
+                <div class="math-line given reveal" data-step="0">
+                  <span class="expr">17 &minus; 5 + 8</span>
+                </div>
+                <div class="math-line reveal" data-step="1">
+                  <span class="eq-sign">=</span>
+                  <span class="expr">12 + 8</span>
+                </div>
+                <div class="math-line final-answer reveal" data-step="2">
+                  <span class="eq-sign">=</span>
+                  <span class="answer-box">20</span>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        steps: [
+          {
+            reveal: [0],
+            thinkPause: true,
+            speech: "Finally, let's look at problem 14 on page 4: 17 minus 5 plus 8. Let's think about it. You can pause this video and try it by yourself."
+          },
+          {
+            reveal: [1],
+            highlight: [1],
+            speech: "Just like multiplication and division, subtraction and addition have equal priority, so we work from left to right. First, 17 minus 5 is 12, giving 12 plus 8."
+          },
+          {
+            reveal: [2],
+            highlight: [2],
+            speech: "And 12 plus 8 equals 20. Great work today! Remember, making mistakes is a learning process, and you are ready to practice the rest of Section 1.0 in your workbook."
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       PLAYER ENGINE — Single Locked Lecturer Voice, Continuous Playback, PAUSE
+       ========================================================================= */
+    const state = {
+      slideIdx: 0,
+      stepIdx: -1,
+      isPlaying: false,
+      isThinkingPause: false,
+      thinkRemaining: 0,
+      thinkTimerId: null,
+      stepTimerId: null,
+      rate: 0.96,
+      pauseDuration: 60,
+      muted: false,
+      showSubtitles: false,
+      currentCaption: "",
+      selectedVoiceURI: "",
+      voices: [],
+      runToken: 0
+    };
+
+    const els = {
+      slideSelect: document.getElementById("slideSelect"),
+      topPagePill: document.getElementById("topPagePill"),
+      boardPageTag: document.getElementById("boardPageTag"),
+      boardBody: document.getElementById("boardBody"),
+      voiceIndicator: document.getElementById("voiceIndicator"),
+      voiceStatusText: document.getElementById("voiceStatusText"),
+      pauseBanner: document.getElementById("pauseBanner"),
+      pauseClock: document.getElementById("pauseClock"),
+      resumeThinkBtn: document.getElementById("resumeThinkBtn"),
+      startOverlay: document.getElementById("startOverlay"),
+      startVideoBtn: document.getElementById("startVideoBtn"),
+      playPauseBtn: document.getElementById("playPauseBtn"),
+      prevSlideBtn: document.getElementById("prevSlideBtn"),
+      nextSlideBtn: document.getElementById("nextSlideBtn"),
+      replaySlideBtn: document.getElementById("replaySlideBtn"),
+      fullscreenBtn: document.getElementById("fullscreenBtn"),
+      progressTrack: document.getElementById("progressTrack"),
+      progressFill: document.getElementById("progressFill"),
+      slideCounter: document.getElementById("slideCounter"),
+      optionsBtn: document.getElementById("optionsBtn"),
+      optionsPanel: document.getElementById("optionsPanel"),
+      speedSelect: document.getElementById("speedSelect"),
+      pauseDurationSelect: document.getElementById("pauseDurationSelect"),
+      voiceSelect: document.getElementById("voiceSelect"),
+      subtitlesToggle: document.getElementById("subtitlesToggle"),
+      subtitlesBtn: document.getElementById("subtitlesBtn"),
+      subtitleBar: document.getElementById("subtitleBar"),
+      muteToggle: document.getElementById("muteToggle"),
+      appShell: document.getElementById("appShell")
+    };
+
+    /* Populate Slide Dropdown */
+    SLIDES.forEach((s, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = s.menuLabel;
+      els.slideSelect.appendChild(opt);
+    });
+
+    /* Load Single Consistent Lecturer Voice */
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      if (!all.length) return;
+      const english = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      state.voices = english.length ? english : all;
+
+      const prev = state.selectedVoiceURI;
+      els.voiceSelect.innerHTML = "";
+      state.voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        els.voiceSelect.appendChild(opt);
+      });
+
+      if (prev && state.voices.some((v) => v.voiceURI === prev)) {
+        state.selectedVoiceURI = prev;
+      } else {
+        const preferred =
+          state.voices.find((v) => /natural|aria|jenny|zira|samantha|google us english/i.test(v.name)) ||
+          state.voices.find((v) => v.lang.toLowerCase() === "en-us") ||
+          state.voices[0];
+        state.selectedVoiceURI = preferred ? preferred.voiceURI : "";
+      }
+      els.voiceSelect.value = state.selectedVoiceURI;
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function clearTimersAndSpeech() {
+      state.runToken++;
+      if (state.stepTimerId) {
+        clearTimeout(state.stepTimerId);
+        state.stepTimerId = null;
+      }
+      if (state.thinkTimerId) {
+        clearInterval(state.thinkTimerId);
+        state.thinkTimerId = null;
+      }
+      state.isThinkingPause = false;
+      els.pauseBanner.classList.remove("visible");
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function setVoiceStatus(mode, text) {
+      els.voiceIndicator.classList.remove("speaking", "thinking");
+      if (mode) els.voiceIndicator.classList.add(mode);
+      els.voiceStatusText.textContent = text;
+    }
+
+    function updateSubtitlesDisplay() {
+      els.subtitlesToggle.checked = state.showSubtitles;
+      els.subtitlesBtn.setAttribute("aria-pressed", String(state.showSubtitles));
+      els.subtitlesBtn.classList.toggle("cc-active", state.showSubtitles);
+      if (state.showSubtitles && state.currentCaption && !state.isThinkingPause) {
+        els.subtitleBar.textContent = state.currentCaption;
+        els.subtitleBar.classList.add("visible");
+      } else {
+        els.subtitleBar.classList.remove("visible");
+      }
+    }
+
+    function updateChrome() {
+      const slide = SLIDES[state.slideIdx];
+      els.topPagePill.textContent = slide.pageShort;
+      els.boardPageTag.textContent = slide.pageLabel;
+      els.slideSelect.value = String(state.slideIdx);
+      els.slideCounter.textContent = `Slide ${state.slideIdx + 1} / ${SLIDES.length}`;
+
+      const totalSteps = Math.max(1, slide.steps.length);
+      const fracSlide = (state.slideIdx + Math.max(0, state.stepIdx + 1) / totalSteps) / SLIDES.length;
+      els.progressFill.style.width = `${Math.min(100, Math.round(fracSlide * 100))}%`;
+
+      if (state.isThinkingPause) {
+        els.playPauseBtn.textContent = "▶ Resume";
+        els.playPauseBtn.classList.add("pause-active");
+      } else if (state.isPlaying) {
+        els.playPauseBtn.textContent = "⏸ PAUSE";
+        els.playPauseBtn.classList.remove("pause-active");
+      } else {
+        els.playPauseBtn.textContent = "▶ Play";
+        els.playPauseBtn.classList.remove("pause-active");
+      }
+    }
+
+    function renderSlide(idx) {
+      state.slideIdx = idx;
+      state.stepIdx = -1;
+      els.boardBody.innerHTML = SLIDES[idx].render();
+      updateChrome();
+    }
+
+    function applyStepVisuals(step) {
+      const allReveal = els.boardBody.querySelectorAll(".reveal");
+      allReveal.forEach((el) => el.classList.remove("active-highlight"));
+
+      if (step.reveal) {
+        step.reveal.forEach((id) => {
+          els.boardBody.querySelectorAll(`[data-step="${id}"]`).forEach((el) => {
+            el.classList.add("shown");
+          });
+        });
+      }
+
+      if (step.highlight) {
+        step.highlight.forEach((id) => {
+          els.boardBody.querySelectorAll(`[data-step="${id}"]`).forEach((el) => {
+            el.classList.add("active-highlight");
+          });
+        });
+      }
+    }
+
+    function speakText(text, token, onComplete) {
+      const words = text.trim().split(/\s+/).length;
+      const estimatedMs = Math.max(1800, Math.round((words / (2.55 * state.rate)) * 1000) + 550);
+
+      if (state.muted || !("speechSynthesis" in window)) {
+        setVoiceStatus("speaking", state.muted ? "Muted" : "Narrating");
+        state.stepTimerId = setTimeout(() => {
+          if (token === state.runToken && state.isPlaying) onComplete();
+        }, estimatedMs);
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = state.rate;
+        utter.pitch = 1.0;
+        const chosen = state.voices.find((v) => v.voiceURI === state.selectedVoiceURI);
+        if (chosen) utter.voice = chosen;
+
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          if (state.stepTimerId) {
+            clearTimeout(state.stepTimerId);
+            state.stepTimerId = null;
+          }
+          if (token === state.runToken && state.isPlaying) {
+            state.stepTimerId = setTimeout(() => {
+              if (token === state.runToken && state.isPlaying) onComplete();
+            }, 420);
+          }
+        };
+
+        utter.onstart = () => {
+          if (token === state.runToken) setVoiceStatus("speaking", "Narrating");
+        };
+        utter.onend = done;
+        utter.onerror = done;
+
+        /* Safety watchdog in case browser speech engine stalls */
+        state.stepTimerId = setTimeout(done, estimatedMs + 6500);
+        setVoiceStatus("speaking", "Narrating");
+        window.speechSynthesis.speak(utter);
+      } catch (_err) {
+        state.stepTimerId = setTimeout(() => {
+          if (token === state.runToken && state.isPlaying) onComplete();
+        }, estimatedMs);
+      }
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function enterThinkPause(token) {
+      if (state.pauseDuration <= 0) {
+        advanceStep();
+        return;
+      }
+      state.isThinkingPause = true;
+      state.thinkRemaining = state.pauseDuration;
+      els.pauseClock.textContent = formatClock(state.thinkRemaining);
+      els.pauseBanner.classList.add("visible");
+      setVoiceStatus("thinking", "PAUSE · Your Turn");
+      updateChrome();
+      updateSubtitlesDisplay();
+
+      state.thinkTimerId = setInterval(() => {
+        if (token !== state.runToken) {
+          clearInterval(state.thinkTimerId);
+          state.thinkTimerId = null;
+          return;
+        }
+        state.thinkRemaining--;
+        els.pauseClock.textContent = formatClock(Math.max(0, state.thinkRemaining));
+        if (state.thinkRemaining <= 0) {
+          clearInterval(state.thinkTimerId);
+          state.thinkTimerId = null;
+          state.isThinkingPause = false;
+          els.pauseBanner.classList.remove("visible");
+          updateChrome();
+          advanceStep();
+        }
+      }, 1000);
+    }
+
+    function runCurrentStep() {
+      const slide = SLIDES[state.slideIdx];
+      const step = slide.steps[state.stepIdx];
+      if (!step) return;
+
+      const token = ++state.runToken;
+      state.currentCaption = step.speech;
+      applyStepVisuals(step);
+      updateChrome();
+      updateSubtitlesDisplay();
+
+      speakText(step.speech, token, () => {
+        if (token !== state.runToken || !state.isPlaying) return;
+        if (step.thinkPause && state.pauseDuration > 0) {
+          enterThinkPause(token);
+        } else {
+          advanceStep();
+        }
+      });
+    }
+
+    function advanceStep() {
+      const slide = SLIDES[state.slideIdx];
+      if (state.stepIdx + 1 < slide.steps.length) {
+        state.stepIdx++;
+        runCurrentStep();
+      } else if (state.slideIdx + 1 < SLIDES.length) {
+        const token = state.runToken;
+        state.stepTimerId = setTimeout(() => {
+          if (token !== state.runToken || !state.isPlaying) return;
+          renderSlide(state.slideIdx + 1);
+          state.stepIdx = 0;
+          runCurrentStep();
+        }, 700);
+      } else {
+        /* End of lecture video */
+        state.isPlaying = false;
+        setVoiceStatus("", "Lesson Complete");
+        updateChrome();
+      }
+    }
+
+    function startOrResume() {
+      els.startOverlay.classList.add("hidden");
+      if (state.isThinkingPause) {
+        clearTimersAndSpeech();
+        state.isPlaying = true;
+        advanceStep();
+        return;
+      }
+      if (!state.isPlaying) {
+        state.isPlaying = true;
+        if (state.stepIdx < 0) {
+          state.stepIdx = 0;
+          runCurrentStep();
+        } else if (state.slideIdx === SLIDES.length - 1 && state.stepIdx >= SLIDES[state.slideIdx].steps.length - 1) {
+          renderSlide(0);
+          state.stepIdx = 0;
+          runCurrentStep();
+        } else {
+          runCurrentStep();
+        }
+        updateChrome();
+      }
+    }
+
+    function pauseLecture() {
+      clearTimersAndSpeech();
+      state.isPlaying = false;
+      setVoiceStatus("thinking", "Paused");
+      updateChrome();
+    }
+
+    function jumpToSlide(idx, autoPlay = true) {
+      const clamped = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      clearTimersAndSpeech();
+      els.startOverlay.classList.add("hidden");
+      renderSlide(clamped);
+      if (autoPlay) {
+        state.isPlaying = true;
+        state.stepIdx = 0;
+        runCurrentStep();
+      } else {
+        state.isPlaying = false;
+        /* Reveal initial given state cleanly */
+        state.stepIdx = 0;
+        applyStepVisuals(SLIDES[clamped].steps[0]);
+        setVoiceStatus("", "Paused");
+        updateChrome();
+      }
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS
+       ========================================================================= */
+    els.startVideoBtn.addEventListener("click", () => {
+      els.startOverlay.classList.add("hidden");
+      jumpToSlide(0, true);
+    });
+
+    els.playPauseBtn.addEventListener("click", () => {
+      if (state.isThinkingPause) {
+        startOrResume();
+      } else if (state.isPlaying) {
+        pauseLecture();
+      } else {
+        startOrResume();
+      }
+    });
+
+    els.resumeThinkBtn.addEventListener("click", () => {
+      startOrResume();
+    });
+
+    els.prevSlideBtn.addEventListener("click", () => {
+      jumpToSlide(state.slideIdx - 1, state.isPlaying);
+    });
+
+    els.nextSlideBtn.addEventListener("click", () => {
+      jumpToSlide(state.slideIdx + 1, state.isPlaying);
+    });
+
+    els.replaySlideBtn.addEventListener("click", () => {
+      jumpToSlide(state.slideIdx, true);
+    });
+
+    els.slideSelect.addEventListener("change", (e) => {
+      jumpToSlide(Number(e.target.value), true);
+    });
+
+    els.progressTrack.addEventListener("click", (e) => {
+      const rect = els.progressTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
+      const targetSlide = Math.floor(ratio * SLIDES.length);
+      jumpToSlide(targetSlide, true);
+    });
+
+    /* Options Dropdown */
+    els.optionsBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = els.optionsPanel.classList.toggle("open");
+      els.optionsBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!els.optionsPanel.contains(e.target) && e.target !== els.optionsBtn) {
+        els.optionsPanel.classList.remove("open");
+        els.optionsBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    els.speedSelect.addEventListener("change", (e) => {
+      state.rate = Number(e.target.value);
+    });
+
+    els.pauseDurationSelect.addEventListener("change", (e) => {
+      state.pauseDuration = Number(e.target.value);
+    });
+
+    els.voiceSelect.addEventListener("change", (e) => {
+      state.selectedVoiceURI = e.target.value;
+    });
+
+    els.subtitlesBtn.addEventListener("click", () => {
+      state.showSubtitles = !state.showSubtitles;
+      updateSubtitlesDisplay();
+    });
+
+    els.subtitlesToggle.addEventListener("change", (e) => {
+      state.showSubtitles = e.target.checked;
+      updateSubtitlesDisplay();
+    });
+
+    els.muteToggle.addEventListener("change", (e) => {
+      state.muted = e.target.checked;
+      if (state.muted && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    });
+
+    els.fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        els.appShell.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    /* Keyboard Shortcuts */
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        els.playPauseBtn.click();
+      } else if (e.code === "ArrowRight") {
+        e.preventDefault();
+        els.nextSlideBtn.click();
+      } else if (e.code === "ArrowLeft") {
+        e.preventDefault();
+        els.prevSlideBtn.click();
+      }
+    });
+
+    /* Initial Render */
+    renderSlide(0);
+    applyStepVisuals(SLIDES[0].steps[0]);
+  </script>
+</body>
+</html>

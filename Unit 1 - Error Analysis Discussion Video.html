@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M090 Unit 1 Error Analysis Discussion Video</title>
+  <style>
+    :root {
+      --studio-bg: #0f172a;
+      --chrome-bg: #1e293b;
+      --chrome-border: #334155;
+      --board-bg: #fcfcfa;
+      --board-grid: rgba(148, 163, 184, 0.08);
+      --ink-main: #0f172a;
+      --ink-muted: #475569;
+      --ink-step: #1d4ed8;
+      --ink-answer: #0f766e;
+      --ink-cancel: #dc2626;
+      --spotlight: #fef08a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --pause-amber: #d97706;
+      --pause-bg: #fffbeb;
+      --pause-border: #f59e0b;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-math: "Cambria Math", "Cambria", "Times New Roman", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; width: 100%;
+      background: var(--studio-bg);
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .app-shell {
+      display: flex; flex-direction: column;
+      height: 100vh; width: 100vw;
+      padding: 6px 10px 8px; gap: 6px;
+    }
+
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--chrome-bg); border: 1px solid var(--chrome-border);
+      border-radius: 11px; padding: 6px 14px; flex-shrink: 0;
+    }
+    .title-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .err-tag {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: #ffffff; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 999px; flex-shrink: 0;
+    }
+    .video-title {
+      font-size: 0.95rem; font-weight: 700; color: #f8fafc;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .top-menus { display: flex; align-items: center; gap: 8px; flex-shrink: 0; position: relative; }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #0f172a; color: #e2e8f0; text-decoration: none;
+      border: 1px solid var(--chrome-border); border-radius: 8px;
+      padding: 5px 11px; font-size: 0.82rem; font-weight: 600;
+    }
+    .nav-pill:hover { border-color: #60a5fa; color: #ffffff; }
+
+    .menu-select {
+      background: #0f172a; color: #f1f5f9;
+      border: 1px solid var(--chrome-border); border-radius: 8px;
+      padding: 5px 10px; font-size: 0.82rem; font-family: var(--font-sans);
+      cursor: pointer; max-width: 300px;
+    }
+    .menu-select:hover { border-color: #60a5fa; }
+
+    .dropdown-wrap { position: relative; }
+    .dropdown-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #0f172a; color: #f1f5f9;
+      border: 1px solid var(--chrome-border); border-radius: 8px;
+      padding: 5px 11px; font-size: 0.82rem; font-family: var(--font-sans); cursor: pointer;
+    }
+    .dropdown-btn:hover { border-color: #60a5fa; }
+    .dropdown-panel {
+      display: none; position: absolute; right: 0; top: calc(100% + 8px);
+      width: 270px; background: #1e293b; border: 1px solid #475569;
+      border-radius: 10px; padding: 12px 14px;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.45);
+      z-index: 50; flex-direction: column; gap: 10px;
+    }
+    .dropdown-panel.open { display: flex; }
+    .opt-row { display: flex; flex-direction: column; gap: 4px; }
+    .opt-row label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; font-weight: 600; }
+    .opt-row select {
+      width: 100%; background: #0f172a; color: #f8fafc;
+      border: 1px solid #334155; border-radius: 6px; padding: 6px 8px; font-size: 0.82rem;
+    }
+    .opt-toggle { display: flex; align-items: center; justify-content: space-between; font-size: 0.83rem; color: #e2e8f0; cursor: pointer; }
+
+    /* Full-Screen Classroom Whiteboard */
+    .stage-wrapper { flex: 1; min-height: 0; display: flex; align-items: stretch; justify-content: center; }
+    .whiteboard {
+      width: 100%; height: 100%;
+      background-color: var(--board-bg);
+      background-image:
+        linear-gradient(to right, var(--board-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--board-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+      border: 2px solid rgba(255,255,255,0.14);
+      color: var(--ink-main);
+      position: relative;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+
+    .board-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px 30px;
+      border-bottom: 2px solid #e2e8f0;
+      background: rgba(255,255,255,0.92);
+      flex-shrink: 0;
+    }
+    .section-heading { font-size: clamp(1.05rem, 1.85vh, 1.32rem); font-weight: 800; color: #0f172a; }
+    .header-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .page-badge {
+      font-size: 0.84rem; font-weight: 800; color: #991b1b;
+      background: #fef2f2; border: 1.5px solid #fecaca;
+      padding: 3px 12px; border-radius: 999px; white-space: nowrap;
+    }
+    .voice-indicator {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.8rem; font-weight: 700; color: #475569;
+      padding: 3px 11px; border-radius: 999px; background: #f1f5f9; border: 1px solid #e2e8f0;
+    }
+    .voice-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .voice-indicator.speaking .voice-dot { background: #16a34a; box-shadow: 0 0 0 4px rgba(22,163,74,0.22); animation: pulseDot 1.2s ease-in-out infinite; }
+    .voice-indicator.thinking .voice-dot { background: #d97706; box-shadow: 0 0 0 4px rgba(217,119,6,0.25); }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.22); opacity: 0.7; } }
+
+    .board-body {
+      flex: 1; min-height: 0;
+      padding: 14px 36px 20px;
+      display: flex; flex-direction: column; justify-content: flex-start;
+      overflow-y: auto; position: relative;
+    }
+
+    /* Goal Slide */
+    .goal-layout {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      gap: 18px; max-width: 980px; margin: 0 auto; width: 100%;
+    }
+    .goal-kicker { font-size: 0.92rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #dc2626; }
+    .goal-title { font-size: clamp(1.9rem, 3.8vh, 2.7rem); font-weight: 900; color: #0f172a; line-height: 1.18; }
+    .goal-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: clamp(1.08rem, 1.95vh, 1.34rem); color: #1e293b; font-weight: 600; }
+    .goal-list li { display: flex; align-items: baseline; gap: 12px; padding: 9px 16px; background: #f8fafc; border-left: 4px solid #dc2626; border-radius: 7px; }
+    .goal-list .bullet { color: #dc2626; font-weight: 900; }
+    .affirmation-banner {
+      background: #ecfdf5; border: 1.5px solid #a7f3d0; color: #065f46;
+      padding: 11px 18px; border-radius: 10px;
+      font-size: clamp(1.0rem, 1.85vh, 1.2rem); font-weight: 700;
+    }
+
+    /* Classroom Discussion Error Analysis Layout */
+    .ea-layout {
+      flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0;
+    }
+    .ea-top {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; flex-shrink: 0;
+    }
+    .ea-title {
+      font-size: clamp(1.25rem, 2.35vh, 1.72rem);
+      font-weight: 900; color: #0f172a;
+      background: #fef2f2; border-left: 5px solid #dc2626;
+      padding: 6px 16px; border-radius: 8px;
+    }
+    .ea-ref {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.86rem; font-weight: 700; color: #713f12;
+      background: #fefce8; border: 1.5px solid #facc15;
+      padding: 4px 12px; border-radius: 999px;
+    }
+    .ea-ref.wb-only { background: #f1f5f9; border-color: #94a3b8; color: #1e293b; }
+    .ea-ref a {
+      background: #1e40af; color: #ffffff; text-decoration: none;
+      font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    }
+    .ea-ref a:hover { background: #1d4ed8; }
+
+    .prompt-strip {
+      font-size: clamp(1.2rem, 2.25vh, 1.62rem);
+      font-weight: 800; color: #0f172a;
+      background: #eff6ff; border: 1.5px solid #bfdbfe; border-left: 5px solid #2563eb;
+      border-radius: 8px; padding: 8px 16px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .prompt-strip .expr { font-family: var(--font-math); font-size: 1.15em; }
+
+    /* Two-Column Side-by-Side Comparison: Student Work (Left) vs Correct Solution (Right) */
+    .ea-columns {
+      flex: 1; min-height: 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) { .ea-columns { grid-template-columns: 1fr; } }
+
+    .ea-card {
+      border-radius: 12px; padding: 14px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      border: 2px solid #cbd5e1; background: #ffffff;
+    }
+    .ea-card.student-card { border-color: #fca5a5; background: #fffafa; }
+    .ea-card.correct-card { border-color: #86efac; background: #f8fffb; }
+
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 6px; border-bottom: 1.5px solid rgba(148,163,184,0.35);
+    }
+    .card-badge {
+      font-size: 0.82rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 3px 11px; border-radius: 999px; color: #ffffff;
+    }
+    .student-card .card-badge { background: #dc2626; }
+    .correct-card .card-badge { background: #0f766e; }
+    .card-sub { font-size: 0.84rem; font-weight: 700; color: #64748b; }
+
+    .work-stack {
+      display: flex; flex-direction: column; gap: 9px;
+      justify-content: center; flex: 1;
+    }
+
+    .student-line {
+      font-family: var(--font-math);
+      font-size: clamp(1.22rem, 2.35vh, 1.72rem);
+      color: #1e293b; padding: 5px 12px; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      width: fit-content; max-width: 100%;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+      border: 2px solid transparent;
+    }
+    .student-line.error-spotted {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+      font-weight: 700;
+    }
+    .err-pill {
+      display: none;
+      font-family: var(--font-sans); font-size: 0.68em; font-weight: 800;
+      background: #dc2626; color: #ffffff; padding: 2px 8px; border-radius: 999px;
+      letter-spacing: 0.03em; white-space: nowrap;
+    }
+    .student-line.error-spotted .err-pill { display: inline-block; }
+
+    .discuss-box {
+      background: #fffbeb; border: 1.5px solid #f59e0b; border-left: 5px solid #d97706;
+      border-radius: 9px; padding: 9px 14px;
+      font-size: clamp(0.95rem, 1.72vh, 1.16rem); color: #78350f; font-weight: 700;
+      line-height: 1.38;
+    }
+    .discuss-tag {
+      display: inline-block; background: #d97706; color: #ffffff;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 6px; margin-right: 7px;
+    }
+
+    .why-box {
+      background: #fef2f2; border: 1.5px solid #f87171; border-left: 5px solid #dc2626;
+      border-radius: 9px; padding: 9px 14px;
+      font-size: clamp(0.94rem, 1.68vh, 1.14rem); color: #7f1d1d; font-weight: 600;
+      line-height: 1.38;
+    }
+    .why-tag {
+      display: inline-block; background: #dc2626; color: #ffffff;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 6px; margin-right: 7px;
+    }
+
+    /* Prominent Show Correct Answer Gate inside Correct Solution Card */
+    .correct-gate {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      padding: 18px 16px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 2px dashed #10b981;
+      margin: auto 0;
+    }
+    .correct-gate.visible { display: flex; }
+    .correct-gate-note {
+      font-size: clamp(0.95rem, 1.72vh, 1.15rem);
+      font-weight: 700; color: #065f46; line-height: 1.35;
+    }
+    .show-ans-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #0f766e; color: #ffffff; border: none;
+      border-radius: 999px; padding: 12px 26px;
+      font-size: 1.04rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.3);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    .show-ans-btn:hover { background: #115e59; transform: translateY(-1px); }
+    .add-time-btn {
+      background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b;
+      border-radius: 7px; padding: 5px 10px; font-size: 0.82rem; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
+    }
+    .add-time-btn:hover { background: #fde68a; }
+
+    .takeaway-bar {
+      background: #ecfdf5; border: 1.5px solid #34d399; border-left: 5px solid #059669;
+      border-radius: 9px; padding: 9px 16px;
+      font-size: clamp(0.98rem, 1.78vh, 1.2rem); color: #065f46; font-weight: 800;
+      flex-shrink: 0;
+    }
+    .takeaway-tag {
+      display: inline-block; background: #059669; color: #ffffff;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 6px; margin-right: 8px;
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(7px);
+      transition: opacity 0.4s ease, transform 0.4s ease, background-color 0.3s ease;
+      pointer-events: none;
+    }
+    .reveal.shown { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .reveal.active-highlight { background-color: var(--spotlight); border-radius: 8px; }
+
+    .math-line {
+      font-family: var(--font-math);
+      font-size: clamp(1.22rem, 2.35vh, 1.74rem);
+      line-height: 1.28;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 4px 10px; width: fit-content; max-width: 100%;
+      color: var(--ink-step); flex-wrap: wrap;
+    }
+    .math-line.plain { color: var(--ink-step); padding-left: 10px; }
+    .math-line.final-answer { color: var(--ink-answer); font-weight: 800; margin-top: 2px; }
+    .answer-box {
+      border: 3px solid var(--ink-answer); border-radius: 9px; padding: 4px 14px;
+      background: #f0fdfa; color: var(--ink-answer); font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .eq-sign { width: 20px; text-align: center; font-weight: 700; flex-shrink: 0; }
+
+    /* Native Crisp Math Typography */
+    .expr { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .var { font-style: italic; font-family: var(--font-math); }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; line-height: 1.08; }
+    .frac .num { padding: 1px 5px 2px; border-bottom: 1.8px solid currentColor; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+    .frac .den { padding: 2px 5px 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+    .paren-wrap { display: inline-flex; align-items: center; }
+    .paren-tall { font-size: 1.55em; font-weight: 300; line-height: 0.9; transform: scaleY(1.12); display: inline-block; margin: 0 1px; }
+    .sup-tall { font-size: 0.62em; align-self: flex-start; position: relative; top: -0.22em; margin-left: 1px; line-height: 1; }
+    .pow { display: inline; white-space: nowrap; }
+    .pow sup, sup { font-size: 0.62em; line-height: 0; position: relative; top: -0.48em; vertical-align: baseline; margin-left: 1px; }
+    .subw { display: inline; white-space: nowrap; }
+    .subw sub, sub { font-size: 0.62em; line-height: 0; position: relative; bottom: -0.25em; vertical-align: baseline; }
+    .abs-wrap { display: inline-flex; align-items: center; gap: 2px; }
+    .abs-bar { font-weight: 400; transform: scaleY(1.1); display: inline-block; }
+    .rad-wrap { display: inline-flex; align-items: stretch; white-space: nowrap; }
+    .rad-idx { font-size: 0.55em; position: relative; top: -0.25em; margin-right: -2px; }
+    .rad-sym { font-size: 1.12em; line-height: 1.05; display: inline-flex; align-items: center; }
+    .rad-inner { border-top: 1.7px solid currentColor; padding: 1px 4px 0 3px; margin-top: 2px; display: inline-flex; align-items: center; gap: 3px; }
+    .dot { font-weight: 700; padding: 0 2px; }
+    .cancel { position: relative; display: inline-block; padding: 0 2px; }
+    .cancel::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 2.2px; background: var(--ink-cancel); transform: rotate(-32deg); }
+    .word-ans { font-family: var(--font-sans); font-size: 0.86em; font-weight: 800; }
+    .method-tag {
+      font-family: var(--font-sans); font-size: 0.68em; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* Optional Subtitles Strip (OFF by default) */
+    .subtitle-bar {
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+      width: min(920px, 92%); background: rgba(15, 23, 42, 0.92); color: #f8fafc;
+      padding: 9px 18px; border-radius: 10px;
+      font-size: 0.96rem; line-height: 1.4; text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      display: none; z-index: 12; pointer-events: none;
+    }
+    .subtitle-bar.visible { display: block; }
+
+    /* Classroom Discussion PAUSE Banner */
+    .pause-banner {
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+      width: min(680px, 92%);
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--pause-bg); border: 2px solid var(--pause-border);
+      border-radius: 12px; padding: 10px 18px;
+      box-shadow: 0 8px 22px rgba(217,119,6,0.22); z-index: 15;
+    }
+    .pause-banner.visible { display: flex; }
+    .pause-badge { background: var(--pause-amber); color: #ffffff; font-weight: 800; font-size: 0.84rem; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 6px; }
+    .pause-msg { font-size: 0.94rem; font-weight: 800; color: #78350f; }
+    .pause-clock { font-family: "Consolas", monospace; font-size: 1.24rem; font-weight: 800; color: #92400e; min-width: 54px; text-align: center; }
+    .resume-btn { background: var(--accent); color: #ffffff; border: none; border-radius: 8px; padding: 7px 14px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .resume-btn:hover { background: var(--accent-hover); }
+
+    /* Start Overlay */
+    .start-overlay {
+      position: absolute; inset: 0; background: rgba(252, 252, 250, 0.95);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; z-index: 20; text-align: center; padding: 32px;
+    }
+    .start-overlay.hidden { display: none; }
+    .start-sub { font-size: 1rem; font-weight: 800; color: #dc2626; text-transform: uppercase; letter-spacing: 0.08em; }
+    .start-title { font-size: clamp(1.8rem, 3.6vh, 2.55rem); font-weight: 900; color: #0f172a; line-height: 1.22; max-width: 860px; }
+    .start-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #dc2626; color: #ffffff; border: none; border-radius: 999px;
+      padding: 15px 36px; font-size: 1.12rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(220,38,38,0.32);
+    }
+    .start-btn:hover { background: #b91c1c; }
+
+    /* Bottom Controls */
+    .controls-bar {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--chrome-bg); border: 1px solid var(--chrome-border);
+      border-radius: 11px; padding: 6px 14px; flex-shrink: 0;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; }
+    .ctrl-btn {
+      background: #0f172a; color: #f1f5f9; border: 1px solid var(--chrome-border);
+      border-radius: 8px; padding: 6px 11px; font-size: 0.83rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .ctrl-btn:hover { border-color: #60a5fa; background: #172554; }
+    .ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; min-width: 100px; justify-content: center; }
+    .ctrl-btn.primary:hover { background: var(--accent-hover); }
+    .ctrl-btn.step-btn { background: #0f766e; border-color: #0d9488; color: #ffffff; }
+    .ctrl-btn.step-btn:hover { background: #115e59; }
+    .ctrl-btn.pause-active { background: var(--pause-amber); border-color: var(--pause-amber); color: #ffffff; }
+    .ctrl-btn.cc-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .progress-wrap { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 90px; }
+    .progress-track { flex: 1; height: 7px; background: #0f172a; border-radius: 999px; overflow: hidden; border: 1px solid #334155; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #dc2626, #f59e0b, #10b981); border-radius: 999px; transition: width 0.3s ease; }
+    .slide-counter { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="top-bar">
+      <div class="title-group">
+        <span class="err-tag">Error Analysis</span>
+        <span class="video-title">M090 Unit 1 Error Analysis Discussion Video</span>
+      </div>
+      <div class="top-menus">
+        <a class="nav-pill" href="Error%20Analysis%20Videos%20Hub.html">&#9776; All Units</a>
+        <select class="menu-select" id="slideSelect" aria-label="Jump to Error Topic"></select>
+        <div class="dropdown-wrap">
+          <button class="dropdown-btn" id="optionsBtn" type="button" aria-expanded="false">Options &#9662;</button>
+          <div class="dropdown-panel" id="optionsPanel">
+            <div class="opt-row">
+              <label for="speedSelect">Narration Speed</label>
+              <select id="speedSelect">
+                <option value="0.88">0.88x (Slower)</option>
+                <option value="0.98" selected>1.0x (Normal)</option>
+                <option value="1.12">1.15x (Faster)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="pauseDurationSelect">Class Discussion PAUSE</label>
+              <select id="pauseDurationSelect">
+                <option value="60">1 minute (60s)</option>
+                <option value="120" selected>2 minutes (120s)</option>
+                <option value="180">3 minutes (180s)</option>
+                <option value="0">Manual (Hold until clicked)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="voiceSelect">Lecturer Voice (Single Voice)</label>
+              <select id="voiceSelect"><option value="">Default System Voice</option></select>
+            </div>
+            <label class="opt-toggle">
+              <span>Show Subtitles (CC)</span>
+              <input type="checkbox" id="subtitlesToggle" />
+            </label>
+            <label class="opt-toggle">
+              <span>Mute Narration (Live Class)</span>
+              <input type="checkbox" id="muteToggle" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage-wrapper">
+      <section class="whiteboard" id="whiteboard" aria-live="polite">
+        <div class="board-header">
+          <div class="section-heading">Unit 1 Error Analysis — Classroom Discussion (Sections 1.0–1.9)</div>
+          <div class="header-meta">
+            <span class="page-badge" id="pageBadge">Unit 1 · 14 Discussions</span>
+            <span class="voice-indicator" id="voiceIndicator">
+              <span class="voice-dot"></span>
+              <span id="voiceStatusText">Ready</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="board-body" id="boardBody"></div>
+
+        <div class="subtitle-bar" id="subtitleBar"></div>
+
+        <div class="pause-banner" id="pauseBanner">
+          <span class="pause-badge">CLASS PAUSE</span>
+          <span class="pause-msg" id="pauseMsg">Discuss with a partner: Where is the error &amp; why?</span>
+          <span class="pause-clock" id="pauseClock">2:00</span>
+          <button class="add-time-btn" id="addTimeBtn" type="button">+1 min</button>
+          <button class="resume-btn" id="resumeThinkBtn" type="button">Reveal Error &#9654;</button>
+        </div>
+
+        <div class="start-overlay" id="startOverlay">
+          <div class="start-sub">M090 Spring 2027 &middot; Classroom Error Analysis Discussion</div>
+          <div class="start-title">M090 Unit 1 Error Analysis Discussion Video</div>
+          <button class="start-btn" id="startVideoBtn" type="button">&#9654; Start Discussion Video</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls-bar">
+      <div class="ctrl-group">
+        <button class="ctrl-btn primary" id="playPauseBtn" type="button">&#9654; Play</button>
+        <button class="ctrl-btn step-btn" id="nextStepBtn" type="button">Next Stage &#9654;|</button>
+        <button class="ctrl-btn" id="prevBtn" type="button">&#9664; Prev</button>
+        <button class="ctrl-btn" id="nextBtn" type="button">Next &#9654;</button>
+        <button class="ctrl-btn" id="replayBtn" type="button">&#8634; Replay</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 15</span>
+      </div>
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="subtitlesBtn" type="button" aria-pressed="false">CC Subtitles</button>
+        <button class="ctrl-btn" id="fullscreenBtn" type="button">&#9974; Full</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SLIDES = [{"menuLabel": "1. Classroom Discussion Guide", "badgeShort": "Unit 1 · 14 Classic Mistakes (Sections 1.0–1.9)", "html": "\n<div class=\"goal-layout\">\n  <div class=\"goal-kicker reveal\" data-step=\"0\">Classroom Discussion Guide &middot; Unit 1 · 14 Classic Mistakes (Sections 1.0–1.9)<\/div>\n  <h1 class=\"goal-title reveal\" data-step=\"0\">Unit 1 Error Analysis: Classroom Discussion Video<\/h1>\n  <ul class=\"goal-list\"><li class=\"reveal\" data-step=\"1\"><span class=\"bullet\">&#9656;<\/span><span>Stage 1: Inspect the Sample Student Work and discuss with a partner during CLASS PAUSE.<\/span><\/li><li class=\"reveal\" data-step=\"2\"><span class=\"bullet\">&#9656;<\/span><span>Stage 2: Spot the exact mistake and understand WHY it is such a common trap.<\/span><\/li><li class=\"reveal\" data-step=\"3\"><span class=\"bullet\">&#9656;<\/span><span>Stage 3: Walk through the correct step-by-step fix and lock in the Key Takeaway.<\/span><\/li><li class=\"reveal\" data-step=\"4\"><span class=\"bullet\">&#9656;<\/span><span>Covers Sections 1.0–1.9: Negatives & Exponents, PEMDAS, Zero, Substitution, Polynomials, LCDs, Equations & Inequalities.<\/span><\/li><\/ul>\n  <div class=\"affirmation-banner reveal\" data-step=\"5\">Making mistakes is how our brains grow—spotting errors together makes every student stronger!<\/div>\n<\/div>", "steps": [{"reveal": [0], "speech": "Hello everyone. Welcome to the Unit 1 Error Analysis Classroom Discussion Video."}, {"reveal": [1], "highlight": [1], "speech": "For each problem, we will first view a sample student solution containing a very common mistake, then pause so you can discuss with a partner where the error happened and why."}, {"reveal": [2], "highlight": [2], "speech": "Next, we will spotlight the exact erroneous step and unpack the misconception behind it."}, {"reveal": [3], "highlight": [3], "speech": "Then we will solve the problem correctly step by step and summarize a clear takeaway to remember on exams."}, {"reveal": [4], "highlight": [4], "speech": "This Unit 1 discussion covers 14 classic mistakes across Sections 1.0 through 1.9."}, {"reveal": [5], "highlight": [5], "speech": "Remember: making mistakes is a natural part of learning—spotting errors together builds lasting confidence. Let's begin!"}]}, {"menuLabel": "1. Sec. 1.0 — Negatives & Exponents", "badgeShort": "Sec. 1.0 · Error #1", "refSection": null, "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #1 (Sec. 1.0) &mdash; Negatives & Exponents<\/span>\n    <span class=\"ea-ref wb-only\">Workbook Packet Only &middot; Page 5 &middot; Written Practice 1.0 #1 & Page 17 #1–#2<\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Simplify &nbsp; &minus;<span class=\"pow\">4<sup>2<\/sup><\/span> &nbsp; and &nbsp; &minus;<span class=\"pow\">(&minus;4)<sup>2<\/sup><\/span><\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">&minus;<span class=\"pow\">4<sup>2<\/sup><\/span> = (&minus;4)(&minus;4) = 16<\/span><span class=\"err-pill\">&#10007; Sign Error<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">&minus;<span class=\"pow\">(&minus;4)<sup>2<\/sup><\/span> = (4)<sup>2<\/sup> = 16<\/span><span class=\"err-pill\">&#10007; Canceled Negative Signs Too Early<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>What is the exact base of the exponent 2 in each expression? Why can't we combine the two negative signs first?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Without parentheses, the exponent 2 applies ONLY to 4, not to the negative sign. And with parentheses, exponents always happen BEFORE the negative sign outside!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">&minus;<span class=\"pow\">4<sup>2<\/sup><\/span> = &minus;(4 <span class=\"dot\">&middot;<\/span> 4) = <span class=\"answer-box\">&minus;16<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">&minus;<span class=\"pow\">(&minus;4)<sup>2<\/sup><\/span> = &minus;(&minus;4)(&minus;4) = &minus;(16)<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\">&minus;<span class=\"pow\">(&minus;4)<sup>2<\/sup><\/span> = &minus;16<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Exponents apply ONLY to what sits immediately to their left—always evaluate the power before applying an outside negative sign.\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 1 from Section 1.0: look at the sample student work for negative 4 squared and negative of negative 4 squared. Discuss with a partner: what is the base of the exponent in each case?"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Both lines have a sign trap! Without parentheses, the exponent 2 applies only to 4—not the negative sign. With parentheses, you must square negative 4 FIRST before applying the outside negative sign."}, {"reveal": [2], "highlight": [2], "speech": "Correctly: negative 4 squared means the opposite of 4 times 4, which is negative 16."}, {"reveal": [3], "highlight": [3], "speech": "For negative of negative 4 squared, square negative 4 first to get positive 16, keeping the outside negative sign."}, {"reveal": [4], "highlight": [4], "speech": "That also equals negative 16!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: exponents only touch what is immediately to their left—always evaluate powers before an outside negative sign."}]}, {"menuLabel": "2. Sec. 1.0 — Order of Operations (Left-to-Right)", "badgeShort": "Sec. 1.0 · Error #2", "refSection": "1.0", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #2 (Sec. 1.0) &mdash; Order of Operations (Left-to-Right)<\/span>\n    <span class=\"ea-ref\">Section 1.0 &middot; Page 4 &middot; Board Work #13 <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%201.0%20-%20The%20Language%20of%20Algebra%20and%20Arithmetic%20Review%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Simplify &nbsp; 28 &divide; 4 <span class=\"dot\">&middot;<\/span> 7<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">28 &divide; 4 <span class=\"dot\">&middot;<\/span> 7 = 28 &divide; 28<\/span><span class=\"err-pill\">&#10007; Multiplied Before Dividing<\/span><\/div><div class=\"student-line\"><span class=\"expr\">= 1<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Does multiplication ALWAYS come before division in PEMDAS? Which operation should happen first here?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Students often read 'M' before 'D' in PEMDAS literally, forgetting that multiplication and division have EQUAL priority and must be done left to right!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">28 &divide; 4 <span class=\"dot\">&middot;<\/span> 7 = 7 <span class=\"dot\">&middot;<\/span> 7 &nbsp; (divide first, left to right)<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"eq-sign\">=<\/span><span class=\"answer-box\">49<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"4\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Multiplication &amp; Division tie in priority (just like Addition &amp; Subtraction)—always work strictly LEFT to RIGHT!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 2 from Section 1.0: simplify 28 divided by 4 times 7. The student multiplied 4 times 7 first to get 28 divided by 28 equals 1. Discuss: does multiplication always beat division?"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "The error is in the first line! In PEMDAS, M and D are on the exact same level—never jump ahead to multiply when division is on the left."}, {"reveal": [2], "highlight": [2], "speech": "Working left to right, divide 28 by 4 first to get 7, keeping times 7 intact."}, {"reveal": [3], "highlight": [3], "speech": "Now multiply 7 times 7 to get 49!"}, {"reveal": [4], "highlight": [4], "speech": "Key Takeaway: multiplication and division have equal priority—always work from left to right."}]}, {"menuLabel": "3. Sec. 1.0 — Fractions Involving Zero", "badgeShort": "Sec. 1.0 · Error #3", "refSection": "1.0", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #3 (Sec. 1.0) &mdash; Fractions Involving Zero<\/span>\n    <span class=\"ea-ref\">Section 1.0 &middot; Page 4 &middot; Board Work #11 & #12 <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%201.0%20-%20The%20Language%20of%20Algebra%20and%20Arithmetic%20Review%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Evaluate &nbsp; <span class=\"frac\"><span class=\"num\">0<\/span><span class=\"den\">5<\/span><\/span> &nbsp; and &nbsp; <span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">0<\/span><\/span><\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><span class=\"frac\"><span class=\"num\">0<\/span><span class=\"den\">5<\/span><\/span> = <span class=\"word-ans\">Undefined<\/span><\/span><span class=\"err-pill\">&#10007; Zero on Top is 0<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">0<\/span><\/span> = 0<\/span><span class=\"err-pill\">&#10007; Cannot Divide by 0<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Why is 0/5 equal to 0 while 5/0 is Undefined? Also, why shouldn't we write an '=' sign before 'Undefined'?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Students often memorize 'zero means undefined' without checking whether zero is in the numerator or denominator. Also, Undefined is not a number, so nothing can 'equal' it!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\"><span class=\"frac\"><span class=\"num\">0<\/span><span class=\"den\">5<\/span><\/span> = <span class=\"answer-box\">0<\/span> &nbsp; (0 / K = OK &rArr; 0)<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\"><span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">0<\/span><\/span> &rArr; <span class=\"word-ans\">Undefined<\/span> &nbsp; (N / 0 = NO)<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"4\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Memory check: 0 / K = OK (equals 0), but N / 0 = NO (Undefined)—and never place '=' before Undefined!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 3 from Section 1.0: compare 0 over 5 and 5 over 0. The student swapped both results! Discuss why 0 over 5 is 0 while 5 over 0 is Undefined."}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Both lines are backwards! Zero split among 5 people gives 0 each, whereas dividing 5 into 0 groups is impossible."}, {"reveal": [2], "highlight": [2], "speech": "Correctly, 0 divided by 5 equals 0."}, {"reveal": [3], "highlight": [3], "speech": "And 5 divided by 0 is Undefined—with an arrow or words, never an equals sign!"}, {"reveal": [4], "highlight": [4], "speech": "Key Takeaway: 0 over K is OK and equals 0; a number over 0 is NO and is Undefined."}]}, {"menuLabel": "4. Sec. 1.1 — Substitution Without Parentheses", "badgeShort": "Sec. 1.1 · Error #4", "refSection": "1.1", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #4 (Sec. 1.1) &mdash; Substitution Without Parentheses<\/span>\n    <span class=\"ea-ref\">Section 1.1 &middot; Page 7 &middot; Examples 1 & 2 <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%201.1%20-%20Evaluating%20and%20Translating%20Algebraic%20Expressions%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Evaluate &nbsp; &minus;<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> &nbsp; for &nbsp; <i class=\"var\">x<\/i> = &minus;2<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">&minus;<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> = &minus;&minus;<span class=\"pow\">2<sup>2<\/sup><\/span><\/span><span class=\"err-pill\">&#10007; Missing Parentheses<\/span><\/div><div class=\"student-line\"><span class=\"expr\">= +<span class=\"pow\">2<sup>2<\/sup><\/span> = 4<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Why did dropping parentheses turn a negative answer into a positive one? How does rewriting with parentheses fix it?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Without parentheses around negative 2, two negative signs sit side by side and tempt students to cancel them into a plus BEFORE squaring!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">&minus;<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> = &minus;<span class=\"pow\">(&minus;2)<sup>2<\/sup><\/span> &nbsp; (wrap <i class=\"var\">x<\/i> in parentheses)<\/span><\/div><div class=\"math-line reveal\" data-step=\"3\"><span class=\"eq-sign\">=<\/span><span class=\"expr\">&minus;(4) &nbsp; (square inside first)<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"eq-sign\">=<\/span><span class=\"answer-box\">&minus;4<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>ALWAYS replace every variable with parentheses ( ) before dropping in its number—especially negative numbers!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 4 from Section 1.1: evaluate negative x squared when x equals negative 2. The student wrote negative, negative 2 squared and turned the two negative signs into a plus to get 4. Discuss what went wrong!"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Dropping parentheses made the two negative signs look like they cancel before the exponent! Remember exponents happen before negation."}, {"reveal": [2], "highlight": [2], "speech": "Start by replacing x with negative 2 inside parentheses: negative of parentheses negative 2, squared."}, {"reveal": [3], "highlight": [3], "speech": "Square negative 2 first to get positive 4, keeping the outside negative sign."}, {"reveal": [4], "highlight": [4], "speech": "That gives negative 4!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: always use parentheses whenever substituting a number for a variable."}]}, {"menuLabel": "5. Sec. 1.1 — Translating 'Less Than'", "badgeShort": "Sec. 1.1 · Error #5", "refSection": "1.1", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #5 (Sec. 1.1) &mdash; Translating 'Less Than'<\/span>\n    <span class=\"ea-ref\">Section 1.1 &middot; Page 8 &middot; Translating to Algebra #1 <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%201.1%20-%20Evaluating%20and%20Translating%20Algebraic%20Expressions%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\"><span class=\"word-ans\">Translate: '3 less than 4 times a number'<\/span><\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">3 less than 4<i class=\"var\">x<\/i> &rarr; 3 &minus; 4<i class=\"var\">x<\/i><\/span><span class=\"err-pill\">&#10007; Reversed Order<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Test with a concrete number: what is '3 less than 10'? Is it 3 - 10 or 10 - 3?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Students translate word-for-word from left to right, forgetting that English 'less than' reverses the subtraction order (subtraction is NOT commutative!).\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">'4 times a number' &rarr; 4<i class=\"var\">x<\/i><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\">'3 less than 4<i class=\"var\">x<\/i>' &rarr; 4<i class=\"var\">x<\/i> &minus; 3<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"4\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>'A less than B' ALWAYS translates to B &minus; A. Test with a quick number like 10 whenever unsure!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 5 from Section 1.1: translate '3 less than 4 times a number'. The student wrote 3 minus 4 x. Discuss with a partner: what is 3 less than 10?"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Translating left to right reversed the subtraction! Three less than 10 is 7, which is 10 minus 3—not 3 minus 10."}, {"reveal": [2], "highlight": [2], "speech": "First write 4 times a number as 4 x."}, {"reveal": [3], "highlight": [3], "speech": "Subtract 3 FROM 4 x to get 4 x minus 3!"}, {"reveal": [4], "highlight": [4], "speech": "Key Takeaway: 'less than' reverses subtraction order—test with a simple number to be 100% sure."}]}, {"menuLabel": "6. Sec. 1.2 — Zero & Negative Exponents on Coefficients", "badgeShort": "Sec. 1.2 · Error #6", "refSection": "1.2", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #6 (Sec. 1.2) &mdash; Zero & Negative Exponents on Coefficients<\/span>\n    <span class=\"ea-ref\">Section 1.2 &middot; Pages 11 & 13 &middot; Examples 1C & 4B <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%201.2%20-%20Simplifying%20Monomial%20Expressions%20with%20Exponents%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Simplify &nbsp; 7<span class=\"pow\"><i class=\"var\">b<\/i><sup>0<\/sup><\/span> &nbsp; and &nbsp; 4<span class=\"pow\"><i class=\"var\">b<\/i><sup>&minus;2<\/sup><\/span><\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">7<span class=\"pow\"><i class=\"var\">b<\/i><sup>0<\/sup><\/span> = 1<\/span><span class=\"err-pill\">&#10007; 7 Does Not Have Exp. 0<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">4<span class=\"pow\"><i class=\"var\">b<\/i><sup>&minus;2<\/sup><\/span> = <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">4<span class=\"pow\"><i class=\"var\">b<\/i><sup>2<\/sup><\/span><\/span><\/span><\/span><span class=\"err-pill\">&#10007; 4 Has Exp. +1<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Which factor actually owns the exponent 0 or -2? What is the hidden exponent on the coefficients 7 and 4?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Without parentheses, the coefficient has an invisible exponent of +1! Only the base directly touching the exponent gets affected.\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">7<span class=\"pow\"><i class=\"var\">b<\/i><sup>0<\/sup><\/span> = <span class=\"pow\">7<sup>1<\/sup><\/span> <span class=\"dot\">&middot;<\/span> <span class=\"pow\"><i class=\"var\">b<\/i><sup>0<\/sup><\/span> = 7 <span class=\"dot\">&middot;<\/span> 1 = <span class=\"answer-box\">7<\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">4<span class=\"pow\"><i class=\"var\">b<\/i><sup>&minus;2<\/sup><\/span> = <span class=\"pow\">4<sup>1<\/sup><\/span> <span class=\"dot\">&middot;<\/span> <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\"><span class=\"pow\"><i class=\"var\">b<\/i><sup>2<\/sup><\/span><\/span><\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\">4<span class=\"pow\"><i class=\"var\">b<\/i><sup>&minus;2<\/sup><\/span> = <span class=\"frac\"><span class=\"num\">4<\/span><span class=\"den\"><span class=\"pow\"><i class=\"var\">b<\/i><sup>2<\/sup><\/span><\/span><\/span><\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Coefficients without parentheses carry an exponent of +1—leave them in the numerator!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 6 from Section 1.2: simplify 7 b to the 0 and 4 b to the negative 2. The student turned 7 b to the 0 into 1 and moved 4 to the denominator with b squared. Discuss: what is the hidden exponent on 7 and 4?"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Both coefficients have an invisible exponent of positive 1! Only b touches the 0 or negative 2 exponent."}, {"reveal": [2], "highlight": [2], "speech": "So 7 b to the 0 is 7 times 1, which equals 7."}, {"reveal": [3], "highlight": [3], "speech": "And 4 b to the negative 2 keeps 4 in the numerator and moves only b squared to the denominator."}, {"reveal": [4], "highlight": [4], "speech": "That gives 4 over b squared!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: a coefficient without parentheses has exponent +1 and stays put in the numerator."}]}, {"menuLabel": "7. Sec. 1.2 — Power Rule vs. Product Rule", "badgeShort": "Sec. 1.2 · Error #7", "refSection": "1.2", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #7 (Sec. 1.2) &mdash; Power Rule vs. Product Rule<\/span>\n    <span class=\"ea-ref\">Section 1.2 &middot; Pages 12 & 14 &middot; Examples 2C & 5B <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%201.2%20-%20Simplifying%20Monomial%20Expressions%20with%20Exponents%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Simplify &nbsp; <span class=\"pow\">(2<span class=\"pow\"><i class=\"var\">x<\/i><sup>3<\/sup><\/span>)<sup>3<\/sup><\/span> &nbsp; and &nbsp; (2<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span>)(3<span class=\"pow\"><i class=\"var\">x<\/i><sup>4<\/sup><\/span>)<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><span class=\"pow\">(2<span class=\"pow\"><i class=\"var\">x<\/i><sup>3<\/sup><\/span>)<sup>3<\/sup><\/span> = 6<span class=\"pow\"><i class=\"var\">x<\/i><sup>6<\/sup><\/span><\/span><span class=\"err-pill\">&#10007; Multiplied 2·3 & Added Exponents<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">(2<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span>)(3<span class=\"pow\"><i class=\"var\">x<\/i><sup>4<\/sup><\/span>) = 6<span class=\"pow\"><i class=\"var\">x<\/i><sup>8<\/sup><\/span><\/span><span class=\"err-pill\">&#10007; Multiplied Exponents<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>When do we ADD exponents vs. MULTIPLY exponents? And why is 2 cubed NOT 6?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Students mix up the Product Rule (add exponents) and Power Rule (multiply exponents)—and accidentally multiply the base 2 by the exponent 3 instead of raising 2 to the 3rd power!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\"><span class=\"pow\">(2<span class=\"pow\"><i class=\"var\">x<\/i><sup>3<\/sup><\/span>)<sup>3<\/sup><\/span> = <span class=\"pow\">2<sup>3<\/sup><\/span> <span class=\"dot\">&middot;<\/span> <span class=\"pow\"><i class=\"var\">x<\/i><sup>3 <span class=\"dot\">&middot;<\/span> 3<\/sup><\/span> = <span class=\"answer-box\">8<span class=\"pow\"><i class=\"var\">x<\/i><sup>9<\/sup><\/span><\/span><\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">(2<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span>)(3<span class=\"pow\"><i class=\"var\">x<\/i><sup>4<\/sup><\/span>) = (2 <span class=\"dot\">&middot;<\/span> 3) <span class=\"dot\">&middot;<\/span> <span class=\"pow\"><i class=\"var\">x<\/i><sup>2 + 4<\/sup><\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\">(2<span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span>)(3<span class=\"pow\"><i class=\"var\">x<\/i><sup>4<\/sup><\/span>) = 6<span class=\"pow\"><i class=\"var\">x<\/i><sup>6<\/sup><\/span><\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Expand when unsure! (2x³)³ = (2x³)(2x³)(2x³) = 8x⁹, and (2x²)(3x⁴) adds exponents to give 6x⁶.\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 7 from Section 1.2: compare parentheses 2 x cubed, cubed with 2 x squared times 3 x to the fourth. The student wrote 6 x to the 6 and 6 x to the 8. Discuss what rules got swapped!"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "The student mixed up both rules: they multiplied 2 times 3 instead of computing 2 cubed, added exponents on a power-to-a-power, and multiplied exponents on a product!"}, {"reveal": [2], "highlight": [2], "speech": "For 2 x cubed, cubed, cube 2 to get 8 and multiply 3 times 3 to get 8 x to the ninth."}, {"reveal": [3], "highlight": [3], "speech": "For 2 x squared times 3 x to the fourth, multiply 2 times 3 and ADD 2 plus 4."}, {"reveal": [4], "highlight": [4], "speech": "That gives 6 x to the sixth!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: when in doubt, write the factors out—expanding immediately shows whether to add or multiply."}]}, {"menuLabel": "8. Sec. 1.3 — Distributing a Minus Sign", "badgeShort": "Sec. 1.3 · Error #8", "refSection": "1.3", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #8 (Sec. 1.3) &mdash; Distributing a Minus Sign<\/span>\n    <span class=\"ea-ref\">Section 1.3 &middot; Pages 19–20 &middot; Examples 2B & 3A <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%201.3%20-%20Adding%20and%20Subtracting%20Polynomials%3B%20Distributive%20Property%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Simplify &nbsp; 7 &minus; 3(<i class=\"var\">x<\/i> &minus; 4)<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">7 &minus; 3(<i class=\"var\">x<\/i> &minus; 4) = 4(<i class=\"var\">x<\/i> &minus; 4)<\/span><span class=\"err-pill\">&#10007; Subtracted Before Multiplying<\/span><\/div><div class=\"student-line\"><span class=\"expr\">= 4<i class=\"var\">x<\/i> &minus; 16<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Why can't we compute 7 - 3 = 4 first? What happens to negative 3 times negative 4?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Because 7 minus 3 sits right next to each other, students instinctively subtract before multiplying—violating Order of Operations!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">7 &minus; 3(<i class=\"var\">x<\/i> &minus; 4) = 7 &minus; 3<i class=\"var\">x<\/i> + 12 &nbsp; (distribute &minus;3 first!)<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"eq-sign\">=<\/span><span class=\"answer-box\">19 &minus; 3<i class=\"var\">x<\/i><\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"4\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>NEVER subtract before distributing! Multiply the coefficient (with its sign!) into EVERY term inside parentheses first.\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 8 from Section 1.3: simplify 7 minus 3 times x minus 4. The student subtracted 7 minus 3 first to get 4 times x minus 4. Discuss why that breaks order of operations!"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "The 3 is attached to parentheses by multiplication, which must happen BEFORE subtraction!"}, {"reveal": [2], "highlight": [2], "speech": "Keep 7 alone and distribute negative 3 across x minus 4: 7 minus 3 x plus 12."}, {"reveal": [3], "highlight": [3], "speech": "Now combine 7 plus 12 to get 19 minus 3 x!"}, {"reveal": [4], "highlight": [4], "speech": "Key Takeaway: always distribute the multiplier with its sign before adding or subtracting outside numbers."}]}, {"menuLabel": "9. Sec. 1.4 — Squaring a Binomial ('Freshman's Dream')", "badgeShort": "Sec. 1.4 · Error #9", "refSection": "1.4", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #9 (Sec. 1.4) &mdash; Squaring a Binomial ('Freshman's Dream')<\/span>\n    <span class=\"ea-ref\">Section 1.4 &middot; Page 23 &middot; Example 1E <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%201.4%20-%20Multiplying%20Polynomials%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Simplify &nbsp; (<i class=\"var\">x<\/i> + 3)<sup>2<\/sup><\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><span class=\"pow\">(<i class=\"var\">x<\/i> + 3)<sup>2<\/sup><\/span> = <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> + <span class=\"pow\">3<sup>2<\/sup><\/span><\/span><span class=\"err-pill\">&#10007; Distributed Exponent Over +<\/span><\/div><div class=\"student-line\"><span class=\"expr\">= <span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> + 9<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Plug in x = 2 to check! Does (2 + 3)² equal 2² + 3²? Where did the missing piece go?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Exponents distribute over multiplication, NEVER over addition or subtraction! Dropping the repeated factor loses the two middle terms.\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\"><span class=\"pow\">(<i class=\"var\">x<\/i> + 3)<sup>2<\/sup><\/span> = (<i class=\"var\">x<\/i> + 3)(<i class=\"var\">x<\/i> + 3) &nbsp; (write the binomial twice!)<\/span><\/div><div class=\"math-line reveal\" data-step=\"3\"><span class=\"eq-sign\">=<\/span><span class=\"expr\"><span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> + 3<i class=\"var\">x<\/i> + 3<i class=\"var\">x<\/i> + 9<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"eq-sign\">=<\/span><span class=\"answer-box\"><span class=\"pow\"><i class=\"var\">x<\/i><sup>2<\/sup><\/span> + 6<i class=\"var\">x<\/i> + 9<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>NEVER distribute an exponent across + or &minus;. Always rewrite (a + b)² as (a + b)(a + b) and multiply every pair!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 9 from Section 1.4: simplify x plus 3, squared. The student wrote x squared plus 3 squared equals x squared plus 9. Discuss: test x equals 2—does 5 squared equal 4 plus 9?"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "No—25 does not equal 13! Exponents do NOT distribute across addition, so the middle term disappeared."}, {"reveal": [2], "highlight": [2], "speech": "Always rewrite x plus 3 squared as x plus 3 times x plus 3."}, {"reveal": [3], "highlight": [3], "speech": "Distribute all four pairs to get x squared plus 3 x plus 3 x plus 9."}, {"reveal": [4], "highlight": [4], "speech": "Combine the middle terms to get x squared plus 6 x plus 9!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: rewrite any squared binomial as two identical factors multiplied together."}]}, {"menuLabel": "10. Sec. 1.5 — Adding Rational Expressions & Finding LCD", "badgeShort": "Sec. 1.5 · Error #10", "refSection": "1.5", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #10 (Sec. 1.5) &mdash; Adding Rational Expressions & Finding LCD<\/span>\n    <span class=\"ea-ref\">Section 1.5 &middot; Page 28 &middot; Example 3A <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%201.5%20-%20Adding%20and%20Subtracting%20Rational%20Expressions%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Add &nbsp; <span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">12<i class=\"var\">n<\/i><\/span><\/span> + <span class=\"frac\"><span class=\"num\">11<\/span><span class=\"den\">36<\/span><\/span><\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">12<i class=\"var\">n<\/i><\/span><\/span> + <span class=\"frac\"><span class=\"num\">11<\/span><span class=\"den\">36<\/span><\/span> = <span class=\"frac\"><span class=\"num\">5 + 11<\/span><span class=\"den\">12<i class=\"var\">n<\/i> + 36<\/span><\/span><\/span><span class=\"err-pill\">&#10007; Added Denominators!<\/span><\/div><div class=\"student-line\"><span class=\"expr\">= <span class=\"frac\"><span class=\"num\">16<\/span><span class=\"den\">12<i class=\"var\">n<\/i> + 36<\/span><\/span><\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Why doesn't adding tops and adding bottoms work (think: is 1/2 + 1/2 equal to 2/4)? How do we find the LCD here?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Students confuse adding fractions with multiplying fractions. To add or subtract fractions, denominators must MATCH first via the LCD!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\"><span class=\"method-tag\">Find LCD<\/span> &nbsp; 12<i class=\"var\">n<\/i> = <span class=\"pow\">2<sup>2<\/sup><\/span><span class=\"dot\">&middot;<\/span>3<span class=\"dot\">&middot;<\/span><i class=\"var\">n<\/i>, &nbsp; 36 = <span class=\"pow\">2<sup>2<\/sup><\/span><span class=\"dot\">&middot;<\/span><span class=\"pow\">3<sup>2<\/sup><\/span> &rArr; LCD = <span class=\"pow\">2<sup>2<\/sup><\/span><span class=\"dot\">&middot;<\/span><span class=\"pow\">3<sup>2<\/sup><\/span><span class=\"dot\">&middot;<\/span><i class=\"var\">n<\/i> = 36<i class=\"var\">n<\/i><\/span><\/div><div class=\"math-line reveal\" data-step=\"3\"><span class=\"eq-sign\">=<\/span><span class=\"expr\"><span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">12<i class=\"var\">n<\/i><\/span><\/span><span class=\"paren-wrap\"><span class=\"paren-tall\">(<\/span><span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">3<\/span><\/span><span class=\"paren-tall\">)<\/span><\/span> + <span class=\"frac\"><span class=\"num\">11<\/span><span class=\"den\">36<\/span><\/span><span class=\"paren-wrap\"><span class=\"paren-tall\">(<\/span><span class=\"frac\"><span class=\"num\"><i class=\"var\">n<\/i><\/span><span class=\"den\"><i class=\"var\">n<\/i><\/span><\/span><span class=\"paren-tall\">)<\/span><\/span> = <span class=\"frac\"><span class=\"num\">15<\/span><span class=\"den\">36<i class=\"var\">n<\/i><\/span><\/span> + <span class=\"frac\"><span class=\"num\">11<i class=\"var\">n<\/i><\/span><span class=\"den\">36<i class=\"var\">n<\/i><\/span><\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"eq-sign\">=<\/span><span class=\"answer-box\"><span class=\"frac\"><span class=\"num\">15 + 11<i class=\"var\">n<\/i><\/span><span class=\"den\">36<i class=\"var\">n<\/i><\/span><\/span><\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>NEVER add denominators! Prime factor each denominator to find the LCD, build equivalent fractions, then combine numerators.\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 10 from Section 1.5: add 5 over 12 n plus 11 over 36. The student added tops together and bottoms together! Discuss why one half plus one half is not two fourths, and how to find the LCD."}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Adding denominators completely changes the fraction size—you must get a common denominator first!"}, {"reveal": [2], "highlight": [2], "speech": "Prime factor each denominator: 12 n is 2 squared times 3 times n, and 36 is 2 squared times 3 squared, so taking highest powers gives LCD 36 n."}, {"reveal": [3], "highlight": [3], "speech": "Multiply the first fraction by 3 over 3 and the second by n over n to get 15 over 36 n plus 11 n over 36 n."}, {"reveal": [4], "highlight": [4], "speech": "Combine the numerators over the shared LCD: 15 plus 11 n, all over 36 n!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: prime factor denominators to build the LCD—never add denominators together."}]}, {"menuLabel": "11. Sec. 1.6 — Zero Solution vs. No Solution", "badgeShort": "Sec. 1.6 · Error #11", "refSection": "1.6", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #11 (Sec. 1.6) &mdash; Zero Solution vs. No Solution<\/span>\n    <span class=\"ea-ref\">Section 1.6 &middot; Pages 31–32 &middot; Examples 2B & 2C <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%201.6%20-%20Solving%20Linear%20Equations%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Solve &nbsp; 9<i class=\"var\">x<\/i> + 10 = 10 &minus; 3<i class=\"var\">x<\/i><\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\"><span class=\"expr\">9<i class=\"var\">x<\/i> = &minus;3<i class=\"var\">x<\/i><\/span><\/div><div class=\"student-line\"><span class=\"expr\">12<i class=\"var\">x<\/i> = 0<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">&rArr; <span class=\"word-ans\">No solution<\/span><\/span><span class=\"err-pill\">&#10007; 0 IS a Valid Solution!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Wait—does 12x = 0 mean 'No solution'? Plug x = 0 into the original equation to check!\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Seeing 0 on one side makes students panic and think the equation broke! No solution ONLY happens when x disappears completely and leaves a false statement like 15 = 11.\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">12<i class=\"var\">x<\/i> = 0 &rArr; <span class=\"frac\"><span class=\"num\">12<i class=\"var\">x<\/i><\/span><span class=\"den\">12<\/span><\/span> = <span class=\"frac\"><span class=\"num\">0<\/span><span class=\"den\">12<\/span><\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\"><i class=\"var\">x<\/i> = 0 &nbsp; (Check: 9(0)+10 = 10&minus;3(0) &rArr; 10 = 10 &#10003;)<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"4\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>x = 0 is a real number and a valid solution! Only write 'No solution' when variables cancel out leaving a FALSE statement.\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 11 from Section 1.6: solve 9 x plus 10 equals 10 minus 3 x. The student reached 12 x equals 0 and wrote No solution. Discuss: does x equals 0 actually work in the original equation?"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Zero is a completely valid number! You still have x in 12 x equals 0—do not confuse x equals 0 with a contradiction like 15 equals 11."}, {"reveal": [2], "highlight": [2], "speech": "Divide both sides by 12: 0 divided by 12 equals 0."}, {"reveal": [3], "highlight": [3], "speech": "So x equals 0—and checking gives 10 equals 10!"}, {"reveal": [4], "highlight": [4], "speech": "Key Takeaway: zero is a legitimate solution; No solution only happens when variables vanish and leave a false statement."}]}, {"menuLabel": "12. Sec. 1.7 — Forgetting Non-Fraction Terms When Clearing Fractions", "badgeShort": "Sec. 1.7 · Error #12", "refSection": "1.7", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #12 (Sec. 1.7) &mdash; Forgetting Non-Fraction Terms When Clearing Fractions<\/span>\n    <span class=\"ea-ref\">Section 1.7 &middot; Page 35 &middot; Example 3B <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%201.7%20-%20Solving%20Linear%20Equations%20with%20Fractions%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Solve &nbsp; <span class=\"frac\"><span class=\"num\">4<i class=\"var\">x<\/i><\/span><span class=\"den\">9<\/span><\/span> = 2<i class=\"var\">x<\/i> + <span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">18<\/span><\/span><\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\">18<span class=\"paren-wrap\"><span class=\"paren-tall\">(<\/span><span class=\"frac\"><span class=\"num\">4<i class=\"var\">x<\/i><\/span><span class=\"den\">9<\/span><\/span><span class=\"paren-tall\">)<\/span><\/span> = 2<i class=\"var\">x<\/i> + 18<span class=\"paren-wrap\"><span class=\"paren-tall\">(<\/span><span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">18<\/span><\/span><span class=\"paren-tall\">)<\/span><\/span><\/span><span class=\"err-pill\">&#10007; Forgot to Multiply 2x by 18!<\/span><\/div><div class=\"student-line\"><span class=\"expr\">8<i class=\"var\">x<\/i> = 2<i class=\"var\">x<\/i> + 5 &rArr; <i class=\"var\">x<\/i> = <span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">6<\/span><\/span><\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Look closely at the middle term 2x. Why must multiplying by the LCD hit EVERY term on both sides?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Students multiply only the fractions by the LCD and skip whole-number or variable terms—breaking the balance of the equation!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\"><span class=\"method-tag\">Find LCD<\/span> &nbsp; 9 = <span class=\"pow\">3<sup>2<\/sup><\/span>, &nbsp; 18 = 2<span class=\"dot\">&middot;<\/span><span class=\"pow\">3<sup>2<\/sup><\/span> &rArr; LCD = 18<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\">18<span class=\"paren-wrap\"><span class=\"paren-tall\">(<\/span><span class=\"frac\"><span class=\"num\">4<i class=\"var\">x<\/i><\/span><span class=\"den\">9<\/span><\/span><span class=\"paren-tall\">)<\/span><\/span> = 18(2<i class=\"var\">x<\/i>) + 18<span class=\"paren-wrap\"><span class=\"paren-tall\">(<\/span><span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">18<\/span><\/span><span class=\"paren-tall\">)<\/span><\/span> &rArr; 8<i class=\"var\">x<\/i> = 36<i class=\"var\">x<\/i> + 5<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\">&minus;28<i class=\"var\">x<\/i> = 5 &rArr; <i class=\"var\">x<\/i> = &minus;<span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">28<\/span><\/span><\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Think of the equation as a balanced scale: multiply EVERY SINGLE TERM on both sides by the LCD—fractions AND non-fractions!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 12 from Section 1.7: solve 4 x over 9 equals 2 x plus 5 over 18. The student multiplied both fractions by 18, but left 2 x untouched! Discuss why that unbalances the equation."}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "Skipping 2 x broke the Golden Rule of Equations—multiplying the right side by 18 must distribute to BOTH 2 x and 5 eighteenths!"}, {"reveal": [2], "highlight": [2], "speech": "First confirm the LCD by prime factoring: 9 is 3 squared and 18 is 2 times 3 squared, so the LCD is 18."}, {"reveal": [3], "highlight": [3], "speech": "Multiply EVERY term by 18—including 2 x—to get 8 x equals 36 x plus 5."}, {"reveal": [4], "highlight": [4], "speech": "Subtract 36 x to get negative 28 x equals 5, giving x equals negative 5 over 28!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: when clearing fractions, multiply EVERY term on both sides by the LCD."}]}, {"menuLabel": "13. Sec. 1.8 — Canceling Terms vs. Factors in Formulas", "badgeShort": "Sec. 1.8 · Error #13", "refSection": "1.8", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #13 (Sec. 1.8) &mdash; Canceling Terms vs. Factors in Formulas<\/span>\n    <span class=\"ea-ref\">Section 1.8 &middot; Page 41 &middot; Examples 1B & 1C <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%201.8%20-%20Solving%20Formulas%20for%20a%20Specified%20Variable%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Solve &nbsp; <i class=\"var\">a<\/i><i class=\"var\">b<\/i> = <i class=\"var\">b<\/i><i class=\"var\">c<\/i> + 5 &nbsp; for &nbsp; <i class=\"var\">c<\/i><\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\"><span class=\"expr\"><i class=\"var\">a<\/i><i class=\"var\">b<\/i> &minus; 5 = <i class=\"var\">b<\/i><i class=\"var\">c<\/i> &rArr; <i class=\"var\">c<\/i> = <span class=\"frac\"><span class=\"num\"><i class=\"var\">a<\/i><i class=\"var\">b<\/i> &minus; 5<\/span><span class=\"den\"><i class=\"var\">b<\/i><\/span><\/span><\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><i class=\"var\">c<\/i> = <span class=\"frac\"><span class=\"num\"><i class=\"var\">a<\/i><span class=\"cancel\"><i class=\"var\">b<\/i><\/span> &minus; 5<\/span><span class=\"den\"><span class=\"cancel\"><i class=\"var\">b<\/i><\/span><\/span><\/span> = <i class=\"var\">a<\/i> &minus; 5<\/span><span class=\"err-pill\">&#10007; Illegal Canceling Over Minus!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>Test with numbers! Does (2·5 - 5)/5 equal 2 - 5? Why can't we cross out the b here?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>Students cancel b from only ONE term in the numerator, forgetting that dividing by b divides the ENTIRE numerator (both ab AND -5)!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\"><i class=\"var\">a<\/i><i class=\"var\">b<\/i> &minus; 5 = <i class=\"var\">b<\/i><i class=\"var\">c<\/i> &rArr; <span class=\"frac\"><span class=\"num\"><i class=\"var\">a<\/i><i class=\"var\">b<\/i> &minus; 5<\/span><span class=\"den\"><i class=\"var\">b<\/i><\/span><\/span> = <i class=\"var\">c<\/i><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\"><span class=\"answer-box\"><i class=\"var\">c<\/i> = <span class=\"frac\"><span class=\"num\"><i class=\"var\">a<\/i><i class=\"var\">b<\/i> &minus; 5<\/span><span class=\"den\"><i class=\"var\">b<\/i><\/span><\/span> &nbsp; (or <i class=\"var\">a<\/i> &minus; <span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\"><i class=\"var\">b<\/i><\/span><\/span>)<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"4\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>You can ONLY cancel common FACTORS of the entire numerator and denominator—NEVER cancel part of a sum or difference!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 13 from Section 1.8: solve a b equals b c plus 5 for c. After reaching a b minus 5 all over b, the student crossed out the b's to get a minus 5. Discuss: test a equals 2, b equals 5!"}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "With numbers, 10 minus 5 over 5 is 1, NOT negative 3! You cannot cancel across subtraction—the denominator b divides BOTH a b and negative 5."}, {"reveal": [2], "highlight": [2], "speech": "Stop right after dividing both sides by b: a b minus 5, all over b."}, {"reveal": [3], "highlight": [3], "speech": "Leave it as a single fraction c equals a b minus 5 over b, or split both terms as a minus 5 over b!"}, {"reveal": [4], "highlight": [4], "speech": "Key Takeaway: cancel factors only—never cancel individual terms separated by plus or minus."}]}, {"menuLabel": "14. Sec. 1.9 — Flipping Inequality Signs & Interval Notation", "badgeShort": "Sec. 1.9 · Error #14", "refSection": "1.9", "html": "\n<div class=\"ea-layout\">\n  <div class=\"ea-top reveal\" data-step=\"0\">\n    <span class=\"ea-title\">Error #14 (Sec. 1.9) &mdash; Flipping Inequality Signs & Interval Notation<\/span>\n    <span class=\"ea-ref\">Section 1.9 &middot; Page 46 &middot; Examples 2A & 2E <a href=\"../Lecture_Videos%20Spring%202027%20park/Section%201.9%20-%20Solving%20Linear%20Inequalities%20Video.html\" target=\"_blank\" rel=\"noopener\">Lecture Video &#8599;<\/a><\/span>\n  <\/div>\n  <div class=\"prompt-strip reveal\" data-step=\"0\">\n    <span>Problem:<\/span> <span class=\"expr\">Solve &nbsp; &minus;3 &minus; 5<i class=\"var\">x<\/i> &ge; 7 &nbsp; in interval notation<\/span>\n  <\/div>\n  <div class=\"ea-columns\">\n    <div class=\"ea-card student-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Sample Student Work<\/span>\n        <span class=\"card-sub\">Find the mistake &amp; explain why<\/span>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"student-line\"><span class=\"expr\">&minus;5<i class=\"var\">x<\/i> &ge; 10<\/span><\/div><div class=\"student-line\" data-errline=\"1\"><span class=\"expr\"><i class=\"var\">x<\/i> &ge; &minus;2 &rArr; [&minus;2, &infin;]<\/span><span class=\"err-pill\">&#10007; Didn't Flip & Bracket on ∞!<\/span><\/div><\/div>\n      <div class=\"discuss-box\">\n        <span class=\"discuss-tag\">Discuss<\/span>There are TWO mistakes on the last line! Can your group spot BOTH of them?\n      <\/div>\n      <div class=\"why-box reveal\" data-step=\"1\">\n        <span class=\"why-tag\">Why It Happened<\/span>1) Dividing both sides by a negative (-5) reverses the order of numbers, so &ge; MUST flip to &le;. 2) Infinity is not a number you can reach, so it ALWAYS takes a parenthesis, never a bracket!\n      <\/div>\n    <\/div>\n    <div class=\"ea-card correct-card reveal\" data-step=\"0\">\n      <div class=\"card-head\">\n        <span class=\"card-badge\">Correct Solution<\/span>\n        <span class=\"card-sub\">Step-by-step fix<\/span>\n      <\/div>\n      <div class=\"correct-gate\">\n        <div class=\"correct-gate-note\">Now that the error is spotted, take time to fix it yourself!<\/div>\n        <button class=\"show-ans-btn\" type=\"button\">&#10003; Show Correct Answer &#9654;<\/button>\n      <\/div>\n      <div class=\"work-stack\"><div class=\"math-line plain reveal\" data-step=\"2\"><span class=\"expr\">&minus;5<i class=\"var\">x<\/i> &ge; 10 &rArr; <span class=\"frac\"><span class=\"num\">&minus;5<i class=\"var\">x<\/i><\/span><span class=\"den\">&minus;5<\/span><\/span> &le; <span class=\"frac\"><span class=\"num\">10<\/span><span class=\"den\">&minus;5<\/span><\/span> &nbsp; (FLIP sign!)<\/span><\/div><div class=\"math-line plain reveal\" data-step=\"3\"><span class=\"expr\"><i class=\"var\">x<\/i> &le; &minus;2<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"4\"><span class=\"answer-box\">(&minus;&infin;, &minus;2]<\/span><\/div><\/div>\n    <\/div>\n  <\/div>\n  <div class=\"takeaway-bar reveal\" data-step=\"5\">\n    <span class=\"takeaway-tag\">Key Takeaway<\/span>Dividing/multiplying by a NEGATIVE flips the inequality sign—and &plusmn;&infin; ALWAYS uses parentheses ( )!\n  <\/div>\n<\/div>", "steps": [{"reveal": [0], "thinkPause": true, "speech": "Error 14 from Section 1.9: solve negative 3 minus 5 x is greater than or equal to 7. Look closely—there are TWO classic errors on the last line! Discuss with your group to catch both."}, {"reveal": [1], "highlight": [1], "spotError": true, "waitForAnswer": true, "speech": "First, dividing both sides by negative 5 must flip greater-than-or-equal to less-than-or-equal. Second, infinity never gets a bracket!"}, {"reveal": [2], "highlight": [2], "speech": "Dividing by negative 5 and flipping the sign gives x is less than or equal to 10 over negative 5."}, {"reveal": [3], "highlight": [3], "speech": "That simplifies to x is less than or equal to negative 2."}, {"reveal": [4], "highlight": [4], "speech": "In interval notation from left to right: parenthesis negative infinity to negative 2 bracket!"}, {"reveal": [5], "highlight": [5], "speech": "Key Takeaway: flip the inequality when multiplying or dividing by a negative, and always put parentheses on infinity."}]}];
+    const state = {
+      slideIdx: 0, stepIdx: -1, isPlaying: false, isThinkingPause: false,
+      thinkRemaining: 0, thinkTimerId: null, stepTimerId: null,
+      rate: 0.98, pauseDuration: 120, muted: false,
+      showSubtitles: false, currentCaption: "",
+      selectedVoiceURI: "", voices: [], runToken: 0
+    };
+
+    const els = {
+      boardBody: document.getElementById("boardBody"),
+      pageBadge: document.getElementById("pageBadge"),
+      voiceIndicator: document.getElementById("voiceIndicator"),
+      voiceStatusText: document.getElementById("voiceStatusText"),
+      pauseBanner: document.getElementById("pauseBanner"),
+      pauseMsg: document.getElementById("pauseMsg"),
+      pauseClock: document.getElementById("pauseClock"),
+      addTimeBtn: document.getElementById("addTimeBtn"),
+      resumeThinkBtn: document.getElementById("resumeThinkBtn"),
+      startOverlay: document.getElementById("startOverlay"),
+      startVideoBtn: document.getElementById("startVideoBtn"),
+      playPauseBtn: document.getElementById("playPauseBtn"),
+      nextStepBtn: document.getElementById("nextStepBtn"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      replayBtn: document.getElementById("replayBtn"),
+      fullscreenBtn: document.getElementById("fullscreenBtn"),
+      progressFill: document.getElementById("progressFill"),
+      slideCounter: document.getElementById("slideCounter"),
+      slideSelect: document.getElementById("slideSelect"),
+      optionsBtn: document.getElementById("optionsBtn"),
+      optionsPanel: document.getElementById("optionsPanel"),
+      speedSelect: document.getElementById("speedSelect"),
+      pauseDurationSelect: document.getElementById("pauseDurationSelect"),
+      voiceSelect: document.getElementById("voiceSelect"),
+      subtitlesToggle: document.getElementById("subtitlesToggle"),
+      subtitlesBtn: document.getElementById("subtitlesBtn"),
+      subtitleBar: document.getElementById("subtitleBar"),
+      muteToggle: document.getElementById("muteToggle"),
+      appShell: document.getElementById("appShell")
+    };
+
+    SLIDES.forEach((sl, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = sl.menuLabel;
+      els.slideSelect.appendChild(opt);
+    });
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      if (!all.length) return;
+      const english = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      state.voices = english.length ? english : all;
+      const prev = state.selectedVoiceURI;
+      els.voiceSelect.innerHTML = "";
+      state.voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = v.name + " (" + v.lang + ")";
+        els.voiceSelect.appendChild(opt);
+      });
+      if (prev && state.voices.some((v) => v.voiceURI === prev)) state.selectedVoiceURI = prev;
+      else {
+        const pref = state.voices.find((v) => /natural|aria|jenny|zira|samantha|google us english/i.test(v.name)) ||
+                     state.voices.find((v) => v.lang.toLowerCase() === "en-us") || state.voices[0];
+        state.selectedVoiceURI = pref ? pref.voiceURI : "";
+      }
+      els.voiceSelect.value = state.selectedVoiceURI;
+    }
+    if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+
+    function clearTimersAndSpeech() {
+      state.runToken++;
+      if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+      if (state.thinkTimerId) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; }
+      state.isThinkingPause = false;
+      els.pauseBanner.classList.remove("visible");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function setVoiceStatus(mode, text) {
+      els.voiceIndicator.classList.remove("speaking", "thinking");
+      if (mode) els.voiceIndicator.classList.add(mode);
+      els.voiceStatusText.textContent = text;
+    }
+
+    function updateSubtitles() {
+      els.subtitlesToggle.checked = state.showSubtitles;
+      els.subtitlesBtn.setAttribute("aria-pressed", String(state.showSubtitles));
+      els.subtitlesBtn.classList.toggle("cc-active", state.showSubtitles);
+      if (state.showSubtitles && state.currentCaption && !state.isThinkingPause) {
+        els.subtitleBar.textContent = state.currentCaption;
+        els.subtitleBar.classList.add("visible");
+      } else {
+        els.subtitleBar.classList.remove("visible");
+      }
+    }
+
+    function updateChrome() {
+      const sl = SLIDES[state.slideIdx];
+      els.pageBadge.textContent = sl.badgeShort;
+      els.slideSelect.value = String(state.slideIdx);
+      els.slideCounter.textContent = "Slide " + (state.slideIdx + 1) + " / " + SLIDES.length;
+      const fracDone = (state.slideIdx + Math.max(0, state.stepIdx + 1) / sl.steps.length) / SLIDES.length;
+      els.progressFill.style.width = Math.min(100, Math.round(fracDone * 100)) + "%";
+      if (state.isThinkingPause) {
+        els.playPauseBtn.textContent = "\u25B6 Resume";
+        els.playPauseBtn.classList.add("pause-active");
+      } else if (state.isPlaying) {
+        els.playPauseBtn.textContent = "\u23F8 PAUSE";
+        els.playPauseBtn.classList.remove("pause-active");
+      } else {
+        els.playPauseBtn.textContent = "\u25B6 Play";
+        els.playPauseBtn.classList.remove("pause-active");
+      }
+    }
+
+    function bindSlideButtons() {
+      const btn = els.boardBody.querySelector(".show-ans-btn");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const gate = els.boardBody.querySelector(".correct-gate");
+          if (gate) gate.classList.remove("visible");
+          clearTimersAndSpeech();
+          state.isPlaying = true;
+          advanceStep();
+        });
+      }
+    }
+
+    function renderSlide(idx) {
+      state.slideIdx = idx;
+      state.stepIdx = -1;
+      els.boardBody.innerHTML = SLIDES[idx].html;
+      els.boardBody.scrollTop = 0;
+      bindSlideButtons();
+      updateChrome();
+    }
+
+    function applyStepVisuals(step) {
+      els.boardBody.querySelectorAll(".reveal").forEach((el) => el.classList.remove("active-highlight"));
+      if (step.reveal) {
+        step.reveal.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("shown"));
+        });
+      }
+      if (step.highlight) {
+        step.highlight.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("active-highlight"));
+        });
+      }
+      if (step.spotError) {
+        els.boardBody.querySelectorAll('[data-errline="1"]').forEach((el) => el.classList.add("error-spotted"));
+      }
+      const gate = els.boardBody.querySelector(".correct-gate");
+      if (gate) {
+        gate.classList.toggle("visible", Boolean(step.waitForAnswer));
+      }
+    }
+
+    function speakText(text, token, onComplete) {
+      const words = text.trim().split(/\s+/).length;
+      const estimatedMs = Math.max(1700, Math.round((words / (2.6 * state.rate)) * 1000) + 500);
+      if (state.muted || !("speechSynthesis" in window)) {
+        setVoiceStatus("speaking", state.muted ? "Live Class (Muted)" : "Narrating");
+        state.stepTimerId = setTimeout(() => { if (token === state.runToken && state.isPlaying) onComplete(); }, estimatedMs);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = state.rate;
+        utter.pitch = 1.0;
+        const chosen = state.voices.find((v) => v.voiceURI === state.selectedVoiceURI);
+        if (chosen) utter.voice = chosen;
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+          if (token === state.runToken && state.isPlaying) {
+            state.stepTimerId = setTimeout(() => { if (token === state.runToken && state.isPlaying) onComplete(); }, 400);
+          }
+        };
+        utter.onstart = () => { if (token === state.runToken) setVoiceStatus("speaking", "Narrating"); };
+        utter.onend = done;
+        utter.onerror = done;
+        state.stepTimerId = setTimeout(done, estimatedMs + 6000);
+        setVoiceStatus("speaking", "Narrating");
+        window.speechSynthesis.speak(utter);
+      } catch (_e) {
+        state.stepTimerId = setTimeout(() => { if (token === state.runToken && state.isPlaying) onComplete(); }, estimatedMs);
+      }
+    }
+
+    function formatClock(sec) { return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }
+
+    function startPauseCountdown(token, isAnswerGate) {
+      if (state.thinkTimerId) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; }
+      state.thinkTimerId = setInterval(() => {
+        if (token !== state.runToken) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; return; }
+        state.thinkRemaining--;
+        els.pauseClock.textContent = formatClock(Math.max(0, state.thinkRemaining));
+        if (state.thinkRemaining <= 0) {
+          clearInterval(state.thinkTimerId); state.thinkTimerId = null;
+          if (isAnswerGate) {
+            /* Keep waiting so correct answer is NEVER revealed until button is clicked */
+            els.pauseClock.textContent = "Ready";
+            setVoiceStatus("thinking", "Click Show Correct Answer");
+          } else {
+            state.isThinkingPause = false;
+            els.pauseBanner.classList.remove("visible");
+            updateChrome();
+            advanceStep();
+          }
+        }
+      }, 1000);
+    }
+
+    function enterThinkPause(token, mode) {
+      state.isThinkingPause = true;
+      state.pauseMode = mode;
+      const isAnswerGate = (mode === "answer");
+      els.pauseMsg.textContent = isAnswerGate
+        ? "Error revealed! Try fixing it yourself—pause as needed."
+        : "Discuss with a partner: Where is the error & why?";
+      els.resumeThinkBtn.textContent = isAnswerGate
+        ? "\u2713 Show Correct Answer \u25B6"
+        : "Reveal Error \u25B6";
+      els.pauseBanner.classList.add("visible");
+      setVoiceStatus("thinking", isAnswerGate ? "PAUSE \u00B7 Click Show Answer" : "CLASS PAUSE");
+
+      if (state.pauseDuration <= 0) {
+        state.thinkRemaining = 0;
+        els.pauseClock.textContent = "Hold";
+        updateChrome();
+        updateSubtitles();
+        return;
+      }
+
+      state.thinkRemaining = state.pauseDuration;
+      els.pauseClock.textContent = formatClock(state.thinkRemaining);
+      updateChrome();
+      updateSubtitles();
+      startPauseCountdown(token, isAnswerGate);
+    }
+
+    function runStep() {
+      const sl = SLIDES[state.slideIdx];
+      const step = sl.steps[state.stepIdx];
+      if (!step) return;
+      const token = ++state.runToken;
+      state.currentCaption = step.speech;
+      applyStepVisuals(step);
+      updateChrome();
+      updateSubtitles();
+      speakText(step.speech, token, () => {
+        if (token !== state.runToken || !state.isPlaying) return;
+        if (step.waitForAnswer) enterThinkPause(token, "answer");
+        else if (step.thinkPause) enterThinkPause(token, "spot");
+        else advanceStep();
+      });
+    }
+
+    function advanceStep() {
+      const sl = SLIDES[state.slideIdx];
+      if (state.stepIdx + 1 < sl.steps.length) {
+        state.stepIdx++;
+        runStep();
+      } else if (state.slideIdx + 1 < SLIDES.length) {
+        renderSlide(state.slideIdx + 1);
+        state.stepIdx = 0;
+        runStep();
+      } else {
+        state.isPlaying = false;
+        setVoiceStatus("", "Discussion Complete");
+        updateChrome();
+      }
+    }
+
+    function manualNextStage() {
+      clearTimersAndSpeech();
+      els.startOverlay.classList.add("hidden");
+      state.isPlaying = false;
+      const sl = SLIDES[state.slideIdx];
+      if (state.stepIdx + 1 < sl.steps.length) {
+        state.stepIdx++;
+        const step = sl.steps[state.stepIdx];
+        state.currentCaption = step.speech;
+        applyStepVisuals(step);
+        setVoiceStatus("", "Stage " + (state.stepIdx + 1) + " / " + sl.steps.length);
+        updateChrome();
+        updateSubtitles();
+      } else if (state.slideIdx + 1 < SLIDES.length) {
+        jumpToSlide(state.slideIdx + 1, false);
+      }
+    }
+
+    function jumpToSlide(idx, autoPlay) {
+      clearTimersAndSpeech();
+      els.startOverlay.classList.add("hidden");
+      renderSlide(idx);
+      if (autoPlay) {
+        state.isPlaying = true;
+        state.stepIdx = 0;
+        runStep();
+      } else {
+        state.isPlaying = false;
+        state.stepIdx = 0;
+        const step = SLIDES[idx].steps[0];
+        state.currentCaption = step.speech;
+        applyStepVisuals(step);
+        setVoiceStatus("", "Ready");
+        updateChrome();
+        updateSubtitles();
+      }
+    }
+
+    function startOrResume() {
+      els.startOverlay.classList.add("hidden");
+      if (state.isThinkingPause) {
+        clearTimersAndSpeech();
+        state.isPlaying = true;
+        advanceStep();
+        return;
+      }
+      if (!state.isPlaying) {
+        state.isPlaying = true;
+        if (state.stepIdx < 0) state.stepIdx = 0;
+        runStep();
+      }
+    }
+
+    function pauseVideo() {
+      clearTimersAndSpeech();
+      state.isPlaying = false;
+      setVoiceStatus("thinking", "Paused");
+      updateChrome();
+    }
+
+    els.startVideoBtn.addEventListener("click", () => jumpToSlide(0, true));
+    els.playPauseBtn.addEventListener("click", () => {
+      if (state.isThinkingPause) startOrResume();
+      else if (state.isPlaying) pauseVideo();
+      else startOrResume();
+    });
+    els.nextStepBtn.addEventListener("click", manualNextStage);
+    els.addTimeBtn.addEventListener("click", () => {
+      if (!state.isThinkingPause) return;
+      state.thinkRemaining = Math.max(0, state.thinkRemaining) + 60;
+      els.pauseClock.textContent = formatClock(state.thinkRemaining);
+      if (!state.thinkTimerId) startPauseCountdown(state.runToken, state.pauseMode === "answer");
+    });
+    els.resumeThinkBtn.addEventListener("click", startOrResume);
+    els.prevBtn.addEventListener("click", () => jumpToSlide(Math.max(0, state.slideIdx - 1), state.isPlaying));
+    els.nextBtn.addEventListener("click", () => jumpToSlide(Math.min(SLIDES.length - 1, state.slideIdx + 1), state.isPlaying));
+    els.replayBtn.addEventListener("click", () => jumpToSlide(state.slideIdx, true));
+    els.slideSelect.addEventListener("change", (e) => jumpToSlide(Number(e.target.value), true));
+    els.optionsBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = els.optionsPanel.classList.toggle("open");
+      els.optionsBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!els.optionsPanel.contains(e.target) && e.target !== els.optionsBtn) {
+        els.optionsPanel.classList.remove("open");
+        els.optionsBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    els.speedSelect.addEventListener("change", (e) => { state.rate = Number(e.target.value); });
+    els.pauseDurationSelect.addEventListener("change", (e) => { state.pauseDuration = Number(e.target.value); });
+    els.voiceSelect.addEventListener("change", (e) => { state.selectedVoiceURI = e.target.value; });
+    els.subtitlesBtn.addEventListener("click", () => { state.showSubtitles = !state.showSubtitles; updateSubtitles(); });
+    els.subtitlesToggle.addEventListener("change", (e) => { state.showSubtitles = e.target.checked; updateSubtitles(); });
+    els.muteToggle.addEventListener("change", (e) => {
+      state.muted = e.target.checked;
+      if (state.muted && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+    els.fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) els.appShell.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+      if (e.code === "Space") { e.preventDefault(); els.playPauseBtn.click(); }
+      else if (e.code === "ArrowRight") els.nextStepBtn.click();
+      else if (e.code === "ArrowLeft") els.prevBtn.click();
+    });
+
+    renderSlide(0);
+    applyStepVisuals(SLIDES[0].steps[0]);
+  </script>
+</body>
+</html>

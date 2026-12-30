@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section 2.5 Function Notation Video</title>
+  <style>
+    :root {
+      --studio-bg: #0f172a;
+      --chrome-bg: #1e293b;
+      --chrome-border: #334155;
+      --board-bg: #fcfcfa;
+      --board-grid: rgba(148, 163, 184, 0.08);
+      --ink-main: #111827;
+      --ink-muted: #475569;
+      --ink-step: #1d4ed8;
+      --ink-answer: #0f766e;
+      --ink-cancel: #dc2626;
+      --spotlight: #fef08a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --pause-amber: #d97706;
+      --pause-bg: #fffbeb;
+      --pause-border: #f59e0b;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-math: "Cambria Math", "Cambria", "Times New Roman", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--studio-bg);
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      padding: 12px 18px 14px;
+      gap: 10px;
+    }
+
+    /* Compact Top Bar with Simple Dropdown Menus */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--chrome-bg);
+      border: 1px solid var(--chrome-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      flex-shrink: 0;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .video-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #bfdbfe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .top-menus {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .menu-select {
+      appearance: none;
+      background: #0f172a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 10px center;
+      color: #f1f5f9;
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 6px 30px 6px 11px;
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      max-width: 290px;
+    }
+
+    .menu-select:hover, .menu-select:focus { border-color: #60a5fa; outline: none; }
+
+    .dropdown-wrap { position: relative; }
+
+    .dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+
+    .dropdown-btn:hover { border-color: #60a5fa; }
+
+    .dropdown-panel {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 265px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      z-index: 50;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .dropdown-panel.open { display: flex; }
+
+    .opt-row { display: flex; flex-direction: column; gap: 4px; }
+    .opt-row label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .opt-row select {
+      width: 100%;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.83rem;
+    }
+    .opt-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      cursor: pointer;
+      padding-top: 2px;
+    }
+
+    /* One Continuous 16:9 Widescreen Stage */
+    .stage-wrapper {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .whiteboard {
+      width: 100%;
+      height: 100%;
+      max-width: calc((100vh - 134px) * 16 / 9);
+      max-height: calc((100vw - 36px) * 9 / 16);
+      aspect-ratio: 16 / 9;
+      background-color: var(--board-bg);
+      background-image:
+        linear-gradient(to right, var(--board-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--board-grid) 1px, transparent 1px);
+      background-size: 36px 36px;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--ink-main);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 30px 11px;
+      border-bottom: 2px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.78);
+      flex-shrink: 0;
+    }
+
+    .board-section-label {
+      font-size: clamp(0.92rem, 1.3vw, 1.16rem);
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .board-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .board-page-tag {
+      font-size: clamp(0.78rem, 1.0vw, 0.92rem);
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .voice-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
+    .voice-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .voice-indicator.speaking .voice-dot {
+      background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.22);
+      animation: pulseDot 1.2s ease-in-out infinite;
+    }
+    .voice-indicator.thinking .voice-dot {
+      background: #d97706;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.25);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.7; }
+    }
+
+    .board-body {
+      flex: 1;
+      min-height: 0;
+      padding: 18px 40px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Gradual Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.42s ease, transform 0.42s ease, background-color 0.32s ease;
+      pointer-events: none;
+    }
+    .reveal.shown { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .reveal.active-highlight { background-color: var(--spotlight); border-radius: 8px; }
+    svg .reveal { transform: none; transition: opacity 0.42s ease; }
+
+    /* Goal Slide */
+    .goal-layout { margin: auto 0; display: flex; flex-direction: column; gap: 18px; max-width: 90%; }
+    .goal-heading { font-size: clamp(1.5rem, 2.55vw, 2.2rem); font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .goal-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-left: 6px solid #2563eb;
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .goal-card-title {
+      font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1d4ed8;
+    }
+    .goal-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: clamp(1rem, 1.48vw, 1.28rem); color: #1e293b; }
+    .goal-list li { padding: 4px 8px; display: flex; align-items: baseline; gap: 10px; }
+    .goal-bullet { color: #2563eb; font-weight: 800; }
+    .affirmation-strip {
+      align-self: flex-start;
+      padding: 10px 18px;
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 10px;
+      color: #065f46;
+      font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+      font-weight: 600;
+    }
+
+    /* Concept / Rule Box Slide */
+    .concept-layout { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .terms-title { font-size: clamp(1.12rem, 1.55vw, 1.38rem); font-weight: 800; color: #0f172a; }
+    .concept-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .concept-row {
+      padding: 5px 10px;
+      font-size: clamp(0.9rem, 1.28vw, 1.12rem);
+      line-height: 1.4;
+      color: #1e293b;
+      border-left: 3px solid transparent;
+    }
+    .concept-row.active-highlight { border-left-color: #2563eb; }
+    .term-name { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; color: #0f172a; }
+
+    /* One Problem = One Slide */
+    .problem-layout { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; min-height: 0; }
+    .problem-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+    .problem-badge { font-size: clamp(0.94rem, 1.28vw, 1.14rem); font-weight: 800; color: #1e293b; }
+    .problem-concept { font-size: clamp(0.82rem, 1.02vw, 0.94rem); font-weight: 600; color: #475569; white-space: nowrap; }
+    .problem-prompt {
+      font-size: clamp(0.92rem, 1.22vw, 1.08rem);
+      color: #1e293b;
+      line-height: 1.4;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+      padding: 7px 14px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .split-work {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .math-work-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: clamp(20px, 5vw, 72px);
+      gap: clamp(8px, 1.5vh, 16px);
+      min-width: 0;
+    }
+
+    .math-work-area.side-left {
+      padding-left: clamp(10px, 2vw, 28px);
+    }
+
+    .math-work-area.compact-steps {
+      gap: clamp(4px, 0.85vh, 10px);
+    }
+
+    .math-line {
+      font-family: var(--font-math);
+      font-size: clamp(1.38rem, 2.3vw, 2.08rem);
+      line-height: 1.25;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 3px 12px;
+      width: fit-content;
+      max-width: 100%;
+      color: var(--ink-step);
+    }
+
+    .math-work-area.compact-steps .math-line {
+      font-size: clamp(1.08rem, 1.78vw, 1.62rem);
+      padding: 2px 10px;
+    }
+
+    .math-line.given { color: var(--ink-main); padding-left: 40px; }
+    .math-line.final-answer { color: var(--ink-answer); font-weight: 700; }
+    .math-line.final-answer .answer-box {
+      border: 2.5px solid var(--ink-answer);
+      border-radius: 8px;
+      padding: 3px 12px;
+      background: #f0fdfa;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .eq-sign { width: 22px; text-align: center; font-weight: 600; flex-shrink: 0; }
+    .side-visual {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-width: 44%;
+    }
+    .math-svg { max-width: 100%; height: auto; display: block; }
+
+    /* Tables */
+    .math-table {
+      border-collapse: collapse;
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: clamp(0.84rem, 1.12vw, 1.0rem);
+      border: 1.5px solid #94a3b8;
+    }
+    .math-table th, .math-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      text-align: left;
+      color: #0f172a;
+    }
+    .math-table th { background: #eff6ff; font-weight: 700; }
+    .math-table td.math-cell { font-family: var(--font-math); font-size: 1.12em; color: var(--ink-step); }
+
+    /* Native Crisp Math Typography (100% Offline, Proper Exponents & Radicals) */
+    .expr { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+    .var { font-style: italic; font-family: var(--font-math); }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+    }
+    .frac .num {
+      padding: 2px 6px 2px;
+      border-bottom: 2px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .frac .den {
+      padding: 2px 6px 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .frac.complex > .num { padding-bottom: 5px; border-bottom-width: 2.5px; }
+    .frac.complex > .den { padding-top: 5px; }
+    .frac.complex .frac { font-size: 0.78em; }
+
+    .paren-wrap { display: inline-flex; align-items: center; }
+    .paren-tall {
+      font-size: 1.62em;
+      font-weight: 300;
+      line-height: 0.9;
+      transform: scaleY(1.14);
+      display: inline-block;
+      margin: 0 1px;
+    }
+    .sup-tall {
+      font-size: 0.62em;
+      align-self: flex-start;
+      position: relative;
+      top: -0.22em;
+      margin-left: 2px;
+      line-height: 1;
+    }
+
+    .pow { display: inline; white-space: nowrap; }
+    .pow sup, sup {
+      font-size: 0.62em;
+      line-height: 0;
+      position: relative;
+      top: -0.48em;
+      vertical-align: baseline;
+      margin-left: 1px;
+    }
+    .subw { display: inline; white-space: nowrap; }
+    .subw sub, sub {
+      font-size: 0.62em;
+      line-height: 0;
+      position: relative;
+      bottom: -0.25em;
+      vertical-align: baseline;
+    }
+
+    .abs-wrap { display: inline-flex; align-items: center; gap: 2px; }
+    .abs-bar { font-weight: 400; transform: scaleY(1.12); display: inline-block; padding: 0 1px; }
+
+    .rad-wrap { display: inline-flex; align-items: stretch; white-space: nowrap; }
+    .rad-idx { font-size: 0.55em; position: relative; top: -0.25em; margin-right: -3px; }
+    .rad-sym { font-size: 1.12em; line-height: 1.05; display: inline-flex; align-items: center; }
+    .rad-inner {
+      border-top: 1.8px solid currentColor;
+      padding: 1px 4px 0 3px;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .dot { font-weight: 700; padding: 0 2px; }
+    .cancel { position: relative; display: inline-block; padding: 0 2px; }
+    .cancel::after {
+      content: "";
+      position: absolute;
+      left: -2px; right: -2px; top: 50%;
+      height: 2.4px;
+      background: var(--ink-cancel);
+      transform: rotate(-32deg);
+    }
+
+    .u1 { border-bottom: 2.5px solid #2563eb; padding-bottom: 1px; }
+    .u2 { border-bottom: 3px double #ea580c; padding-bottom: 1px; }
+    .u3 { text-decoration: underline wavy #0f766e; text-underline-offset: 4px; }
+
+    .word-ans { font-family: var(--font-sans); font-size: 0.85em; font-weight: 700; letter-spacing: 0.01em; }
+
+    /* Optional Closed Captions / Subtitles Strip (OFF by default) */
+    .subtitle-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      max-width: 78%;
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: clamp(0.84rem, 1.12vw, 1.0rem);
+      line-height: 1.38;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      display: none;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .subtitle-bar.visible { display: block; }
+    .ctrl-btn.cc-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    /* Inline Continuous-Screen PAUSE Banner */
+    .pause-banner {
+      position: absolute;
+      right: 26px;
+      bottom: 18px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: var(--pause-bg);
+      border: 2px solid var(--pause-border);
+      border-radius: 12px;
+      padding: 9px 15px;
+      box-shadow: 0 8px 22px rgba(217, 119, 6, 0.16);
+      z-index: 15;
+    }
+    .pause-banner.visible { display: flex; }
+    .pause-badge {
+      background: var(--pause-amber);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .pause-clock {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #92400e;
+      min-width: 50px;
+      text-align: center;
+    }
+    .resume-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .resume-btn:hover { background: var(--accent-hover); }
+
+    /* Start Overlay inside the same continuous whiteboard */
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(252, 252, 250, 0.93);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 20;
+      text-align: center;
+      padding: 32px;
+    }
+    .start-overlay.hidden { display: none; }
+    .start-title { font-size: clamp(1.3rem, 2.2vw, 1.95rem); font-weight: 800; color: #0f172a; max-width: 780px; }
+    .start-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 32px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .start-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    /* Bottom Playback Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--chrome-bg);
+      border: 1px solid var(--chrome-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      flex-shrink: 0;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; }
+    .ctrl-btn {
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { border-color: #60a5fa; background: #172554; }
+    .ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; min-width: 104px; justify-content: center; }
+    .ctrl-btn.primary:hover { background: var(--accent-hover); }
+    .ctrl-btn.pause-active { background: var(--pause-amber); border-color: var(--pause-amber); color: #ffffff; }
+
+    .progress-wrap { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 120px; }
+    .progress-track {
+      flex: 1; height: 8px; background: #0f172a; border-radius: 999px;
+      overflow: hidden; cursor: pointer; border: 1px solid #334155;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #14b8a6);
+      border-radius: 999px; transition: width 0.3s ease;
+    }
+    .slide-counter { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; white-space: nowrap; min-width: 82px; text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="top-bar">
+      <div class="title-group">
+        <span class="video-title">Section 2.5 Function Notation Video</span>
+        <span class="page-pill" id="topPagePill">Pages 87–89</span>
+      </div>
+
+      <div class="top-menus">
+        <select class="menu-select" id="slideSelect" aria-label="Jump to topic or problem"></select>
+
+        <div class="dropdown-wrap">
+          <button class="dropdown-btn" id="optionsBtn" type="button" aria-expanded="false">Options &#9662;</button>
+          <div class="dropdown-panel" id="optionsPanel">
+            <div class="opt-row">
+              <label for="speedSelect">Narration Speed</label>
+              <select id="speedSelect">
+                <option value="0.85">0.85x (Slower)</option>
+                <option value="0.96" selected>1.0x (Normal)</option>
+                <option value="1.12">1.15x (Faster)</option>
+                <option value="1.25">1.25x (Quick)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="pauseDurationSelect">Think-Time PAUSE</label>
+              <select id="pauseDurationSelect">
+                <option value="60" selected>1 minute (60s)</option>
+                <option value="120">2 minutes (120s)</option>
+                <option value="0">Off (No auto-pause)</option>
+              </select>
+            </div>
+            <div class="opt-row">
+              <label for="voiceSelect">Lecturer Voice (Single Voice)</label>
+              <select id="voiceSelect"><option value="">Default System Voice</option></select>
+            </div>
+            <label class="opt-toggle">
+              <span>Show Subtitles (CC)</span>
+              <input type="checkbox" id="subtitlesToggle" />
+            </label>
+            <label class="opt-toggle">
+              <span>Mute Narration</span>
+              <input type="checkbox" id="muteToggle" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage-wrapper">
+      <section class="whiteboard" id="whiteboard" aria-live="polite">
+        <div class="board-header">
+          <div class="board-section-label">Section 2.5 Function Notation</div>
+          <div class="board-meta">
+            <span class="board-page-tag" id="boardPageTag">Course Packet &middot; Pages 87–89</span>
+            <span class="voice-indicator" id="voiceIndicator">
+              <span class="voice-dot"></span>
+              <span id="voiceStatusText">Ready</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="board-body" id="boardBody"></div>
+
+        <div class="subtitle-bar" id="subtitleBar"></div>
+
+        <div class="pause-banner" id="pauseBanner">
+          <span class="pause-badge">PAUSE</span>
+          <span style="font-size:0.86rem;font-weight:600;color:#78350f;">Try it yourself</span>
+          <span class="pause-clock" id="pauseClock">1:00</span>
+          <button class="resume-btn" id="resumeThinkBtn" type="button">Resume Solution &#9654;</button>
+        </div>
+
+        <div class="start-overlay" id="startOverlay">
+          <div class="start-title">Section 2.5 Function Notation Video</div>
+          <button class="start-btn" id="startVideoBtn" type="button">&#9654; Play Lecture Video</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls-bar">
+      <div class="ctrl-group">
+        <button class="ctrl-btn primary" id="playPauseBtn" type="button">&#9654; Play</button>
+        <button class="ctrl-btn" id="prevSlideBtn" type="button" title="Previous Slide">&#9198; Prev</button>
+        <button class="ctrl-btn" id="nextSlideBtn" type="button" title="Next Slide">Next &#9197;</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track" id="progressTrack" title="Click to jump across slides">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="slide-counter" id="slideCounter">Slide 1 / 12</span>
+      </div>
+
+      <div class="ctrl-group">
+        <button class="ctrl-btn" id="subtitlesBtn" type="button" aria-pressed="false" title="Toggle Subtitles (CC)">CC Subtitles</button>
+        <button class="ctrl-btn" id="replaySlideBtn" type="button" title="Replay Current Slide">&#8634; Replay</button>
+        <button class="ctrl-btn" id="fullscreenBtn" type="button" title="Toggle Fullscreen">&#9974; Full Screen</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SLIDES = [{"menuLabel": "1. Topic Goal (Pages 87–89)", "pageLabel": "Course Packet · Pages 87–89", "pageShort": "Pages 87–89", "html": "\n      <div class=\"goal-layout\">\n        <div class=\"goal-heading reveal\" data-step=\"0\">Section 2.5 Function Notation<\/div>\n        <div class=\"goal-card reveal\" data-step=\"1\">\n          <div class=\"goal-card-title\">Topic Goal<\/div>\n          <ul class=\"goal-list\"><li class=\"reveal\" data-step=\"1\"><span class=\"goal-bullet\">&bull;<\/span><span>Understand and evaluate functions using f(x) notation (Pages 87–88)<\/span><\/li><li class=\"reveal\" data-step=\"2\"><span class=\"goal-bullet\">&bull;<\/span><span>Solve f(x) = k for the input x (Page 88)<\/span><\/li><li class=\"reveal\" data-step=\"3\"><span class=\"goal-bullet\">&bull;<\/span><span>Evaluate and solve functions from a graph (Page 89)<\/span><\/li><\/ul>\n        <\/div>\n        <div class=\"affirmation-strip reveal\" data-step=\"4\">New notation can feel strange at first, and soon it will feel second nature.<\/div>\n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Hello everyone. Welcome to Section 2.5: Function Notation."}, {"reveal": [1], "highlight": [1], "speech": "Please open your course packet to page 87. First, we will learn function notation and evaluate functions for numerical and algebraic inputs."}, {"reveal": [2], "highlight": [2], "speech": "Second, on page 88, we will solve for the input x when given an output value."}, {"reveal": [3], "highlight": [3], "speech": "Then on page 89, we will read function values, intercepts, domain, and range from a graph."}, {"reveal": [4], "speech": "Remember, new notation can feel strange at first, and soon it will feel second nature."}]}, {"menuLabel": "2. Function Notation (Page 87)", "pageLabel": "Course Packet · Page 87", "pageShort": "Page 87", "html": "\n      <div class=\"concept-layout\">\n        <div class=\"terms-title reveal\" data-step=\"0\">Function Notation<\/div>\n        <div class=\"concept-card reveal\" data-step=\"0\">\n          <div class=\"concept-row reveal\" data-step=\"1\"><span class=\"term-name\">Ordered Pairs<\/span>: (<i class=\"var\">x<\/i>, <i class=\"var\">y<\/i>) is written as (<i class=\"var\">x<\/i>, <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>)) where <i class=\"var\">y<\/i> = <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>).<\/div><div class=\"concept-row reveal\" data-step=\"2\"><span class=\"term-name\">Meaning<\/span>: <b><i class=\"var\">f<\/i><\/b> = name of function &nbsp;|&nbsp; <b><i class=\"var\">x<\/i><\/b> = input &nbsp;|&nbsp; <b><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>)<\/b> = output (<i class=\"var\">y<\/i>-value).<\/div><div class=\"concept-row reveal\" data-step=\"3\"><span class=\"term-name\">Reminder<\/span>: <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) is read 'f of x' &mdash; it is <b>not<\/b> multiplication!<\/div>\n        <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "On page 87, let's look at the Function Notation box."}, {"reveal": [1], "highlight": [1], "speech": "Instead of y, we write f of x to name the output corresponding to input x."}, {"reveal": [2], "highlight": [2], "speech": "f is the function's name, x is the input, and f of x is the output."}, {"reveal": [3], "highlight": [3], "speech": "Remember, f of x does not mean f times x—it shows how the output depends on the input."}]}, {"menuLabel": "3. Example 1 (Page 87)", "pageLabel": "Course Packet · Page 87", "pageShort": "Page 87", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 1 &mdash; Linear equation <i class=\"var\">y<\/i> = 4<i class=\"var\">x<\/i> &minus; 5, find <i class=\"var\">y<\/i> when <i class=\"var\">x<\/i> = 2<\/span>\n          <span class=\"problem-concept\">Equation vs. Function Notation (1 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"math-work-area\">\n            <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">y<\/i> = 4<i class=\"var\">x<\/i> &minus; 5 &nbsp; when &nbsp; <i class=\"var\">x<\/i> = 2<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\"><i class=\"var\">y<\/i> = 4(2) &minus; 5<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"2\" style=\"padding-left:44px;\"><span class=\"answer-box\"><i class=\"var\">y<\/i> = 3<\/span><\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Look at Example 1 on page 87: find y when x equals 2 for y equals 4 x minus 5. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Substitute 2 for x using parentheses: y equals 4 times 2 minus 5.", "highlight": [1]}, {"reveal": [2], "speech": "That simplifies to 8 minus 5, so y equals 3.", "highlight": [2]}]}, {"menuLabel": "4. Example 2 (Page 87)", "pageLabel": "Course Packet · Page 87", "pageShort": "Page 87", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 2 &mdash; Linear function <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 4<i class=\"var\">x<\/i> &minus; 5, find <i class=\"var\">f<\/i>(2)<\/span>\n          <span class=\"problem-concept\">Equation vs. Function Notation (2 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"math-work-area\">\n            <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 4<i class=\"var\">x<\/i> &minus; 5, &nbsp; find <i class=\"var\">f<\/i>(2)<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\"><i class=\"var\">f<\/i>(2) = 4(2) &minus; 5<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"2\" style=\"padding-left:44px;\"><span class=\"answer-box\"><i class=\"var\">f<\/i>(2) = 3<\/span><\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Compare Example 1 with Example 2 on page 87: given f of x equals 4 x minus 5, find f of 2. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Replace every x with 2: f of 2 equals 4 times 2 minus 5.", "highlight": [1]}, {"reveal": [2], "speech": "So f of 2 equals 3—giving both the input 2 and the output 3 in one clean statement!", "highlight": [2]}]}, {"menuLabel": "5. Example 3A (Page 88)", "pageLabel": "Course Packet · Page 88", "pageShort": "Page 88", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 3A &mdash; Let <i class=\"var\">g<\/i>(<i class=\"var\">x<\/i>) = &minus;2<i class=\"var\">x<\/i> + 7, find <i class=\"var\">g<\/i>(&minus;1)<\/span>\n          <span class=\"problem-concept\">Evaluating with Numbers (1 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"math-work-area\">\n            <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">g<\/i>(<i class=\"var\">x<\/i>) = &minus;2<i class=\"var\">x<\/i> + 7<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\"><i class=\"var\">g<\/i>(&minus;1) = &minus;2(&minus;1) + 7<\/span><\/div><div class=\"math-line given reveal\" data-step=\"2\" style=\"color:var(--ink-step);\"><span class=\"expr\"><i class=\"var\">g<\/i>(&minus;1) = 2 + 7<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\" style=\"padding-left:44px;\"><span class=\"answer-box\"><i class=\"var\">g<\/i>(&minus;1) = 9<\/span><\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Turn to page 88 for Example 3A: let g of x equal negative 2 x plus 7, and find g of negative 1. Let's think about it. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Keep proper notation on each line: g of negative 1 equals negative 2 times negative 1, plus 7.", "highlight": [1]}, {"reveal": [2], "speech": "Negative 2 times negative 1 is positive 2, so g of negative 1 equals 2 plus 7.", "highlight": [2]}, {"reveal": [3], "speech": "Adding gives g of negative 1 equals 9.", "highlight": [3]}]}, {"menuLabel": "6. Example 3E (Page 88)", "pageLabel": "Course Packet · Page 88", "pageShort": "Page 88", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 3E &mdash; Let <i class=\"var\">g<\/i>(<i class=\"var\">x<\/i>) = &minus;2<i class=\"var\">x<\/i> + 7, find <i class=\"var\">g<\/i>(<span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">2<\/span><\/span>)<\/span>\n          <span class=\"problem-concept\">Evaluating with Numbers (2 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"math-work-area\">\n            <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">g<\/i>(<i class=\"var\">x<\/i>) = &minus;2<i class=\"var\">x<\/i> + 7<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\"><i class=\"var\">g<\/i><span class=\"paren-wrap\"><span class=\"paren-tall\">(<\/span><span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">2<\/span><\/span><span class=\"paren-tall\">)<\/span><\/span> = &minus;2<span class=\"paren-wrap\"><span class=\"paren-tall\">(<\/span><span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">2<\/span><\/span><span class=\"paren-tall\">)<\/span><\/span> + 7<\/span><\/div><div class=\"math-line given reveal\" data-step=\"2\" style=\"color:var(--ink-step);\"><span class=\"expr\"><i class=\"var\">g<\/i><span class=\"paren-wrap\"><span class=\"paren-tall\">(<\/span><span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">2<\/span><\/span><span class=\"paren-tall\">)<\/span><\/span> = &minus;5 + 7<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\" style=\"padding-left:44px;\"><span class=\"answer-box\"><i class=\"var\">g<\/i><span class=\"paren-wrap\"><span class=\"paren-tall\">(<\/span><span class=\"frac\"><span class=\"num\">5<\/span><span class=\"den\">2<\/span><\/span><span class=\"paren-tall\">)<\/span><\/span> = 2<\/span><\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Look at Example 3E on page 88: evaluate g of five halves. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Substitute five halves in parentheses: negative 2 times five halves, plus 7.", "highlight": [1]}, {"reveal": [2], "speech": "The factor of 2 in the numerator and denominator cancels, leaving negative 5 plus 7.", "highlight": [2]}, {"reveal": [3], "speech": "So g of five halves equals 2.", "highlight": [3]}]}, {"menuLabel": "7. Example 3G (Page 88)", "pageLabel": "Course Packet · Page 88", "pageShort": "Page 88", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 3G &mdash; Let <i class=\"var\">g<\/i>(<i class=\"var\">x<\/i>) = &minus;2<i class=\"var\">x<\/i> + 7, find <i class=\"var\">g<\/i>(<i class=\"var\">x<\/i> &minus; 7)<\/span>\n          <span class=\"problem-concept\">Algebraic Inputs (1 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"math-work-area\">\n            <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">g<\/i>(<i class=\"var\">x<\/i>) = &minus;2<i class=\"var\">x<\/i> + 7<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\"><i class=\"var\">g<\/i>(<i class=\"var\">x<\/i> &minus; 7) = &minus;2(<i class=\"var\">x<\/i> &minus; 7) + 7<\/span><\/div><div class=\"math-line given reveal\" data-step=\"2\" style=\"color:var(--ink-step);\"><span class=\"expr\"><i class=\"var\">g<\/i>(<i class=\"var\">x<\/i> &minus; 7) = &minus;2<i class=\"var\">x<\/i> + 14 + 7<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\" style=\"padding-left:44px;\"><span class=\"answer-box\"><i class=\"var\">g<\/i>(<i class=\"var\">x<\/i> &minus; 7) = &minus;2<i class=\"var\">x<\/i> + 21<\/span><\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Look at Example 3G on page 88: evaluate g of x minus 7. Let's think about it. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Replace x with the entire expression x minus 7 inside parentheses: negative 2 times x minus 7, plus 7.", "highlight": [1]}, {"reveal": [2], "speech": "Distribute negative 2: negative 2 x plus 14 plus 7.", "highlight": [2]}, {"reveal": [3], "speech": "Combine like terms: g of x minus 7 equals negative 2 x plus 21.", "highlight": [3]}]}, {"menuLabel": "8. Example 3H (Page 88)", "pageLabel": "Course Packet · Page 88", "pageShort": "Page 88", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 3H &mdash; Let <i class=\"var\">h<\/i>(<i class=\"var\">x<\/i>) = 3<i class=\"var\">x<\/i> &minus; 5, find <i class=\"var\">h<\/i>(<i class=\"var\">k<\/i> + 1)<\/span>\n          <span class=\"problem-concept\">Algebraic Inputs (2 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"math-work-area\">\n            <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">h<\/i>(<i class=\"var\">x<\/i>) = 3<i class=\"var\">x<\/i> &minus; 5<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\"><i class=\"var\">h<\/i>(<i class=\"var\">k<\/i> + 1) = 3(<i class=\"var\">k<\/i> + 1) &minus; 5<\/span><\/div><div class=\"math-line given reveal\" data-step=\"2\" style=\"color:var(--ink-step);\"><span class=\"expr\"><i class=\"var\">h<\/i>(<i class=\"var\">k<\/i> + 1) = 3<i class=\"var\">k<\/i> + 3 &minus; 5<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\" style=\"padding-left:44px;\"><span class=\"answer-box\"><i class=\"var\">h<\/i>(<i class=\"var\">k<\/i> + 1) = 3<i class=\"var\">k<\/i> &minus; 2<\/span><\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Look at Example 3H on page 88: given h of x equals 3 x minus 5, find h of k plus 1. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Substitute k plus 1 in parentheses for x: 3 times k plus 1, minus 5.", "highlight": [1]}, {"reveal": [2], "speech": "Distribute 3 to get 3 k plus 3 minus 5.", "highlight": [2]}, {"reveal": [3], "speech": "Combine constants: h of k plus 1 equals 3 k minus 2.", "highlight": [3]}]}, {"menuLabel": "9. Example 4A (Page 88)", "pageLabel": "Course Packet · Page 88", "pageShort": "Page 88", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 4A &mdash; Let <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 5<i class=\"var\">x<\/i> + 3, solve <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 18 for <i class=\"var\">x<\/i><\/span>\n          <span class=\"problem-concept\">Solving for Input x (1 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"math-work-area\">\n            <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 18 &nbsp; where &nbsp; <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 5<i class=\"var\">x<\/i> + 3<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\">5<i class=\"var\">x<\/i> + 3 = 18<\/span><\/div><div class=\"math-line given reveal\" data-step=\"2\" style=\"color:var(--ink-step);\"><span class=\"expr\">5<i class=\"var\">x<\/i> = 15<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\" style=\"padding-left:44px;\"><span class=\"answer-box\"><i class=\"var\">x<\/i> = 3<\/span><\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "At the bottom of page 88, look at Example 4A: let f of x equal 5 x plus 3, and solve f of x equals 18 for x. Let's think about it. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Notice we are given the output 18, not the input! Replace f of x with 5 x plus 3 to get 5 x plus 3 equals 18.", "highlight": [1]}, {"reveal": [2], "speech": "Subtract 3 from both sides: 5 x equals 15.", "highlight": [2]}, {"reveal": [3], "speech": "Divide by 5: x equals 3.", "highlight": [3]}]}, {"menuLabel": "10. Example 4B (Page 88)", "pageLabel": "Course Packet · Page 88", "pageShort": "Page 88", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 4B &mdash; Let <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 5<i class=\"var\">x<\/i> + 3, solve <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = &minus;8 for <i class=\"var\">x<\/i><\/span>\n          <span class=\"problem-concept\">Solving for Input x (2 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"math-work-area\">\n            <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\"><i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = &minus;8 &nbsp; where &nbsp; <i class=\"var\">f<\/i>(<i class=\"var\">x<\/i>) = 5<i class=\"var\">x<\/i> + 3<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\">5<i class=\"var\">x<\/i> + 3 = &minus;8<\/span><\/div><div class=\"math-line given reveal\" data-step=\"2\" style=\"color:var(--ink-step);\"><span class=\"expr\">5<i class=\"var\">x<\/i> = &minus;11<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\" style=\"padding-left:44px;\"><span class=\"answer-box\"><i class=\"var\">x<\/i> = &minus;<span class=\"frac\"><span class=\"num\">11<\/span><span class=\"den\">5<\/span><\/span><\/span><\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Look at Example 4B on page 88: solve f of x equals negative 8 for x. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "Set 5 x plus 3 equal to negative 8.", "highlight": [1]}, {"reveal": [2], "speech": "Subtract 3 from both sides: 5 x equals negative 11.", "highlight": [2]}, {"reveal": [3], "speech": "Divide by 5 to get x equals negative eleven fifths.", "highlight": [3]}]}, {"menuLabel": "11. Example 5A–D: Graph Values (Page 89)", "pageLabel": "Course Packet · Page 89", "pageShort": "Page 89", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 5 (A–D) &mdash; Use the graph of <i class=\"var\">y<\/i> = <i class=\"var\">h<\/i>(<i class=\"var\">x<\/i>)<\/span>\n          <span class=\"problem-concept\">Reading Function Graphs (1 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"split-work\">\n            <div class=\"math-work-area compact-steps side-left\">\n              <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\">Find outputs and inputs from <i class=\"var\">y<\/i> = <i class=\"var\">h<\/i>(<i class=\"var\">x<\/i>)<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\">A. <i class=\"var\">h<\/i>(2) = &minus;1 &nbsp;&nbsp;|&nbsp;&nbsp; C. <i class=\"var\">h<\/i>(4) = 0<\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"2\" style=\"padding-left:44px;\"><span class=\"answer-box\">B. <i class=\"var\">h<\/i>(<i class=\"var\">x<\/i>) = &minus;3 when <i class=\"var\">x<\/i> = &minus;2 &nbsp;|&nbsp; D. <i class=\"var\">h<\/i>(<i class=\"var\">x<\/i>) = &minus;2 when <i class=\"var\">x<\/i> = 0<\/span><\/div>\n            <\/div>\n            <div class=\"side-visual reveal\" data-step=\"0\">\n              <svg class=\"math-svg\" viewBox=\"0 0 300 280\" width=\"300\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp764878\"><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"52.0\" y1=\"24\" x2=\"52.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"80.0\" y1=\"24\" x2=\"80.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"108.0\" y1=\"24\" x2=\"108.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"136.0\" y1=\"24\" x2=\"136.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"164.0\" y1=\"24\" x2=\"164.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"192.0\" y1=\"24\" x2=\"192.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"220.0\" y1=\"24\" x2=\"220.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"248.0\" y1=\"24\" x2=\"248.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"276.0\" y1=\"24\" x2=\"276.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"256.0\" x2=\"276\" y2=\"256.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"209.6\" x2=\"276\" y2=\"209.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"163.2\" x2=\"276\" y2=\"163.2\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"116.8\" x2=\"276\" y2=\"116.8\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"70.4\" x2=\"276\" y2=\"70.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"276\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"70.4\" x2=\"282\" y2=\"70.4\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"286,70.4 279,66.4 279,74.4\" fill=\"#1e293b\"/><polygon points=\"14,70.4 21,66.4 21,74.4\" fill=\"#1e293b\"/><text x=\"289\" y=\"74.4\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"136.0\" y1=\"18\" x2=\"136.0\" y2=\"262\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"136.0,14 132.0,21 140.0,21\" fill=\"#1e293b\"/><polygon points=\"136.0,266 132.0,259 140.0,259\" fill=\"#1e293b\"/><text x=\"142.0\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"52.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;3<\/text><text x=\"80.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"108.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;1<\/text><text x=\"164.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">1<\/text><text x=\"192.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"220.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">3<\/text><text x=\"248.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"276.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">5<\/text><text x=\"130.0\" y=\"259.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"130.0\" y=\"212.6\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;3<\/text><text x=\"130.0\" y=\"166.2\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"130.0\" y=\"119.8\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;1<\/text><text x=\"130.0\" y=\"27.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">1<\/text><g clip-path=\"url(#cp764878)\"><line x1=\"-32.0\" y1=\"302.4\" x2=\"332.0\" y2=\"0.8\" stroke=\"#1d4ed8\" stroke-width=\"2.6\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"192.0\" cy=\"116.8\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><text x=\"196.0\" y=\"108.8\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(2,-1)<\/text><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"248.0\" cy=\"70.4\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><text x=\"236.0\" y=\"60.4\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(4,0)<\/text><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"80.0\" cy=\"209.6\" r=\"4.6\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"86.0\" y=\"221.6\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(-2,-3)<\/text><\/g><g class=\"reveal\" data-step=\"2\"><circle cx=\"136.0\" cy=\"163.2\" r=\"4.6\" fill=\"#0f766e\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"142.0\" y=\"175.2\" font-size=\"11.5\" font-weight=\"700\" font-family=\"Segoe UI, sans-serif\" fill=\"#0f172a\">(0,-2)<\/text><\/g><\/svg>\n            <\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Turn to page 89 for Example 5, parts A through D. Let's read inputs and outputs from the graph of y equals h of x. Let's think about it. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "For part A, go to x equals 2 on the graph and read y equals negative 1, so h of 2 equals negative 1. For part C, at x equals 4, y is 0, so h of 4 equals 0.", "highlight": [1]}, {"reveal": [2], "speech": "For part B, find y equals negative 3 on the graph and read x equals negative 2. For part D, y equals negative 2 occurs at x equals 0.", "highlight": [2]}]}, {"menuLabel": "12. Example 5E–I: Intercepts, Slope, Domain & Range (Page 89)", "pageLabel": "Course Packet · Page 89", "pageShort": "Page 89", "html": "\n      <div class=\"problem-layout\">\n        <div class=\"problem-top reveal\" data-step=\"0\">\n          <span class=\"problem-badge\">Example 5 (E–I) &mdash; Features of <i class=\"var\">y<\/i> = <i class=\"var\">h<\/i>(<i class=\"var\">x<\/i>)<\/span>\n          <span class=\"problem-concept\">Reading Function Graphs (2 of 2)<\/span>\n        <\/div>\n        \n        \n          <div class=\"split-work\">\n            <div class=\"math-work-area compact-steps side-left\">\n              <div class=\"math-line given reveal\" data-step=\"0\"><span class=\"expr\">Identify intercepts, slope, domain, and range<\/span><\/div><div class=\"math-line given reveal\" data-step=\"1\" style=\"color:var(--ink-step);\"><span class=\"expr\">E. <i class=\"var\">x<\/i>-int: (4, 0) &nbsp;|&nbsp; F. <i class=\"var\">y<\/i>-int: (0, &minus;2)<\/span><\/div><div class=\"math-line given reveal\" data-step=\"2\" style=\"color:var(--ink-step);\"><span class=\"expr\">G. Slope: <i class=\"var\">m<\/i> = <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span><\/span><\/div><div class=\"math-line final-answer reveal\" data-step=\"3\" style=\"padding-left:44px;\"><span class=\"answer-box\">H. Domain: (&minus;&infin;, &infin;) &nbsp;|&nbsp; I. Range: (&minus;&infin;, &infin;)<\/span><\/div>\n            <\/div>\n            <div class=\"side-visual reveal\" data-step=\"0\">\n              <svg class=\"math-svg\" viewBox=\"0 0 300 280\" width=\"300\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cp764878\"><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\"/><\/clipPath><\/defs><rect x=\"24\" y=\"24\" width=\"252\" height=\"232\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"52.0\" y1=\"24\" x2=\"52.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"80.0\" y1=\"24\" x2=\"80.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"108.0\" y1=\"24\" x2=\"108.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"136.0\" y1=\"24\" x2=\"136.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"164.0\" y1=\"24\" x2=\"164.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"192.0\" y1=\"24\" x2=\"192.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"220.0\" y1=\"24\" x2=\"220.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"248.0\" y1=\"24\" x2=\"248.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"276.0\" y1=\"24\" x2=\"276.0\" y2=\"256\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"256.0\" x2=\"276\" y2=\"256.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"209.6\" x2=\"276\" y2=\"209.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"163.2\" x2=\"276\" y2=\"163.2\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"116.8\" x2=\"276\" y2=\"116.8\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"70.4\" x2=\"276\" y2=\"70.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"24\" y1=\"24.0\" x2=\"276\" y2=\"24.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"18\" y1=\"70.4\" x2=\"282\" y2=\"70.4\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"286,70.4 279,66.4 279,74.4\" fill=\"#1e293b\"/><polygon points=\"14,70.4 21,66.4 21,74.4\" fill=\"#1e293b\"/><text x=\"289\" y=\"74.4\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">x<\/text><line x1=\"136.0\" y1=\"18\" x2=\"136.0\" y2=\"262\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"136.0,14 132.0,21 140.0,21\" fill=\"#1e293b\"/><polygon points=\"136.0,266 132.0,259 140.0,259\" fill=\"#1e293b\"/><text x=\"142.0\" y=\"18\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1e293b\">y<\/text><text x=\"24.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"52.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;3<\/text><text x=\"80.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"108.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">&minus;1<\/text><text x=\"164.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">1<\/text><text x=\"192.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">2<\/text><text x=\"220.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">3<\/text><text x=\"248.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">4<\/text><text x=\"276.0\" y=\"83.4\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">5<\/text><text x=\"130.0\" y=\"259.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;4<\/text><text x=\"130.0\" y=\"212.6\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;3<\/text><text x=\"130.0\" y=\"166.2\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;2<\/text><text x=\"130.0\" y=\"119.8\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">&minus;1<\/text><text x=\"130.0\" y=\"27.0\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#475569\">1<\/text><g clip-path=\"url(#cp764878)\"><line x1=\"-32.0\" y1=\"302.4\" x2=\"332.0\" y2=\"0.8\" stroke=\"#1d4ed8\" stroke-width=\"2.6\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"248.0\" cy=\"70.4\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><g class=\"reveal\" data-step=\"1\"><circle cx=\"136.0\" cy=\"163.2\" r=\"4.6\" fill=\"#1d4ed8\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><\/g><\/svg>\n            <\/div>\n          <\/div>\n        \n      <\/div>\n    ", "steps": [{"reveal": [0], "speech": "Now let's finish Example 5 on page 89, parts E through I. You can pause this video and try it by yourself.", "thinkPause": true}, {"reveal": [1], "speech": "The line crosses the x-axis at 4 comma 0 and the y-axis at 0 comma negative 2.", "highlight": [1]}, {"reveal": [2], "speech": "From 0 comma negative 2 to 4 comma 0, we rise 2 and run 4, so the slope simplifies to one half.", "highlight": [2]}, {"reveal": [3], "speech": "Because the line extends endlessly in both directions, both the domain and the range are negative infinity to infinity. Great job—function notation will soon feel second nature!", "highlight": [3]}]}];
+
+    const state = {
+      slideIdx: 0,
+      stepIdx: -1,
+      isPlaying: false,
+      isThinkingPause: false,
+      thinkRemaining: 0,
+      thinkTimerId: null,
+      stepTimerId: null,
+      rate: 0.96,
+      pauseDuration: 60,
+      muted: false,
+      showSubtitles: false,
+      currentCaption: "",
+      selectedVoiceURI: "",
+      voices: [],
+      runToken: 0
+    };
+
+    const els = {
+      slideSelect: document.getElementById("slideSelect"),
+      topPagePill: document.getElementById("topPagePill"),
+      boardPageTag: document.getElementById("boardPageTag"),
+      boardBody: document.getElementById("boardBody"),
+      voiceIndicator: document.getElementById("voiceIndicator"),
+      voiceStatusText: document.getElementById("voiceStatusText"),
+      pauseBanner: document.getElementById("pauseBanner"),
+      pauseClock: document.getElementById("pauseClock"),
+      resumeThinkBtn: document.getElementById("resumeThinkBtn"),
+      startOverlay: document.getElementById("startOverlay"),
+      startVideoBtn: document.getElementById("startVideoBtn"),
+      playPauseBtn: document.getElementById("playPauseBtn"),
+      prevSlideBtn: document.getElementById("prevSlideBtn"),
+      nextSlideBtn: document.getElementById("nextSlideBtn"),
+      replaySlideBtn: document.getElementById("replaySlideBtn"),
+      fullscreenBtn: document.getElementById("fullscreenBtn"),
+      progressTrack: document.getElementById("progressTrack"),
+      progressFill: document.getElementById("progressFill"),
+      slideCounter: document.getElementById("slideCounter"),
+      optionsBtn: document.getElementById("optionsBtn"),
+      optionsPanel: document.getElementById("optionsPanel"),
+      speedSelect: document.getElementById("speedSelect"),
+      pauseDurationSelect: document.getElementById("pauseDurationSelect"),
+      voiceSelect: document.getElementById("voiceSelect"),
+      subtitlesToggle: document.getElementById("subtitlesToggle"),
+      subtitlesBtn: document.getElementById("subtitlesBtn"),
+      subtitleBar: document.getElementById("subtitleBar"),
+      muteToggle: document.getElementById("muteToggle"),
+      appShell: document.getElementById("appShell")
+    };
+
+    SLIDES.forEach((s, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = s.menuLabel;
+      els.slideSelect.appendChild(opt);
+    });
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      if (!all.length) return;
+      const english = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      state.voices = english.length ? english : all;
+
+      const prev = state.selectedVoiceURI;
+      els.voiceSelect.innerHTML = "";
+      state.voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = v.name + " (" + v.lang + ")";
+        els.voiceSelect.appendChild(opt);
+      });
+
+      if (prev && state.voices.some((v) => v.voiceURI === prev)) {
+        state.selectedVoiceURI = prev;
+      } else {
+        const preferred =
+          state.voices.find((v) => /natural|aria|jenny|zira|samantha|google us english/i.test(v.name)) ||
+          state.voices.find((v) => v.lang.toLowerCase() === "en-us") ||
+          state.voices[0];
+        state.selectedVoiceURI = preferred ? preferred.voiceURI : "";
+      }
+      els.voiceSelect.value = state.selectedVoiceURI;
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function clearTimersAndSpeech() {
+      state.runToken++;
+      if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+      if (state.thinkTimerId) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; }
+      state.isThinkingPause = false;
+      els.pauseBanner.classList.remove("visible");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function setVoiceStatus(mode, text) {
+      els.voiceIndicator.classList.remove("speaking", "thinking");
+      if (mode) els.voiceIndicator.classList.add(mode);
+      els.voiceStatusText.textContent = text;
+    }
+
+    function updateSubtitlesDisplay() {
+      els.subtitlesToggle.checked = state.showSubtitles;
+      els.subtitlesBtn.setAttribute("aria-pressed", String(state.showSubtitles));
+      els.subtitlesBtn.classList.toggle("cc-active", state.showSubtitles);
+      if (state.showSubtitles && state.currentCaption && !state.isThinkingPause) {
+        els.subtitleBar.textContent = state.currentCaption;
+        els.subtitleBar.classList.add("visible");
+      } else {
+        els.subtitleBar.classList.remove("visible");
+      }
+    }
+
+    function updateChrome() {
+      const slide = SLIDES[state.slideIdx];
+      els.topPagePill.textContent = slide.pageShort;
+      els.boardPageTag.textContent = slide.pageLabel;
+      els.slideSelect.value = String(state.slideIdx);
+      els.slideCounter.textContent = "Slide " + (state.slideIdx + 1) + " / " + SLIDES.length;
+
+      const totalSteps = Math.max(1, slide.steps.length);
+      const fracSlide = (state.slideIdx + Math.max(0, state.stepIdx + 1) / totalSteps) / SLIDES.length;
+      els.progressFill.style.width = Math.min(100, Math.round(fracSlide * 100)) + "%";
+
+      if (state.isThinkingPause) {
+        els.playPauseBtn.textContent = "\u25B6 Resume";
+        els.playPauseBtn.classList.add("pause-active");
+      } else if (state.isPlaying) {
+        els.playPauseBtn.textContent = "\u23F8 PAUSE";
+        els.playPauseBtn.classList.remove("pause-active");
+      } else {
+        els.playPauseBtn.textContent = "\u25B6 Play";
+        els.playPauseBtn.classList.remove("pause-active");
+      }
+    }
+
+    function renderSlide(idx) {
+      state.slideIdx = idx;
+      state.stepIdx = -1;
+      els.boardBody.innerHTML = SLIDES[idx].html;
+      updateChrome();
+    }
+
+    function applyStepVisuals(step) {
+      els.boardBody.querySelectorAll(".reveal").forEach((el) => el.classList.remove("active-highlight"));
+      if (step.reveal) {
+        step.reveal.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("shown"));
+        });
+      }
+      if (step.highlight) {
+        step.highlight.forEach((id) => {
+          els.boardBody.querySelectorAll('[data-step="' + id + '"]').forEach((el) => el.classList.add("active-highlight"));
+        });
+      }
+    }
+
+    function speakText(text, token, onComplete) {
+      const words = text.trim().split(/\s+/).length;
+      const estimatedMs = Math.max(1800, Math.round((words / (2.55 * state.rate)) * 1000) + 550);
+
+      if (state.muted || !("speechSynthesis" in window)) {
+        setVoiceStatus("speaking", state.muted ? "Muted" : "Narrating");
+        state.stepTimerId = setTimeout(() => {
+          if (token === state.runToken && state.isPlaying) onComplete();
+        }, estimatedMs);
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = state.rate;
+        utter.pitch = 1.0;
+        const chosen = state.voices.find((v) => v.voiceURI === state.selectedVoiceURI);
+        if (chosen) utter.voice = chosen;
+
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          if (state.stepTimerId) { clearTimeout(state.stepTimerId); state.stepTimerId = null; }
+          if (token === state.runToken && state.isPlaying) {
+            state.stepTimerId = setTimeout(() => {
+              if (token === state.runToken && state.isPlaying) onComplete();
+            }, 420);
+          }
+        };
+
+        utter.onstart = () => { if (token === state.runToken) setVoiceStatus("speaking", "Narrating"); };
+        utter.onend = done;
+        utter.onerror = done;
+
+        state.stepTimerId = setTimeout(done, estimatedMs + 6500);
+        setVoiceStatus("speaking", "Narrating");
+        window.speechSynthesis.speak(utter);
+      } catch (_err) {
+        state.stepTimerId = setTimeout(() => {
+          if (token === state.runToken && state.isPlaying) onComplete();
+        }, estimatedMs);
+      }
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m + ":" + String(s).padStart(2, "0");
+    }
+
+    function enterThinkPause(token) {
+      if (state.pauseDuration <= 0) { advanceStep(); return; }
+      state.isThinkingPause = true;
+      state.thinkRemaining = state.pauseDuration;
+      els.pauseClock.textContent = formatClock(state.thinkRemaining);
+      els.pauseBanner.classList.add("visible");
+      setVoiceStatus("thinking", "PAUSE \u00B7 Your Turn");
+      updateChrome();
+      updateSubtitlesDisplay();
+
+      state.thinkTimerId = setInterval(() => {
+        if (token !== state.runToken) { clearInterval(state.thinkTimerId); state.thinkTimerId = null; return; }
+        state.thinkRemaining--;
+        els.pauseClock.textContent = formatClock(Math.max(0, state.thinkRemaining));
+        if (state.thinkRemaining <= 0) {
+          clearInterval(state.thinkTimerId);
+          state.thinkTimerId = null;
+          state.isThinkingPause = false;
+          els.pauseBanner.classList.remove("visible");
+          updateChrome();
+          advanceStep();
+        }
+      }, 1000);
+    }
+
+    function runCurrentStep() {
+      const slide = SLIDES[state.slideIdx];
+      const step = slide.steps[state.stepIdx];
+      if (!step) return;
+      const token = ++state.runToken;
+      state.currentCaption = step.speech;
+      applyStepVisuals(step);
+      updateChrome();
+      updateSubtitlesDisplay();
+      speakText(step.speech, token, () => {
+        if (token !== state.runToken || !state.isPlaying) return;
+        if (step.thinkPause && state.pauseDuration > 0) enterThinkPause(token);
+        else advanceStep();
+      });
+    }
+
+    function advanceStep() {
+      const slide = SLIDES[state.slideIdx];
+      if (state.stepIdx + 1 < slide.steps.length) {
+        state.stepIdx++;
+        runCurrentStep();
+      } else if (state.slideIdx + 1 < SLIDES.length) {
+        const token = state.runToken;
+        state.stepTimerId = setTimeout(() => {
+          if (token !== state.runToken || !state.isPlaying) return;
+          renderSlide(state.slideIdx + 1);
+          state.stepIdx = 0;
+          runCurrentStep();
+        }, 700);
+      } else {
+        state.isPlaying = false;
+        setVoiceStatus("", "Lesson Complete");
+        updateChrome();
+      }
+    }
+
+    function startOrResume() {
+      els.startOverlay.classList.add("hidden");
+      if (state.isThinkingPause) {
+        clearTimersAndSpeech();
+        state.isPlaying = true;
+        advanceStep();
+        return;
+      }
+      if (!state.isPlaying) {
+        state.isPlaying = true;
+        if (state.stepIdx < 0) {
+          state.stepIdx = 0;
+          runCurrentStep();
+        } else if (state.slideIdx === SLIDES.length - 1 && state.stepIdx >= SLIDES[state.slideIdx].steps.length - 1) {
+          renderSlide(0);
+          state.stepIdx = 0;
+          runCurrentStep();
+        } else {
+          runCurrentStep();
+        }
+        updateChrome();
+      }
+    }
+
+    function pauseLecture() {
+      clearTimersAndSpeech();
+      state.isPlaying = false;
+      setVoiceStatus("thinking", "Paused");
+      updateChrome();
+    }
+
+    function jumpToSlide(idx, autoPlay) {
+      const clamped = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      clearTimersAndSpeech();
+      els.startOverlay.classList.add("hidden");
+      renderSlide(clamped);
+      if (autoPlay) {
+        state.isPlaying = true;
+        state.stepIdx = 0;
+        runCurrentStep();
+      } else {
+        state.isPlaying = false;
+        state.stepIdx = 0;
+        applyStepVisuals(SLIDES[clamped].steps[0]);
+        setVoiceStatus("", "Paused");
+        updateChrome();
+      }
+    }
+
+    els.startVideoBtn.addEventListener("click", () => { els.startOverlay.classList.add("hidden"); jumpToSlide(0, true); });
+    els.playPauseBtn.addEventListener("click", () => {
+      if (state.isThinkingPause) startOrResume();
+      else if (state.isPlaying) pauseLecture();
+      else startOrResume();
+    });
+    els.resumeThinkBtn.addEventListener("click", () => startOrResume());
+    els.prevSlideBtn.addEventListener("click", () => jumpToSlide(state.slideIdx - 1, state.isPlaying));
+    els.nextSlideBtn.addEventListener("click", () => jumpToSlide(state.slideIdx + 1, state.isPlaying));
+    els.replaySlideBtn.addEventListener("click", () => jumpToSlide(state.slideIdx, true));
+    els.slideSelect.addEventListener("change", (e) => jumpToSlide(Number(e.target.value), true));
+    els.progressTrack.addEventListener("click", (e) => {
+      const rect = els.progressTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
+      jumpToSlide(Math.floor(ratio * SLIDES.length), true);
+    });
+
+    els.optionsBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = els.optionsPanel.classList.toggle("open");
+      els.optionsBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!els.optionsPanel.contains(e.target) && e.target !== els.optionsBtn) {
+        els.optionsPanel.classList.remove("open");
+        els.optionsBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    els.speedSelect.addEventListener("change", (e) => { state.rate = Number(e.target.value); });
+    els.pauseDurationSelect.addEventListener("change", (e) => { state.pauseDuration = Number(e.target.value); });
+    els.voiceSelect.addEventListener("change", (e) => { state.selectedVoiceURI = e.target.value; });
+    els.subtitlesBtn.addEventListener("click", () => {
+      state.showSubtitles = !state.showSubtitles;
+      updateSubtitlesDisplay();
+    });
+    els.subtitlesToggle.addEventListener("change", (e) => {
+      state.showSubtitles = e.target.checked;
+      updateSubtitlesDisplay();
+    });
+    els.muteToggle.addEventListener("change", (e) => {
+      state.muted = e.target.checked;
+      if (state.muted && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+    els.fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) els.appShell.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+      if (e.code === "Space") { e.preventDefault(); els.playPauseBtn.click(); }
+      else if (e.code === "ArrowRight") { e.preventDefault(); els.nextSlideBtn.click(); }
+      else if (e.code === "ArrowLeft") { e.preventDefault(); els.prevSlideBtn.click(); }
+    });
+
+    renderSlide(0);
+    applyStepVisuals(SLIDES[0].steps[0]);
+  </script>
+</body>
+</html>

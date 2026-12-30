@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M090 Spring 2027 — Exam Review Videos Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #0f172a; color: #f8fafc;
+      min-height: 100vh; padding: 28px 20px 44px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .hero {
+      background: #1e293b; border: 1px solid #334155; border-radius: 14px;
+      padding: 24px 28px; display: flex; flex-direction: column; gap: 14px;
+    }
+    h1 { font-size: 1.65rem; font-weight: 900; }
+    .sub { color: #94a3b8; font-size: 0.96rem; line-height: 1.45; }
+    .picker-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select {
+      background: #0f172a; color: #f8fafc; border: 1px solid #475569;
+      border-radius: 8px; padding: 9px 13px; font-size: 0.94rem; cursor: pointer;
+    }
+    #vidSelect { flex: 1; min-width: 300px; }
+    .open-btn {
+      background: #2563eb; color: #ffffff; border: none; border-radius: 8px;
+      padding: 9px 20px; font-size: 0.94rem; font-weight: 700; text-decoration: none;
+    }
+    .open-btn:hover { background: #1d4ed8; }
+    details {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px; overflow: hidden;
+    }
+    summary {
+      padding: 14px 18px; font-size: 1.08rem; font-weight: 800; cursor: pointer;
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    summary:hover { background: #263549; }
+    .vid-list { display: flex; flex-direction: column; border-top: 1px solid #334155; }
+    .vid-link {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 18px; text-decoration: none; color: #e2e8f0;
+      border-bottom: 1px solid rgba(51,65,85,0.55); font-size: 0.96rem;
+    }
+    .vid-link:last-child { border-bottom: none; }
+    .vid-link:hover { background: #172554; color: #ffffff; }
+    .meta { color: #94a3b8; font-size: 0.85rem; margin-top: 2px; }
+    .pill {
+      font-size: 0.8rem; font-weight: 700; color: #93c5fd;
+      background: rgba(37,99,235,0.22); padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>M090 Spring 2027 &mdash; Exam Review Videos</h1>
+      <p class="sub">All 6 full-screen interactive Exam Review Videos (Units 1&ndash;3 + Final Exam Reviews). Every review problem includes <b>3-Level Help Options</b> (Level 1 Hints, Level 2 Guidance, Level 3 Step-by-Step Similar Example) plus verified Lecture Video or Student Workbook Packet references.</p>
+      <div class="picker-row">
+        <select id="groupSelect" aria-label="Select Review Group"></select>
+        <select id="vidSelect" aria-label="Select Review Video"></select>
+        <a id="launchLink" class="open-btn" href="#">&#9654; Open Review Video</a>
+      </div>
+    </div>
+    <div id="accordions" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </div>
+  <script>
+    const CATALOG = [["Unit Reviews", [["Unit 1 Review Video", "62 Problems · Sections 1.0–1.9", "Unit 1 Review Video.html"], ["Unit 2 Review Video", "24 Problems · Sections 2.0–2.7 & Unit 1", "Unit 2 Review Video.html"], ["Unit 3 Review Video", "23 Problems · Sections 3.0–3.7 & Units 1–2", "Unit 3 Review Video.html"]]], ["Final Exam Reviews", [["Final Exam Review: Unit 1 Video", "Problems #1–#11 (Full Multi-Part Solutions)", "Final Exam Review (Unit 1) Video.html"], ["Final Exam Review: Unit 2 Video", "Problems #1–#16 (Full Solutions & Graphs)", "Final Exam Review (Unit 2) Video.html"], ["Final Exam Review: Units 3 & 4 Video", "Problems #1–#10 (Quadratics, Functions & Composition)", "Final Exam Review (Unit 3 & 4) Video.html"]]]];
+    const gSel = document.getElementById("groupSelect");
+    const vSel = document.getElementById("vidSelect");
+    const launch = document.getElementById("launchLink");
+    const acc = document.getElementById("accordions");
+
+    CATALOG.forEach(([gName, items], idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = gName + " (" + items.length + " videos)";
+      gSel.appendChild(opt);
+
+      const det = document.createElement("details");
+      det.open = true;
+      det.innerHTML = "<summary><span>" + gName + "</span><span class='pill'>" + items.length + " Videos &#9662;</span></summary>" +
+        "<div class='vid-list'>" +
+        items.map(([t, sub, fn]) => "<a class='vid-link' href='" + encodeURI(fn) + "'><div><b>" + t + "</b><div class='meta'>" + sub + "</div></div><span class='pill'>&#9654; Play</span></a>").join("") +
+        "</div>";
+      acc.appendChild(det);
+    });
+
+    function populateVids(gIdx) {
+      vSel.innerHTML = "";
+      CATALOG[gIdx][1].forEach(([t, sub, fn]) => {
+        const opt = document.createElement("option");
+        opt.value = encodeURI(fn);
+        opt.textContent = t + " — " + sub;
+        vSel.appendChild(opt);
+      });
+      launch.href = vSel.value;
+    }
+    gSel.addEventListener("change", () => populateVids(Number(gSel.value)));
+    vSel.addEventListener("change", () => { launch.href = vSel.value; });
+    populateVids(0);
+  </script>
+</body>
+</html>

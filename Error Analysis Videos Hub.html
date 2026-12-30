@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M090 Spring 2027 — Error Analysis Discussion Videos Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #0f172a; color: #f8fafc;
+      min-height: 100vh; padding: 28px 20px 44px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .hero {
+      background: #1e293b; border: 1px solid #334155; border-radius: 14px;
+      padding: 24px 28px; display: flex; flex-direction: column; gap: 14px;
+    }
+    h1 { font-size: 1.65rem; font-weight: 900; }
+    .sub { color: #94a3b8; font-size: 0.96rem; line-height: 1.48; }
+    .picker-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select {
+      flex: 1; min-width: 300px;
+      background: #0f172a; color: #f8fafc; border: 1px solid #475569;
+      border-radius: 8px; padding: 9px 13px; font-size: 0.94rem; cursor: pointer;
+    }
+    .open-btn {
+      background: #dc2626; color: #ffffff; border: none; border-radius: 8px;
+      padding: 9px 20px; font-size: 0.94rem; font-weight: 700; text-decoration: none;
+    }
+    .open-btn:hover { background: #b91c1c; }
+    .card-list {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .unit-link {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      padding: 15px 20px; text-decoration: none; color: #e2e8f0;
+      border-bottom: 1px solid rgba(51,65,85,0.65);
+    }
+    .unit-link:last-child { border-bottom: none; }
+    .unit-link:hover { background: #291c22; color: #ffffff; }
+    .meta { color: #94a3b8; font-size: 0.86rem; margin-top: 4px; line-height: 1.35; }
+    .pill {
+      font-size: 0.8rem; font-weight: 700; color: #fca5a5;
+      background: rgba(220,38,38,0.22); padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>M090 Spring 2027 &mdash; Error Analysis Classroom Discussion Videos</h1>
+      <p class="sub">33 high-impact classroom discussion prompts across Units 1&ndash;4. Each slide follows the <b>Classroom Discussion Flow</b>: Sample Student Work &rarr; Class Discussion PAUSE &rarr; Error Spotlight &amp; Why It Happened &rarr; Correct Step-by-Step Fix &rarr; Key Takeaway. Use <b>Next Stage &#9654;|</b> or <b>Mute Narration</b> to pace live class discussions.</p>
+      <div class="picker-row">
+        <select id="unitSelect" aria-label="Select Unit Error Analysis Video"></select>
+        <a id="launchLink" class="open-btn" href="#">&#9654; Open Discussion Video</a>
+      </div>
+    </div>
+    <div class="card-list" id="unitList"></div>
+  </div>
+  <script>
+    const UNITS = [["Unit 1 Error Analysis Discussion Video", "14 Classic Mistakes · Sections 1.0–1.9 (Negatives, PEMDAS, Zero, Exponents, LCDs, Equations & Inequalities)", "Unit 1 - Error Analysis Discussion Video.html"], ["Unit 2 Error Analysis Discussion Video", "8 Classic Mistakes · Sections 2.1–2.7 (Intercepts, Slope, HOY/VUX, Perpendiculars, Functions, Graphs & Models)", "Unit 2 - Error Analysis Discussion Video.html"], ["Unit 3 Error Analysis Discussion Video", "8 Classic Mistakes · Sections 3.0–3.7 (Vertex Form, y-Intercepts, Quadratic Formula, Factoring, GCF, Square Root & AOS)", "Unit 3 - Error Analysis Discussion Video.html"], ["Unit 4 Error Analysis Discussion Video", "3 Classic Mistakes · Sections 4.0–4.1 (Subtracting Functions, Composition vs. Multiplication & Inside-Out Order)", "Unit 4 - Error Analysis Discussion Video.html"]];
+    const sel = document.getElementById("unitSelect");
+    const launch = document.getElementById("launchLink");
+    const list = document.getElementById("unitList");
+
+    UNITS.forEach(([title, sub, fn]) => {
+      const opt = document.createElement("option");
+      opt.value = encodeURI(fn);
+      opt.textContent = title;
+      sel.appendChild(opt);
+
+      const a = document.createElement("a");
+      a.className = "unit-link";
+      a.href = encodeURI(fn);
+      a.innerHTML = "<div><b>" + title + "</b><div class='meta'>" + sub + "</div></div><span class='pill'>&#9654; Open</span>";
+      list.appendChild(a);
+    });
+    launch.href = sel.value;
+    sel.addEventListener("change", () => { launch.href = sel.value; });
+  </script>
+</body>
+</html>
